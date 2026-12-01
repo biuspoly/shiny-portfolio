@@ -26,6 +26,9 @@ APPS = {
     "Fiscal": "fiscal",
     "Monitoramento": "monitoramento",
     "Acessos": "acessos",
+    # O portfólio em Python roda no Posit (python/app.py, rota /portfolio/). Fica na lista só para o
+    # portfolio/ do site redirecionar para lá (enderecos.json), como o r/vitrine/.
+    "Portfolio": "portfolio",
 }
 # Os originais em R (webR), cada um na sua própria raiz (site/r/<app>/): o Shinylive de R e o de Python
 # têm arquivos com o mesmo nome em shinylive/, de versões diferentes. E apps de R exportados para a mesma

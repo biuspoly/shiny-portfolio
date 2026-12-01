@@ -42,8 +42,9 @@ def modal_do_projeto(titulo, link, pdf=False):
 
 
 def grade_projetos(*cards):
-    """Grade dos cards: quantas colunas couberem, cada uma com pelo menos 280px."""
-    return ui.layout_column_wrap(*cards, width="280px", fill=False, heights_equal="row")
+    """Grade dos cards: sempre 3 colunas (no celular, 1), para o card ter o mesmo tamanho em todas as
+    páginas. Com largura mínima por coluna, uma página com 1 ou 2 cards os esticava na linha inteira."""
+    return ui.layout_column_wrap(*cards, width=1 / 3, fill=False, heights_equal="row")
 
 
 def card_projeto(input, session, projetos, id_projeto):

@@ -97,7 +97,10 @@ app_ui = ui.page_navbar(
     title="Portfólio",
     theme=tema,
     navbar_options=ui.navbar_options(theme="dark", bg="#2a6496"),  # barra azul, texto branco
-    header=ui.include_css(WWW / "estilo.css"),
+    header=ui.TagList(
+        ui.include_css(WWW / "estilo.css"),
+        ui.include_js(WWW / "popover.js"),  # popovers dos cards fecham ao clicar fora
+    ),
 )
 
 

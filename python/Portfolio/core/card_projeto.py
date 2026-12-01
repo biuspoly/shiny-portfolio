@@ -113,13 +113,32 @@ def card_projeto(input, session, projetos, id_projeto):
             )
         return None  # sem_link
 
-    id_detalhes = f"bt_detalhes_{id_projeto}"
+    # Para os cards terem todos a mesma altura, a linha de botões tem sempre dois:
+    # com uma versão, o botão dela; com várias, "Versões", que abre um popover com um botão por versão.
+    versoes = [botao for botao in (botao_ver(posicao) for posicao in range(len(links))) if botao is not None]
 
-    botoes = ui.div(
-        *[botao_ver(posicao) for posicao in range(len(links))],
-        ui.input_action_button(id_detalhes, "Detalhes", icon=fa.icon_svg("circle-info"), class_="btn-sm btn-detalhes"),
-        class_="d-flex flex-wrap gap-2",
+    if len(versoes) > 1:
+        principal = ui.popover(
+            ui.tags.button(
+                fa.icon_svg("layer-group"), f"Versões ({len(versoes)})", type="button", class_="btn btn-primary btn-sm"
+            ),
+            ui.div(*versoes, class_="d-grid gap-2"),
+            title="Versões",
+            placement="bottom",
+        )
+    else:
+        principal = versoes[0] if versoes else None
+
+    # Detalhes num popover: o card não cresce ao abrir
+    detalhes = ui.popover(
+        ui.tags.button(fa.icon_svg("circle-info"), "Detalhes", type="button", class_="btn btn-sm btn-detalhes"),
+        ui.p(projeto["descricao"], class_="fw-semibold"),
+        ui.p(projeto["detalhes"], class_="mb-0"),
+        title=projeto["titulo"],
+        placement="auto",
     )
+
+    botoes = ui.div(principal, detalhes, class_="d-flex gap-2")
 
     # Capa: print com os logos no canto superior esquerdo ------------------------
 
@@ -142,7 +161,8 @@ def card_projeto(input, session, projetos, id_projeto):
         # Capa sem espaço interno: o print encosta nas bordas do card
         ui.card_body(capa, padding=0, fillable=False),
         ui.card_body(
-            ui.h5(projeto["titulo"], class_="mb-0"),
+            # Título em 1 linha e descrição em 2: o texto inteiro fica no "Detalhes"
+            ui.h5(projeto["titulo"], class_="mb-0 text-truncate", title=projeto["titulo"]),
             ui.div(
                 *[
                     ui.span(selo, class_="badge text-bg-primary" if i == 0 else "badge text-bg-secondary")
@@ -152,13 +172,8 @@ def card_projeto(input, session, projetos, id_projeto):
             )
             if selos
             else None,
-            ui.p(projeto["descricao"], class_="text-muted mb-0"),
+            ui.p(projeto["descricao"], class_="text-muted mb-0 descricao-2-linhas"),
             botoes,
-            # Detalhes: aparece/esconde a cada clique em "Detalhes"
-            ui.panel_conditional(
-                f"input.{id_detalhes} % 2 == 1",
-                ui.p(projeto["detalhes"], class_="border-top pt-2 mb-0 small"),
-            ),
             fillable=False,
             gap="0.5rem",
         ),

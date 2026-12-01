@@ -15,8 +15,12 @@ def analise_dados(input, output, session, item):
         {"titulo": "Decisão", "descricao": "Gestores e equipes.", "icone": "users", "cor": "orange"},
     ]
 
-    site_portfolio = "https://biuspoly.github.io/Shiny-Python-Portifolio/"
     powerbi = "https://app.powerbi.com/view?r="
+
+    # Apps no Posit Connect Cloud (um servidor por linguagem, com todos os painéis dentro).
+    # R: o painel vem pela URL (?painel=comercial). Python: cada painel tem a sua rota (comercial/).
+    posit_r = "https://01a2190a-f130-f119-72e4-d16f0322add0.share.connect.posit.cloud/"
+    posit_py = "https://01a2190b-b942-a96c-d03c-a67adef5d830.share.connect.posit.cloud/"
 
     # Painéis de gestão: o sistema da distribuidora, com as versões de cada painel
     # (Power BI, Shiny R e Shiny Python). Um dicionário por projeto; os valores de cada
@@ -38,22 +42,22 @@ def analise_dados(input, output, session, item):
                 + "eyJrIjoiZjAxNzM5MjEtODY1MS00ZWU3LWFmODctZThmNWMxYzc5YTA2IiwidCI6ImUyZjc3ZDAwLTAxNjMtNGNmNi05MmIwLTQ4NGJhZmY5ZGY3ZCJ9",
                 powerbi
                 + "eyJrIjoiODEwYjBmMGYtYzQ1OC00ZTA3LTg0YzMtMTNkNDYzNzJkZjQzIiwidCI6ImUyZjc3ZDAwLTAxNjMtNGNmNi05MmIwLTQ4NGJhZmY5ZGY3ZCJ9",
-                site_portfolio + "r/logistico/",
-                site_portfolio + "logistico/",
+                posit_r + "?painel=logistico",
+                posit_py + "logistico/",
             ],
             "rotulo": ["Frotas (Power BI)", "Custos (Power BI)", "Devoluções (Power BI)", "Shiny R", "Shiny Python"],
-            "modo": ["externo", "externo", "externo", "app", "app"],
+            "modo": ["app", "app", "app", "app", "app"],
         },
         # Acompanhamento Comercial ----------------------------------------------
         {
             "id": "comercial",
             "titulo": "Acompanhamento Comercial",
-            "descricao": "Diário de vendas, curva ABC de clientes e mapa comercial.",
-            "detalhes": "Primeiro em Shiny R e hoje em Shiny for Python. Meta, tendência, cobertura e histórico por categoria e produto; curva ABC de clientes; potencial e cobertura por município sobre a malha e a população do IBGE.",
+            "descricao": "Diário de vendas, clientes, markup, curva ABC e mapa comercial.",
+            "detalhes": "Primeiro em Shiny R e hoje em Shiny for Python. Meta, tendência, cobertura e histórico por categoria e produto; carteira de clientes; markup real contra o sugerido; curva ABC de clientes; potencial e cobertura por município sobre a malha e a população do IBGE.",
             "logo": ["r.svg", "python.svg"],
             "cor": "primary",
             "print": "prints/shiny_py_comercial.webp",
-            "link": [site_portfolio + "r/comercial/", site_portfolio + "comercial/"],
+            "link": [posit_r + "?painel=comercial", posit_py + "comercial/"],
             "rotulo": ["Shiny R", "Shiny Python"],
             "modo": ["app", "app"],
         },
@@ -66,20 +70,33 @@ def analise_dados(input, output, session, item):
             "logo": ["python.svg"],
             "cor": "primary",
             "print": "prints/shiny_py_financeiro.webp",
-            "link": [site_portfolio + "financeiro/"],
+            "link": [posit_py + "financeiro/"],
             "rotulo": ["Shiny Python"],
             "modo": ["app"],
         },
-        # Acompanhamento Fiscal -------------------------------------------------
+        # Apuração Fiscal -------------------------------------------------------
+        {
+            "id": "apuracao",
+            "titulo": "Apuração Fiscal",
+            "descricao": "Apuração de ICMS e PIS/COFINS e demonstrativo de faturamento em PDF.",
+            "detalhes": "A parte de análise do fiscal: apuração de ICMS com livro fiscal item a item, PIS/COFINS e demonstrativo de faturamento gerado em PDF.",
+            "logo": ["python.svg"],
+            "cor": "primary",
+            "print": "prints/shiny_py_apuracao.webp",
+            "link": [posit_py + "apuracao/"],
+            "rotulo": ["Shiny Python"],
+            "modo": ["app"],
+        },
+        # Fiscal (o substituto do Qive) ------------------------------------------
         {
             "id": "fiscal",
-            "titulo": "Acompanhamento Fiscal",
-            "descricao": "Apuração de ICMS e PIS/COFINS e demonstrativo de faturamento em PDF.",
-            "detalhes": "Apuração de ICMS com livro fiscal item a item, PIS/COFINS e demonstrativo de faturamento gerado em PDF.",
+            "titulo": "Fiscal",
+            "descricao": "As notas que chegam, do XML ao livro de entradas: NF-e e CT-e recebidos, manifestação e escrituração.",
+            "detalhes": "No sistema real, este app substituiu o Qive (antigo Arquivei): a coleta das NF-e e CT-e na Receita, a manifestação, a conferência e a escrituração passaram a ser feitas em casa. Foi essa troca o pontapé do RNFe, o pacote de R para NF-e. No portfólio, a versão enxuta: painel do que chegou e do que está pendente, NF-e com itens e XML, CT-e ligados às notas que transportam e o livro de entradas por CFOP. Documentos fictícios, com chave de acesso no formato oficial.",
             "logo": ["python.svg"],
             "cor": "primary",
             "print": "prints/shiny_py_fiscal.webp",
-            "link": [site_portfolio + "fiscal/"],
+            "link": [posit_py + "fiscal/"],
             "rotulo": ["Shiny Python"],
             "modo": ["app"],
         },
@@ -92,7 +109,7 @@ def analise_dados(input, output, session, item):
             "logo": ["python.svg"],
             "cor": "primary",
             "print": "prints/shiny_py_monitoramento.webp",
-            "link": [site_portfolio + "monitoramento/"],
+            "link": [posit_py + "monitoramento/"],
             "rotulo": ["Shiny Python"],
             "modo": ["app"],
         },
@@ -105,13 +122,26 @@ def analise_dados(input, output, session, item):
             "logo": ["r.svg", "python.svg"],
             "cor": "primary",
             "print": "prints/shiny_py_acessos.webp",
-            "link": [site_portfolio + "r/acessos/", site_portfolio + "acessos/"],
+            "link": [posit_r + "?painel=acessos", posit_py + "acessos/"],
             "rotulo": ["Shiny R", "Shiny Python"],
+            "modo": ["app", "app"],
+        },
+        # Primeiros painéis em Shiny --------------------------------------------
+        {
+            "id": "primeiros_shiny",
+            "titulo": "Primeiros painéis em Shiny",
+            "descricao": "Painel de vendas e painel de demandas: os primeiros passos com Shiny, em flexdashboard.",
+            "detalhes": "Feitos para aprender os recursos do Shiny em R. O de vendas usa flexdashboard em R Markdown com Shiny por dentro, sobre dados fictícios de uma empresa. O de demandas adapta um painel de Power BI: filtra as tarefas por responsável e status e permite baixar os dados. Hospedados no shinyapps.io (podem levar alguns segundos para acordar).",
+            "logo": ["r.svg"],
+            "cor": "primary",
+            "print": "prints/shiny_r_primeiros_paineis.png",
+            "link": ["https://marlonufpe.shinyapps.io/VENDAS/", "https://marlonufpe.shinyapps.io/demanda/"],
+            "rotulo": ["Vendas", "Demandas"],
             "modo": ["app", "app"],
         },
     ]
 
-    # Painéis em Power BI (publicados na web; abrem em nova aba)
+    # Painéis em Power BI (publicados na web)
     paineis_powerbi = [
         # Vacinação COVID-19 (SECOGE) -------------------------------------------
         {
@@ -127,7 +157,7 @@ def analise_dados(input, output, session, item):
                 + "eyJrIjoiZTc3ZTc0MjItZDVjMy00MTg5LTgyMDQtZGE4NDM1Yjk5YWNhIiwidCI6ImUyZjc3ZDAwLTAxNjMtNGNmNi05MmIwLTQ4NGJhZmY5ZGY3ZCJ9"
             ],
             "rotulo": [""],
-            "modo": ["externo"],
+            "modo": ["app"],
         },
         # Dengue e Chikungunya no Recife ----------------------------------------
         {
@@ -143,7 +173,7 @@ def analise_dados(input, output, session, item):
                 + "eyJrIjoiY2QyMTBkMjgtZmIxZS00ZWJjLWI1NzgtNmJkOTE4YjMxNDY5IiwidCI6ImUyZjc3ZDAwLTAxNjMtNGNmNi05MmIwLTQ4NGJhZmY5ZGY3ZCJ9"
             ],
             "rotulo": [""],
-            "modo": ["externo"],
+            "modo": ["app"],
         },
         # Painel de performance -------------------------------------------------
         {
@@ -159,7 +189,7 @@ def analise_dados(input, output, session, item):
                 + "eyJrIjoiZDJkYzJiMGQtNDQ1ZS00ZmIxLWEzYjMtMDliMjZjYTdkMDM2IiwidCI6ImUyZjc3ZDAwLTAxNjMtNGNmNi05MmIwLTQ4NGJhZmY5ZGY3ZCJ9"
             ],
             "rotulo": [""],
-            "modo": ["externo"],
+            "modo": ["app"],
         },
         # Dashboard de vendas ---------------------------------------------------
         {
@@ -175,7 +205,7 @@ def analise_dados(input, output, session, item):
                 + "eyJrIjoiMzg4NGIyNDMtODQ1Ny00YmY3LTkwZTUtNmU3YmY0ODZjNTE3IiwidCI6ImUyZjc3ZDAwLTAxNjMtNGNmNi05MmIwLTQ4NGJhZmY5ZGY3ZCJ9"
             ],
             "rotulo": [""],
-            "modo": ["externo"],
+            "modo": ["app"],
         },
         # Mercado de ações ------------------------------------------------------
         {
@@ -191,7 +221,7 @@ def analise_dados(input, output, session, item):
                 + "eyJrIjoiMDYwODRmZDctYmU4NS00M2Y4LThiZGUtZjhhOThjNGVmNWFhIiwidCI6ImUyZjc3ZDAwLTAxNjMtNGNmNi05MmIwLTQ4NGJhZmY5ZGY3ZCJ9"
             ],
             "rotulo": [""],
-            "modo": ["externo"],
+            "modo": ["app"],
         },
     ]
 
@@ -207,9 +237,11 @@ def analise_dados(input, output, session, item):
                 card_projeto(input, session, paineis_gestao, "logistico"),
                 card_projeto(input, session, paineis_gestao, "comercial"),
                 card_projeto(input, session, paineis_gestao, "financeiro"),
+                card_projeto(input, session, paineis_gestao, "apuracao"),
                 card_projeto(input, session, paineis_gestao, "fiscal"),
                 card_projeto(input, session, paineis_gestao, "monitoramento"),
                 card_projeto(input, session, paineis_gestao, "acessos"),
+                card_projeto(input, session, paineis_gestao, "primeiros_shiny"),
             ),
         )
 
@@ -229,4 +261,5 @@ def analise_dados(input, output, session, item):
         return ui.div(
             ui.h2("Análise de Dados com Excel"),
             ui.p("Em breve."),
+            class_="container py-4",
         )

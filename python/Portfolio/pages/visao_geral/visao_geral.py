@@ -6,7 +6,9 @@ def visao_geral(input, output, session):
     # DADOS ------------------------------------------------------------------
 
     github = "https://github.com/biuspoly/"
-    site_portfolio = "https://biuspoly.github.io/Shiny-Python-Portifolio/"
+    # Apps no Posit Connect Cloud
+    posit_r = "https://01a2190a-f130-f119-72e4-d16f0322add0.share.connect.posit.cloud/"
+    posit_py = "https://01a2190b-b942-a96c-d03c-a67adef5d830.share.connect.posit.cloud/"
 
     # Apresentação (no R: callout)
     apresentacao = {
@@ -71,7 +73,7 @@ def visao_geral(input, output, session):
             "selos": ["Shiny Python", "Polars"],
             "cor": "primary",
             "print": "prints/shiny_py_comercial.webp",
-            "link": site_portfolio + "comercial/",
+            "link": posit_py + "comercial/",
             "modo": "app",
         },
         # Acompanhamento Logístico ----------------------------------------------
@@ -82,19 +84,19 @@ def visao_geral(input, output, session):
             "selos": ["Shiny R", "DuckDB"],
             "cor": "info",
             "print": "prints/shiny_r_logistico.webp",
-            "link": site_portfolio + "r/logistico/",
+            "link": posit_r + "?painel=logistico",
             "modo": "app",
         },
-        # Congestionamento no TRF5 ----------------------------------------------
+        # TCC: gráficos de controle no TRF5 -------------------------------------
         {
-            "id": "trf5",
-            "titulo": "Congestionamento no TRF5",
-            "descricao": "Estudo de taxa de congestionamento e força de trabalho até 2021.",
-            "selos": ["R Markdown", "Estatística"],
+            "id": "tcc",
+            "titulo": "TCC: gráficos de controle no TRF5",
+            "descricao": "Gráficos de controle nos indicadores de eficiência do TRF5.",
+            "selos": ["Estatística", "R Markdown"],
             "cor": "success",
             "print": "prints/ufpe.png",
-            "link": "https://rstudio-pubs-static.s3.amazonaws.com/1018240_6c09a7b337324a8cbedadc9ffd9bc670.html",
-            "modo": "externo",
+            "link": "docs/tcc_marlon_amaral.pdf",  # a cópia do PDF do Repositório da UFPE
+            "modo": "pdf",
         },
         # Pipelines de dados ----------------------------------------------------
         {

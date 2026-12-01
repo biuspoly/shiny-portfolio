@@ -62,6 +62,19 @@ def automacoes(input, output, session):
             "rotulo": [""],
             "modo": ["repo"],
         },
+        # Power BI na TV (RSelenium) --------------------------------------------
+        {
+            "id": "powerbi_tv",
+            "titulo": "Power BI na TV",
+            "descricao": "Mostra painéis do Power BI em modo apresentação numa TV ou monitor, passando as páginas sozinho.",
+            "detalhes": "Depois de testar vários programas e plugins de navegador, a solução foi o RSelenium, pacote de R para automação de navegador. A automação roda direto numa máquina com R: basta informar o link do painel, quantas páginas mostrar e quantos segundos cada uma fica na tela. A demonstração usa o painel de performance, com dados fictícios.",
+            "logo": ["r.svg", "powerbi.svg"],
+            "cor": "primary",
+            "print": "prints/automacao_tv_powerbi.png",
+            "link": [""],
+            "rotulo": ["Ver demonstração"],
+            "modo": ["sem_link"],
+        },
     ]
 
     # SERVER ------------------------------------------------------------------
@@ -75,5 +88,6 @@ def automacoes(input, output, session):
             card_projeto(input, session, projetos, "comodato_cev"),
             card_projeto(input, session, projetos, "verificador_powerbi"),
             card_projeto(input, session, projetos, "senatran"),
+            card_projeto(input, session, projetos, "powerbi_tv"),
         ),
     )

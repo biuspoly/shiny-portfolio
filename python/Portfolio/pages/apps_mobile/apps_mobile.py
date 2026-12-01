@@ -41,8 +41,8 @@ def apps_mobile(input, output, session):
     # TODO: faixa de etapas (etapas)
 
     return ui.div(
-        ui.h2("Apps e Mobile"),
         grade_projetos(
+            "Apps e Mobile",
             card_projeto(input, session, projetos, "comodato_motorista"),
         ),
     )

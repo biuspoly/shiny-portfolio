@@ -97,8 +97,8 @@ def dev_open_source(input, output, session, item):
 
     if item == "pacotes":
         return ui.div(
-            ui.h2("Pacotes"),
             grade_projetos(
+                "Pacotes",
                 card_projeto(input, session, pacotes, "rnfe"),
                 card_projeto(input, session, pacotes, "veiculosbr"),
             ),
@@ -106,8 +106,8 @@ def dev_open_source(input, output, session, item):
 
     elif item == "jogos":
         return ui.div(
-            ui.h2("Jogos"),
             grade_projetos(
+                "Jogos",
                 card_projeto(input, session, jogos, "pekka_kana"),
                 card_projeto(input, session, jogos, "rivals_avenue"),
                 card_projeto(input, session, jogos, "yume"),

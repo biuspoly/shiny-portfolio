@@ -70,8 +70,8 @@ def automacoes(input, output, session):
     # TODO: faixa de etapas (etapas)
 
     return ui.div(
-        ui.h2("Automações"),
         grade_projetos(
+            "Automações",
             card_projeto(input, session, projetos, "comodato_cev"),
             card_projeto(input, session, projetos, "verificador_powerbi"),
             card_projeto(input, session, projetos, "senatran"),

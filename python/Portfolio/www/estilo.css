@@ -88,28 +88,16 @@
 
 /* ===== Card de projeto (core/card_projeto.py) ===== */
 
-/* Grade: colunas de 340px fixos, quantas couberem; o card não estica, em nenhuma tela */
-.grade-projetos {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, min(340px, 100%));
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-.grade-projetos > .card-projeto {
-  margin-bottom: 0;
-}
-
 .card-projeto {
   overflow: hidden;
   border: 0;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.12), 0 0.0625rem 0.125rem rgba(0, 0, 0, 0.08);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card-projeto:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  transform: translateY(-0.125rem);
+  box-shadow: 0 0.375rem 1rem rgba(0, 0, 0, 0.12);
 }
 
 /* Capa: print cortado em 16:10, alinhado pelo canto de cima */
@@ -133,7 +121,7 @@
   display: grid;
   place-items: center;
   color: #8795a3;
-  background: repeating-linear-gradient(135deg, #e6ebf0 0 12px, #dde3ea 12px 24px);
+  background: repeating-linear-gradient(135deg, #e6ebf0 0 0.75rem, #dde3ea 0.75rem 1.5rem);
 }
 
 /* Logos no canto superior esquerdo, menores que os do vitrine_r (2.25rem) */
@@ -151,7 +139,7 @@
   padding: 0.22rem;
   border-radius: 50%;
   background: #ffffff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 0.0625rem 0.25rem rgba(0, 0, 0, 0.25);
 }
 
 /* Descrição sempre com 2 linhas (corta com "…"), para os cards terem a mesma altura */
@@ -167,15 +155,15 @@
 /* Detalhes: branco com borda, diferente dos botões de versão */
 .card-projeto .btn-detalhes {
   background: #ffffff;
-  border: 1px solid #dee2e6;
+  border: 0.0625rem solid #dee2e6;
   color: #212529;
 }
 
 /* Em breve: borda tracejada, sem sombra */
 .card-projeto.card-em-breve {
   box-shadow: none;
-  outline: 2px dashed #b9c4cf;
-  outline-offset: -2px;
+  outline: 0.125rem dashed #b9c4cf;
+  outline-offset: -0.125rem;
 }
 
 .card-projeto.card-em-breve:hover {

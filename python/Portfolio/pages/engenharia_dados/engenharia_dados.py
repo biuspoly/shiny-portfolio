@@ -53,8 +53,8 @@ def engenharia_dados(input, output, session):
     # TODO: faixa de etapas (etapas)
 
     return ui.div(
-        ui.h2("Engenharia de Dados"),
         grade_projetos(
+            "Engenharia de Dados",
             card_projeto(input, session, projetos, "pipeline"),
             card_projeto(input, session, projetos, "webhooks"),
         ),

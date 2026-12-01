@@ -41,11 +41,17 @@ def modal_do_projeto(titulo, link, pdf=False):
     )
 
 
-def grade_projetos(*cards):
-    """Grade dos cards: cada card com 340px fixos, em qualquer página e em qualquer tela (cabem quantos
-    a largura permitir). Só numa tela mais estreita que 340px o card encolhe para caber.
-    O ui.layout_column_wrap não serve aqui: as colunas dele sempre esticam (1fr) para ocupar a linha."""
-    return ui.div(*cards, class_="grade-projetos")
+def grade_projetos(titulo, *cards):
+    """Título da página e grade dos cards, num container centralizado (a mesma margem dos dois lados).
+
+    O ui.layout_columns dá a cada card uma fração fixa da linha: 4 por linha em tela grande, 3, 2 e 1 no
+    celular. Uma página com 1 ou 2 cards não os estica: o card tem o mesmo tamanho em todas as páginas.
+    (O ui.layout_column_wrap não serve: as colunas dele esticam para ocupar a linha.)"""
+    return ui.div(
+        ui.h2(titulo, class_="mb-3"),
+        ui.layout_columns(*cards, col_widths={"sm": 12, "md": 6, "lg": 4, "xxl": 3}, gap="1.75rem", fill=False),
+        class_="container py-4",
+    )
 
 
 def card_projeto(input, session, projetos, id_projeto):

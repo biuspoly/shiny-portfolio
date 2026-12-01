@@ -39,8 +39,8 @@ def ciencia_dados(input, output, session):
     # TODO: faixa de etapas (etapas)
 
     return ui.div(
-        ui.h2("Ciência de Dados"),
         grade_projetos(
+            "Ciência de Dados",
             card_projeto(input, session, projetos, "rmd_trf5"),
         ),
     )

@@ -202,8 +202,8 @@ def analise_dados(input, output, session, item):
 
     if item == "gestao":
         return ui.div(
-            ui.h2("Painéis de gestão"),
             grade_projetos(
+                "Painéis de gestão",
                 card_projeto(input, session, paineis_gestao, "logistico"),
                 card_projeto(input, session, paineis_gestao, "comercial"),
                 card_projeto(input, session, paineis_gestao, "financeiro"),
@@ -215,8 +215,8 @@ def analise_dados(input, output, session, item):
 
     elif item == "powerbi":
         return ui.div(
-            ui.h2("Painéis em Power BI"),
             grade_projetos(
+                "Painéis em Power BI",
                 card_projeto(input, session, paineis_powerbi, "pbi_secoge"),
                 card_projeto(input, session, paineis_powerbi, "pbi_dengue"),
                 card_projeto(input, session, paineis_powerbi, "pbi_performance"),

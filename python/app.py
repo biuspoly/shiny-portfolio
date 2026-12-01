@@ -63,6 +63,9 @@ PAINEIS = [
     Painel("Acessos", "acessos"),
 ]
 
+# O portfólio em Shiny for Python (python/Portfolio): rota própria, fora dos cartões da página principal.
+PORTFOLIO = Painel("Portfolio", "portfolio")
+
 
 # Imports isolados por app -----------------------------------------------------------------------
 
@@ -218,6 +221,7 @@ app = Starlette(
         Route("/saude", saude),
         Mount("/img", app=StaticFiles(directory=RAIZ_APPS / "Vitrine" / "www" / "img"), name="img"),
         *[Mount(f"/{painel.rota}", app=AppSobDemanda(painel)) for painel in PAINEIS],
+        Mount(f"/{PORTFOLIO.rota}", app=AppSobDemanda(PORTFOLIO)),
     ]
 )
 

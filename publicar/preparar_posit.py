@@ -30,7 +30,7 @@ sys.stderr.reconfigure(encoding="utf-8")
 RAIZ = Path(__file__).resolve().parent.parent
 PY = RAIZ / "python"
 R_APPS = RAIZ / "r"
-APPS_PYTHON = ("Comercial", "Logistico", "Financeiro", "Apuracao", "Fiscal", "Monitoramento", "Acessos")
+APPS_PYTHON = ("Comercial", "Logistico", "Financeiro", "Apuracao", "Fiscal", "Monitoramento", "Acessos", "Portfolio")
 REQUIREMENTS = PY / "requirements.txt"
 MANIFEST = R_APPS / "manifest.json"
 

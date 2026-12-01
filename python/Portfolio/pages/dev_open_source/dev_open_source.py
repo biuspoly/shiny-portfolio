@@ -1,0 +1,115 @@
+from shiny import ui
+
+from core.card_projeto import card_projeto, grade_projetos
+
+
+def dev_open_source(input, output, session, item):
+
+    # DADOS ------------------------------------------------------------------
+
+    # Etapas do processo (faixa antes dos cards)
+    etapas = [
+        {"titulo": "Especificação", "descricao": "Documentação oficial.", "icone": "book", "cor": "primary"},
+        {"titulo": "Código", "descricao": "R, Python, C++ e Godot.", "icone": "code", "cor": "purple"},
+        {"titulo": "Testes", "descricao": "Casos e exemplos.", "icone": "vial-circle-check", "cor": "teal"},
+        {"titulo": "Publicação", "descricao": "Repositório no GitHub.", "icone": "github", "cor": "orange"},
+    ]
+
+    github = "https://github.com/biuspoly/"
+
+    # Pacotes: um dicionário por projeto; valores de cada versão em listas, na mesma ordem
+    pacotes = [
+        # RNFe ------------------------------------------------------------------
+        {
+            "id": "rnfe",
+            "titulo": "RNFe",
+            "descricao": "Documentos fiscais eletrônicos brasileiros em R: XML, assinatura, SEFAZ e PDFs.",
+            "detalhes": "NF-e, NFC-e, CT-e, GTV-e, MDF-e e NFS-e: montar o XML pelo schema, assinar, comunicar com a SEFAZ, ler os documentos em tabelas e gerar os PDFs (DANFE, DACTE, DAMDFE, DANFSe). Feito com ajuda do Claude.",
+            "logo": ["r.svg"],
+            "cor": "info",
+            "print": "prints/repo_rnfe.png",
+            "link": [github + "RNFe"],
+            "rotulo": [""],
+            "modo": ["repo"],
+        },
+        # veiculosbr ------------------------------------------------------------
+        {
+            "id": "veiculosbr",
+            "titulo": "veiculosbr",
+            "descricao": "Placa (antiga e Mercosul), RENAVAM e preço FIPE de veículos brasileiros, em R e Python.",
+            "detalhes": "Valida e converte placas antigas e Mercosul, valida RENAVAM e consulta o preço FIPE, inclusive a partir da placa. O mesmo pacote existe em R e em Python. Feito com ajuda do Claude.",
+            "logo": ["r.svg", "python.svg"],
+            "cor": "info",
+            "print": "prints/repo_veiculosbr.png",
+            "link": [github + "veiculosbr/tree/main/r", github + "veiculosbr/tree/main/python"],
+            "rotulo": ["Pacote R", "Pacote Python"],
+            "modo": ["repo", "repo"],
+        },
+    ]
+
+    # Jogos: um dicionário por projeto
+    jogos = [
+        # Pekka Kana 2 para Nintendo Switch -------------------------------------
+        {
+            "id": "pekka_kana",
+            "titulo": "Pekka Kana 2 para Nintendo Switch",
+            "descricao": "Port nativo (homebrew) de Pekka Kana 2 para Nintendo Switch.",
+            "detalhes": "Port do jogo Pekka Kana 2 em C++ para rodar nativamente no Nintendo Switch (homebrew). Feito com ajuda do Claude.",
+            "logo": ["cpp.svg"],
+            "cor": "primary",
+            "print": "prints/cpp_pekka_kana.png",
+            "link": [github + "pekka-kana-2-switch"],
+            "rotulo": [""],
+            "modo": ["repo"],
+        },
+        # Rivals Avenue ---------------------------------------------------------
+        {
+            "id": "rivals_avenue",
+            "titulo": "Rivals Avenue",
+            "descricao": "Jogo em desenvolvimento na Godot Engine.",
+            "detalhes": "Projeto pessoal de jogo na Godot Engine (GDScript). Repositório ainda privado. Feito com ajuda do Claude.",
+            "logo": ["godot.svg"],
+            "cor": "primary",
+            "print": "prints/godot_rivals_avenue.png",
+            "link": ["#"],
+            "rotulo": [""],
+            "modo": ["em_breve"],
+        },
+        # Yume em PT-BR no Switch -----------------------------------------------
+        {
+            "id": "yume",
+            "titulo": "Yume em PT-BR no Switch",
+            "descricao": "Tradução para português e guia para jogar Yume no Nintendo Switch.",
+            "detalhes": "Tradução PT-BR do jogo Yume e o passo a passo para rodá-lo no Nintendo Switch. Feito com ajuda do Claude.",
+            "logo": ["python.svg"],
+            "cor": "primary",
+            "print": "prints/repo_yume_switch_ptbr.png",
+            "link": [github + "yume-switch-ptbr"],
+            "rotulo": [""],
+            "modo": ["repo"],
+        },
+    ]
+
+    # SERVER ------------------------------------------------------------------
+
+    # UI ----------------------------------------------------------------------
+    # TODO: faixa de etapas (etapas)
+
+    if item == "pacotes":
+        return ui.div(
+            ui.h2("Pacotes"),
+            grade_projetos(
+                card_projeto(input, session, pacotes, "rnfe"),
+                card_projeto(input, session, pacotes, "veiculosbr"),
+            ),
+        )
+
+    elif item == "jogos":
+        return ui.div(
+            ui.h2("Jogos"),
+            grade_projetos(
+                card_projeto(input, session, jogos, "pekka_kana"),
+                card_projeto(input, session, jogos, "rivals_avenue"),
+                card_projeto(input, session, jogos, "yume"),
+            ),
+        )

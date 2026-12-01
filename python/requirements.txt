@@ -36,3 +36,4 @@ holidays
 et-xmlfile
 pypdf
 tzdata
+libsass

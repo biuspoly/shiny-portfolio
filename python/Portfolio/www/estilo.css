@@ -1,0 +1,171 @@
+/* Dropdown da navbar no estilo do menu lateral do vitrine_r (bs4Dash, core/tema.R):
+   fundo azul-marinho, texto cinza-azulado, item ativo destacado. */
+.navbar .dropdown-menu {
+  min-width: 18rem;
+  padding: 0.5rem;
+  background: #1a2734;
+  border: 0;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.25);
+}
+
+/* Animação ao abrir: o menu "desce", crescendo de cima para baixo */
+.navbar .dropdown-menu.show {
+  animation: abrir-menu 0.25s ease-out;
+}
+
+@keyframes abrir-menu {
+  from { clip-path: inset(0 0 100% 0); opacity: 0.4; }
+  to   { clip-path: inset(0 0 0 0);    opacity: 1; }
+}
+
+/* Títulos de seção ("Análise de Dados") e separador */
+.navbar .dropdown-header {
+  padding: 0.5rem 0.75rem 0.25rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #7f93a5;
+}
+
+.navbar .dropdown-divider {
+  margin: 0.35rem 0;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Itens */
+.navbar .dropdown-item {
+  padding: 0.65rem 1rem;
+  margin: 0.15rem 0;
+  border-radius: 0.35rem;
+  color: #b8c7ce;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.navbar .dropdown-item:hover,
+.navbar .dropdown-item:focus {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+.navbar .dropdown-item.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.mm-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Ícone e logo do mesmo tamanho, levemente apagados como no R */
+.mm-icone {
+  width: 1.25rem;
+  display: inline-flex;
+  justify-content: center;
+  opacity: 0.8;
+}
+
+.mm-icone img {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.navbar .dropdown-item:hover .mm-icone,
+.navbar .dropdown-item.active .mm-icone {
+  opacity: 1;
+}
+
+/* Descrição opcional, embaixo do título */
+.mm-desc {
+  font-size: 0.8rem;
+  white-space: normal;
+  color: #8aa0b2;
+}
+
+
+/* ===== Card de projeto (core/card_projeto.py) ===== */
+.card-projeto {
+  overflow: hidden;
+  border: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-projeto:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Capa: print cortado em 16:10, alinhado pelo canto de cima */
+.card-projeto .capa {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #dfe5ec;
+}
+
+.card-projeto .capa > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  display: block;
+}
+
+.card-projeto .capa-vazia {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #8795a3;
+  background: repeating-linear-gradient(135deg, #e6ebf0 0 12px, #dde3ea 12px 24px);
+}
+
+/* Logos no canto superior esquerdo, menores que os do vitrine_r (2.25rem) */
+.card-projeto .capa-logos {
+  position: absolute;
+  top: 0.55rem;
+  left: 0.55rem;
+  display: flex;
+  gap: 0.3rem;
+}
+
+.card-projeto .logo-circulo {
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: 0.22rem;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* Detalhes: branco com borda, diferente dos botões de versão */
+.card-projeto .btn-detalhes {
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  color: #212529;
+}
+
+/* Em breve: borda tracejada, sem sombra */
+.card-projeto.card-em-breve {
+  box-shadow: none;
+  outline: 2px dashed #b9c4cf;
+  outline-offset: -2px;
+}
+
+.card-projeto.card-em-breve:hover {
+  transform: none;
+}
+
+/* Modal do projeto: iframe ocupando a altura da tela */
+.modal-projeto-iframe {
+  width: 100%;
+  height: 75vh;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-projeto { transition: none; }
+}

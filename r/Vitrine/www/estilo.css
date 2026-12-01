@@ -105,3 +105,19 @@ body.modal-open { padding-right: 0 !important; overflow: visible; }
 .modal-dialog.modal-xl { max-width: 96vw !important; }
 .modal-dialog.modal-xl { margin-top: 1rem; margin-bottom: 1rem; }
 .modal-projeto-iframe { width: 100%; height: calc(100vh - 200px); border: 0; display: block; }
+
+
+/* Sobre Mim (pages/sobre_mim/sobre_mim.R) */
+.perfil { text-align: center; }
+.perfil-avatar {
+  width: 6rem; height: 6rem; margin: 0.5rem auto 1rem; border-radius: 50%;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, #2a6496, #00c0ef);
+  color: #ffffff; font-size: 2.2rem; font-weight: 700; letter-spacing: 0.05em;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.15);
+}
+.perfil-links { display: flex; justify-content: center; gap: 0.5rem; }
+.texto-sobre { text-align: justify; line-height: 1.6; }
+.grupo-competencias { margin-bottom: 0.9rem; }
+.grupo-competencias .badge { margin: 0 0.25rem 0.35rem 0; font-size: 0.8rem; font-weight: 500; }
+.grupo-competencias:last-child { margin-bottom: 0; }

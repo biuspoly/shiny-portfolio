@@ -180,3 +180,55 @@
 @media (prefers-reduced-motion: reduce) {
   .card-projeto { transition: none; }
 }
+
+
+/* ===== Visão Geral e Sobre Mim ===== */
+
+/* Cores que o Bootstrap 5 não tem, iguais às do AdminLTE do vitrine_r */
+.bg-teal   { background-color: #39cccc !important; color: #ffffff; }
+.bg-indigo { background-color: #6610f2 !important; color: #ffffff; }
+.bg-purple { background-color: #605ca8 !important; color: #ffffff; }
+.bg-orange { background-color: #ff851b !important; color: #ffffff; }
+.bg-navy   { background-color: #001f3f !important; color: #ffffff; }
+
+/* Apresentação e "Próximos projetos": borda colorida à esquerda (o callout do bs4Dash) */
+.callout-card { border: 0; border-left: 0.3rem solid #00c0ef; padding: 1rem 1.25rem;
+  box-shadow: 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.12); }
+.callout-card.callout-warning { border-left-color: #f39c12; }
+.apresentacao { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+/* Blocos de área (o infoBox do bs4Dash): o bloco inteiro é clicável */
+.area-bloco { position: relative; display: flex; align-items: center; gap: 0.9rem; background: #ffffff;
+  border-radius: 0.375rem; padding: 0.6rem; box-shadow: 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease; }
+.area-bloco:hover { transform: scale(1.02); }
+.area-icone { width: 4rem; height: 4rem; flex: none; border-radius: 0.3rem; display: grid; place-items: center; font-size: 1.6rem; }
+.area-icone svg { fill: currentColor; }
+.area-titulo { display: block; color: #6c757d; }
+.area-valor { display: block; font-weight: 700; }
+.area-botao { position: absolute; inset: 0; opacity: 0; border: 0; }
+
+/* Cartões da página Sobre Mim */
+.card-sobre { border: 0; border-top: 0.2rem solid #2a6496; box-shadow: 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.12); }
+.perfil { text-align: center; }
+.perfil-avatar { width: 6rem; height: 6rem; margin: 0.5rem auto 1rem; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(135deg, #2a6496, #00c0ef); color: #ffffff; font-size: 2.2rem; font-weight: 700;
+  letter-spacing: 0.05em; box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.15); }
+.perfil-links { display: flex; justify-content: center; gap: 0.5rem; }
+.texto-sobre { text-align: justify; line-height: 1.6; }
+.callout-info { border-left: 0.3rem solid #00c0ef; background: #f4fbfd; padding: 0.75rem 1rem; border-radius: 0.25rem; }
+.grupo-competencias { margin-bottom: 0.9rem; }
+.grupo-competencias .badge { font-weight: 500; font-size: 0.8rem; }
+
+/* Linha do tempo (o timelineBlock do bs4Dash) */
+.linha-do-tempo { position: relative; padding-left: 3rem; }
+.linha-do-tempo::before { content: ""; position: absolute; left: 1rem; top: 0; bottom: 0; width: 0.2rem; background: #dee2e6; border-radius: 0.1rem; }
+.tl-item { position: relative; margin-bottom: 1rem; }
+.tl-item:last-child { margin-bottom: 0; }
+.tl-icone { position: absolute; left: -2.95rem; top: 0.4rem; width: 2rem; height: 2rem; border-radius: 50%;
+  display: grid; place-items: center; font-size: 0.85rem; color: #ffffff; }
+.tl-icone svg { fill: currentColor; }
+.tl-conteudo { background: #ffffff; border-radius: 0.3rem; box-shadow: 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.12); padding: 0.6rem 0.9rem; }
+.tl-cabecalho { display: flex; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.3rem; }
+.tl-titulo { font-weight: 600; }
+.tl-periodo { color: #8795a3; font-size: 0.85rem; white-space: nowrap; }

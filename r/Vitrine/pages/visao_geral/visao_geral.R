@@ -107,7 +107,7 @@ visao_geral = function(){
           column(
             width = 9,
             h5("Análise de dados · Estatística · Ciência de dados"),
-            p("Painéis, pipelines, automações e aplicações com dados, em R e Python.")
+            p("Estatístico pela UFPE e analista de dados. Painéis, pipelines e automações em R e Python, com dados reais de operação.")
           ),
           column(
             width = 3,

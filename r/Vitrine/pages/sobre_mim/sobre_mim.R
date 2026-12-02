@@ -56,6 +56,7 @@ sobre_mim = function(){
     h2("Sobre Mim"),
 
     fluidRow(
+      class = "linha-mesma-altura",
 
       # Cartão de perfil
       box(
@@ -121,6 +122,7 @@ sobre_mim = function(){
 
     # Números
     fluidRow(
+      class = "linha-mesma-altura",
       lapply(seq_len(nrow(numeros)), function(i) {
         valueBox(
           value = h4(numeros$valor[i], class = "mb-0"),
@@ -134,6 +136,7 @@ sobre_mim = function(){
     ),
 
     fluidRow(
+      class = "linha-mesma-altura",
 
       # Trajetória
       box(

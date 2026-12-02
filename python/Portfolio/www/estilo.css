@@ -197,16 +197,14 @@
 .callout-card.callout-warning { border-left-color: #f39c12; }
 .apresentacao { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 
-/* Blocos de área (o infoBox do bs4Dash): o bloco inteiro é clicável */
-.area-bloco { position: relative; display: flex; align-items: center; gap: 0.9rem; background: #ffffff;
-  border-radius: 0.375rem; padding: 0.6rem; box-shadow: 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.12);
-  transition: transform 0.2s ease; }
+/* Blocos de área (ui.value_box; no R, infoBox): o bloco inteiro é clicável */
+.area-bloco { border: 0; box-shadow: 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.12); transition: transform 0.2s ease; }
 .area-bloco:hover { transform: scale(1.02); }
-.area-icone { width: 4rem; height: 4rem; flex: none; border-radius: 0.3rem; display: grid; place-items: center; font-size: 1.6rem; }
+.area-bloco .value-box-title { color: #6c757d; font-size: 1rem; margin-bottom: 0.15rem; }
+.area-bloco .value-box-value { font-size: 1.05rem; font-weight: 700; }
+.area-icone { width: 4rem; height: 4rem; border-radius: 0.3rem; display: grid; place-items: center; font-size: 1.6rem; }
 .area-icone svg { fill: currentColor; }
-.area-titulo { display: block; color: #6c757d; }
-.area-valor { display: block; font-weight: 700; }
-.area-botao { position: absolute; inset: 0; opacity: 0; border: 0; }
+.area-botao { opacity: 0; position: absolute; inset: 0; border: 0; }
 
 /* Cartões da página Sobre Mim */
 .card-sobre { border: 0; border-top: 0.2rem solid #2a6496; box-shadow: 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.12); }
@@ -225,7 +223,7 @@
 .linha-do-tempo::before { content: ""; position: absolute; left: 1rem; top: 0; bottom: 0; width: 0.2rem; background: #dee2e6; border-radius: 0.1rem; }
 .tl-item { position: relative; margin-bottom: 1rem; }
 .tl-item:last-child { margin-bottom: 0; }
-.tl-icone { position: absolute; left: -2.95rem; top: 0.4rem; width: 2rem; height: 2rem; border-radius: 50%;
+.tl-icone { position: absolute; left: -2.95rem; top: 50%; transform: translateY(-50%); width: 2rem; height: 2rem; border-radius: 50%;
   display: grid; place-items: center; font-size: 0.85rem; color: #ffffff; }
 .tl-icone svg { fill: currentColor; }
 .tl-conteudo { background: #ffffff; border-radius: 0.3rem; box-shadow: 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.12); padding: 0.6rem 0.9rem; }

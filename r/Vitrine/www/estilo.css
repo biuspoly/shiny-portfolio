@@ -121,3 +121,11 @@ body.modal-open { padding-right: 0 !important; overflow: visible; }
 .grupo-competencias { margin-bottom: 0.9rem; }
 .grupo-competencias .badge { margin: 0 0.25rem 0.35rem 0; font-size: 0.8rem; font-weight: 500; }
 .grupo-competencias:last-child { margin-bottom: 0; }
+
+/* Sobre Mim: quadros da mesma linha com a mesma altura (a coluna já estica; o card acompanha) */
+.linha-mesma-altura > [class*="col-"] > .card { height: calc(100% - 1rem); }
+
+/* Linha do tempo do Sobre Mim: ícone no meio da altura do cartão do item */
+#conteudo_sobre_mim .timeline > div > i { top: 50%; transform: translateY(-50%); }
+.linha-mesma-altura > [class*="col-"] > .small-box { height: calc(100% - 1rem); display: flex; flex-direction: column; }
+.linha-mesma-altura > [class*="col-"] > .small-box > .inner { flex: 1; }

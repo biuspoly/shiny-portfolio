@@ -174,15 +174,15 @@ def visao_geral(input, output, session):
         class_="callout-card",
     )
 
+    # No R: infoBox. Aqui, ui.value_box com o quadrado colorido do ícone à esquerda.
     blocos_areas = [
-        ui.div(
-            ui.div(fa.icon_svg(area["icone"]), class_=f"area-icone bg-{area['cor']}"),
-            ui.div(
-                ui.span(area["titulo"], class_="area-titulo"),
-                ui.span(area["valor"], class_="area-valor"),
-            ),
+        ui.value_box(
+            area["titulo"],
+            area["valor"],
             # o botão cobre o bloco inteiro (stretched-link): clicar em qualquer ponto abre a aba
             ui.input_action_button(f"bt_area_{area['aba']}", area["titulo"], class_="stretched-link area-botao"),
+            showcase=ui.div(fa.icon_svg(area["icone"]), class_=f"area-icone bg-{area['cor']}"),
+            showcase_layout="left center",
             class_="area-bloco",
         )
         for area in areas

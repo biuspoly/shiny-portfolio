@@ -40,10 +40,20 @@ def card_destaque(input, session, projetos, id_projeto):
         )
     elif modo == "externo":
         botao = ui.a(
-            fa.icon_svg("up-right-from-square"), " Ver projeto", href=projeto["link"], target="_blank", class_="btn btn-primary btn-sm"
+            fa.icon_svg("up-right-from-square"),
+            " Ver projeto",
+            href=projeto["link"],
+            target="_blank",
+            class_="btn btn-primary btn-sm",
         )
     else:
-        botao = ui.a(fa.icon_svg("github"), " Ver no GitHub", href=projeto["link"], target="_blank", class_="btn btn-primary btn-sm")
+        botao = ui.a(
+            fa.icon_svg("github"),
+            " Ver no GitHub",
+            href=projeto["link"],
+            target="_blank",
+            class_="btn btn-primary btn-sm",
+        )
 
     # UI ----------------------------------------------------------------------
 

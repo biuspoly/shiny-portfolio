@@ -68,7 +68,12 @@ def sobre_mim(input, output, session):
         {"grupo": "Linguagens", "itens": ["R", "SQL", "Python", "DAX"], "cor": "primary"},
         {
             "grupo": "Estatística",
-            "itens": ["Controle estatístico de processo", "Testes de hipótese", "Séries temporais", "Análise exploratória"],
+            "itens": [
+                "Controle estatístico de processo",
+                "Testes de hipótese",
+                "Séries temporais",
+                "Análise exploratória",
+            ],
             "cor": "success",
         },
         {
@@ -76,7 +81,11 @@ def sobre_mim(input, output, session):
             "itens": ["Power BI", "Qlik Sense", "ggplot2", "Plotly", "ECharts", "Leaflet", "Excel"],
             "cor": "warning",
         },
-        {"grupo": "Dados", "itens": ["MySQL", "Oracle", "DuckDB", "Parquet", "tidyverse", "Polars", "pandas"], "cor": "info"},
+        {
+            "grupo": "Dados",
+            "itens": ["MySQL", "Oracle", "DuckDB", "Parquet", "tidyverse", "Polars", "pandas"],
+            "cor": "info",
+        },
         {
             "grupo": "Aplicações",
             "itens": ["R Shiny", "Shiny for Python", "shinyMobile", "AppSheet", "Power Apps"],
@@ -95,8 +104,20 @@ def sobre_mim(input, output, session):
             ui.p("Analista de Dados · Estatístico (UFPE)", class_="text-muted mb-1"),
             ui.p(fa.icon_svg("location-dot"), " Recife/PE", class_="text-muted"),
             ui.div(
-                ui.a(fa.icon_svg("linkedin"), " LinkedIn", href=link_linkedin, target="_blank", class_="btn btn-primary btn-sm"),
-                ui.a(fa.icon_svg("github"), " GitHub", href=link_github, target="_blank", class_="btn btn-secondary btn-sm"),
+                ui.a(
+                    fa.icon_svg("linkedin"),
+                    " LinkedIn",
+                    href=link_linkedin,
+                    target="_blank",
+                    class_="btn btn-primary btn-sm",
+                ),
+                ui.a(
+                    fa.icon_svg("github"),
+                    " GitHub",
+                    href=link_github,
+                    target="_blank",
+                    class_="btn btn-secondary btn-sm",
+                ),
                 class_="perfil-links",
             ),
             class_="perfil",
@@ -104,7 +125,12 @@ def sobre_mim(input, output, session):
         ui.hr(),
         ui.h6("Formação", class_="text-uppercase text-muted"),
         ui.p(ui.strong("Bacharelado em Estatística"), ui.br(), "Universidade Federal de Pernambuco (UFPE), 2022"),
-        ui.p(ui.strong("Técnico em Programação de Jogos Digitais"), ui.br(), "Faculdade Joaquim Nabuco, 2015", class_="mb-0"),
+        ui.p(
+            ui.strong("Técnico em Programação de Jogos Digitais"),
+            ui.br(),
+            "Faculdade Joaquim Nabuco, 2015",
+            class_="mb-0",
+        ),
         class_="card-sobre borda-primary",
     )
 

@@ -182,7 +182,8 @@ def visao_geral(input, output, session):
             # o botão cobre o bloco inteiro (stretched-link): clicar em qualquer ponto abre a aba
             ui.input_action_button(f"bt_area_{area['aba']}", area["titulo"], class_="stretched-link area-botao"),
             showcase=ui.div(fa.icon_svg(area["icone"]), class_=f"area-icone bg-{area['cor']}"),
-            showcase_layout="left center",
+            # largura fixa: sem ela, o espaço do ícone cresce com a tela e o ícone estoura o quadrado
+            showcase_layout=ui.showcase_left_center(width="5rem", max_height="4rem"),
             class_="area-bloco",
         )
         for area in areas

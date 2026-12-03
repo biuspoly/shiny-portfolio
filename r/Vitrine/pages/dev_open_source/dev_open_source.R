@@ -41,6 +41,20 @@ dev_open_source = function(item){
       link      = paste0(github, "veiculosbr/tree/main/r;", github, "veiculosbr/tree/main/python"),
       rotulo    = "Pacote R;Pacote Python",
       modo      = "repo"
+    ),
+
+    # RJud ------------------------------------------------------------------
+    data.frame(
+      id        = "rjud",
+      titulo    = "RJud",
+      descricao = "Processos judiciais brasileiros por fontes públicas em R: DataJud, DJEN, teor das decisões e monitoramento.",
+      detalhes  = "Acompanha a tramitação de processos judiciais usando só fontes públicas e oficiais, sem certificado e sem autenticação em dois fatores: a API Pública do DataJud (classe, órgão e os movimentos de todas as instâncias) e o DJEN (comunicações com o texto da decisão e a certidão em PDF). Descobre processos pelo nome da parte ou pela OAB, baixa o teor das decisões e monitora novidades. Não baixa autos. Feito com ajuda do Claude.",
+      logo      = "r.svg",
+      cor       = "info",
+      print     = "prints/repo_rjud.png",
+      link      = paste0(github, "RJud"),
+      rotulo    = "",
+      modo      = "repo"
     )
   )
 
@@ -98,7 +112,8 @@ dev_open_source = function(item){
       h2("Pacotes"),
       faixa_etapas(etapas, "Etapas de um projeto aberto"),
       fluidRow(card_projeto(pacotes, "rnfe")),
-      fluidRow(card_projeto(pacotes, "veiculosbr"))
+      fluidRow(card_projeto(pacotes, "veiculosbr")),
+      fluidRow(card_projeto(pacotes, "rjud"))
     )
 
   } else if (item == "jogos") {

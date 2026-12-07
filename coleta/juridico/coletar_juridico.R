@@ -69,6 +69,19 @@ para_data_hora <- function(texto) {
   saida
 }
 
+# O órgão às vezes traz o nome do magistrado ("Gab. Des. Fulano na Câmara Cível", "GADES - FULANO",
+# "GABINETE DA DESEMBARGADORA FULANA", "... - Juíza Convocada Dra. Fulana"): fica só o cargo.
+# A mesma regra dos dois apps (r/Juridico/pages/Dados/dados_juridico.R e python/Juridico/core/dados.py).
+sem_magistrado <- function(x) {
+  x <- as.character(x)
+  x <- sub("(?i)\\s*-\\s*Ju[ií�]za?\\s+Convocad[oa]\\b.*$", "", x, perl = TRUE)
+  x[grepl("(?i)^GADES\\b", x, perl = TRUE)] <- "Gabinete de Desembargador(a)"
+  nome <- "\\s+(?!VICE|PRESID).+?(?=\\s+n[oa]\\s+|\\s*\\(|$)"
+  inicio <- "(?i)^(?:Gab\\.|Gabinete)\\s+(?:d[oa]\\s+)?"
+  x <- sub(paste0(inicio, "Des(?:embargadora?|[ªa�]\\.?|\\.)", nome), "Gab. de Desembargador(a)", x, perl = TRUE)
+  sub(paste0(inicio, "Ju[ií�]za?", nome), "Gab. de Juiz(a)", x, perl = TRUE)
+}
+
 inicio_coleta <- Sys.time()
 data_fim <- Sys.Date()
 data_inicio <- data_fim - DIAS
@@ -99,7 +112,7 @@ for (razao in names(BANCOS)) {
         tipo = com$tipo,
         documento = com$documento,
         classe = com$classe,
-        orgao = com$orgao,
+        orgao = sem_magistrado(com$orgao),
         stringsAsFactors = FALSE
       )
     }
@@ -179,7 +192,7 @@ for (indice in which(precisa)) {
   cadastros[[numero]] <- data.frame(
     numero = numero,
     classe_datajud = campo("classe"),
-    orgao_julgador = campo("orgao_julgador"),
+    orgao_julgador = sem_magistrado(campo("orgao_julgador")),
     grau = campo("grau"),
     data_ajuizamento = as.Date(para_data_hora(campo("data_ajuizamento"))),
     # Com erro (em geral o 429 do DataJud), fica sem data: a próxima coleta tenta de novo.

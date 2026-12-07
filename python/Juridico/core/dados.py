@@ -133,6 +133,7 @@ def carregar() -> Base:
     processos = processos.with_columns(
         pl.col("classe").map_elements(normalizar_classe, return_dtype=pl.String),
         pl.col("orgao").map_elements(normalizar_orgao, return_dtype=pl.String),
+        pl.col("orgao_julgador").map_elements(sem_magistrado, return_dtype=pl.String),
         dia_movimento.alias("ultimo_movimento_dia"),
     ).with_columns(
         (pl.lit(referencia) - pl.col("ultimo_movimento_dia")).dt.total_days().alias("dias_sem_movimento"),
@@ -140,6 +141,7 @@ def carregar() -> Base:
     comunicacoes = comunicacoes.with_columns(
         pl.col("classe").map_elements(normalizar_classe, return_dtype=pl.String),
         pl.col("documento").map_elements(normalizar_documento, return_dtype=pl.String),
+        pl.col("orgao").map_elements(normalizar_orgao, return_dtype=pl.String),
     )
 
     base = Base(processos, comunicacoes, movimentos, coletas, referencia, _atualizado_em())
@@ -189,7 +191,28 @@ def normalizar_documento(texto: str | None) -> str:
 
 
 def normalizar_orgao(texto: str | None) -> str:
-    return texto.strip() if texto else "Não informado"
+    return sem_magistrado(texto.strip()) if texto else "Não informado"
+
+
+# O órgão às vezes traz o nome do magistrado ("Gab. Des. Fulano na Câmara Cível", "GADES - FULANO",
+# "GABINETE DA DESEMBARGADORA FULANA", "... - Juíza Convocada Dra. Fulana"): fica só o cargo.
+# "�" é o acento que já chega quebrado do DataJud de alguns tribunais ("Des�.").
+_CONVOCADO = re.compile(r"\s*-\s*Ju[ií�]za?\s+Convocad[oa]\b.*$", re.IGNORECASE)
+_GADES = re.compile(r"^GADES\b", re.IGNORECASE)
+_GABINETE = re.compile(
+    r"^(?:Gab\.|Gabinete)\s+(?:d[oa]\s+)?(?:(Des(?:embargadora?|[ªa�]\.?|\.))|Ju[ií�]za?)"
+    r"\s+(?!VICE|PRESID).+?(?=\s+n[oa]\s+|\s*\(|$)",
+    re.IGNORECASE,
+)
+
+
+def sem_magistrado(texto: str | None) -> str | None:
+    if not texto:
+        return texto
+    texto = _CONVOCADO.sub("", texto)
+    if _GADES.match(texto):
+        return "Gabinete de Desembargador(a)"
+    return _GABINETE.sub(lambda m: "Gab. de Desembargador(a)" if m.group(1) else "Gab. de Juiz(a)", texto)
 
 
 def so_digitos(texto: str) -> str:

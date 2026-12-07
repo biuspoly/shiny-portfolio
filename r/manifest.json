@@ -3927,13 +3927,13 @@
       "checksum": "4e0db4a8a0315e4950487094012157ec"
     },
     "Juridico/data/comunicacoes.parquet": {
-      "checksum": "9c4f99c29d762a98fd9d948da123a8c5"
+      "checksum": "fb221695379f5e66888a927e1eaf11a3"
     },
     "Juridico/data/movimentos.parquet": {
       "checksum": "eb7cf990c4b48203915a494460d8264a"
     },
     "Juridico/data/processos.parquet": {
-      "checksum": "398584014917479321a749ffd3dddcb4"
+      "checksum": "0456ec2f67f93e7f972a94b292cd6160"
     },
     "Juridico/pages/Coletas/pag_coletas.R": {
       "checksum": "f28ef70ebf7fd89922d7654602936f5c"
@@ -3942,7 +3942,7 @@
       "checksum": "605a007b6643b60426325bdd47c0bffd"
     },
     "Juridico/pages/Dados/dados_juridico.R": {
-      "checksum": "2d5d67ee524f4bf94d6a9be56a69f91d"
+      "checksum": "e9135166979bc97eb01f99d371a71d17"
     },
     "Juridico/pages/Dados/funcoes_tela.R": {
       "checksum": "fc9ce757c3b29cacc96a42ff18c40152"

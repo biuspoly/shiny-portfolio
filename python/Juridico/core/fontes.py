@@ -21,7 +21,7 @@ from dataclasses import dataclass, field
 from datetime import date
 
 from core.compat import NO_NAVEGADOR
-from core.dados import formatar_cnj, normalizar_classe, so_digitos
+from core.dados import formatar_cnj, normalizar_classe, sem_magistrado, so_digitos
 
 DATAJUD_URL = os.environ.get("DATAJUD_BASE_URL", "https://api-publica.datajud.cnj.jus.br")
 DJEN_URL = os.environ.get("DJEN_BASE_URL", "https://comunicaapi.pje.jus.br/api/v1/comunicacao")
@@ -187,7 +187,7 @@ async def datajud(numero: str) -> tuple[dict, list[dict]]:
     graus = sorted({o["_source"].get("grau") for o in ocorrencias if o.get("_source", {}).get("grau")})
     dados = {
         "classe": (cadastro.get("classe") or {}).get("nome"),
-        "orgao_julgador": (cadastro.get("orgaoJulgador") or {}).get("nome"),
+        "orgao_julgador": sem_magistrado((cadastro.get("orgaoJulgador") or {}).get("nome")),
         "grau": ", ".join(graus) or None,
         "data_ajuizamento": cadastro.get("dataAjuizamento"),
         "assuntos": [a.get("nome") for a in (cadastro.get("assuntos") or []) if isinstance(a, dict) and a.get("nome")],
@@ -230,7 +230,7 @@ async def djen(numero: str, paginas: int = 2) -> list[dict]:
                 "tipo": item.get("tipoComunicacao") or item.get("tipo_comunicacao") or "",
                 "documento": item.get("tipoDocumento") or "",
                 "classe": normalizar_classe(item.get("nomeClasse")),
-                "orgao": item.get("nomeOrgao") or item.get("nome_orgao") or "",
+                "orgao": sem_magistrado(item.get("nomeOrgao") or item.get("nome_orgao") or ""),
             }
         )
     return sorted([c for c in comunicacoes if c["data"]], key=lambda c: c["data"], reverse=True)

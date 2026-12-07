@@ -107,6 +107,20 @@ para_data_hora <- function(texto) {
   saida
 }
 
+# O órgão às vezes traz o nome do magistrado ("Gab. Des. Fulano na Câmara Cível", "GADES - FULANO",
+# "GABINETE DA DESEMBARGADORA FULANA", "... - Juíza Convocada Dra. Fulana"): fica só o cargo.
+# � é o acento que já chega quebrado do DataJud de alguns tribunais ("Des�."). A mesma regra
+# do app em Python e da coleta.
+sem_magistrado <- function(x) {
+  x <- as.character(x)
+  x <- sub("(?i)\\s*-\\s*Ju[ií�]za?\\s+Convocad[oa]\\b.*$", "", x, perl = TRUE)
+  x[grepl("(?i)^GADES\\b", x, perl = TRUE)] <- "Gabinete de Desembargador(a)"
+  nome <- "\\s+(?!VICE|PRESID).+?(?=\\s+n[oa]\\s+|\\s*\\(|$)"
+  inicio <- "(?i)^(?:Gab\\.|Gabinete)\\s+(?:d[oa]\\s+)?"
+  x <- sub(paste0(inicio, "Des(?:embargadora?|[ªa�]\\.?|\\.)", nome), "Gab. de Desembargador(a)", x, perl = TRUE)
+  sub(paste0(inicio, "Ju[ií�]za?", nome), "Gab. de Juiz(a)", x, perl = TRUE)
+}
+
 # Os filtros múltiplos das telas seguem os das irmãs: nada marcado é "todos".
 filtrar_em <- function(valores, escolhidos) if (length(escolhidos)) valores %in% escolhidos else rep(TRUE, length(valores))
 
@@ -140,8 +154,11 @@ ler_dados <- function() {
   p <- dados$processos
   p$classe <- ifelse(is.na(p$classe_datajud) | !nzchar(p$classe_datajud), normalizar_classe(p$classe_djen), p$classe_datajud)
   p$situacao_datajud <- coalesce(p$situacao_datajud, "não consultado")
+  p$orgao <- sem_magistrado(p$orgao)
+  p$orgao_julgador <- sem_magistrado(p$orgao_julgador)
   dados$processos <- p
   dados$comunicacoes$classe <- normalizar_classe(dados$comunicacoes$classe)
+  dados$comunicacoes$orgao <- sem_magistrado(dados$comunicacoes$orgao)
   # _atualizacoes.json: a hora da última gravação de cada parquet.
   arquivo <- arquivo_dados("_atualizacoes.json")
   linhas <- if (file.exists(arquivo)) readLines(arquivo, warn = FALSE) else character(0)
@@ -175,8 +192,11 @@ consultar_processo <- function(numero) {
   # Só metadados: o texto, os advogados, o link e o hash do DJEN não passam daqui.
   com <- as.data.frame(p$comunicacoes)
   com <- if (nrow(com)) com[, intersect(CAMPOS_DJEN, names(com)), drop = FALSE] else data.frame()
+  if ("orgao" %in% names(com)) com$orgao <- sem_magistrado(com$orgao)
+  dados <- as.data.frame(p$dados)
+  if ("orgao_julgador" %in% names(dados)) dados$orgao_julgador <- sem_magistrado(dados$orgao_julgador)
   list(
-    numero = p$numero, dados = as.data.frame(p$dados), movimentos = as.data.frame(p$movimentos),
+    numero = p$numero, dados = dados, movimentos = as.data.frame(p$movimentos),
     comunicacoes = com, erros = erros, segundos = as.numeric(Sys.time() - inicio, units = "secs")
   )
 }

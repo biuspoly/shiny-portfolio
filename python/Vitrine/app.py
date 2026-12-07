@@ -47,11 +47,13 @@ APPS_PYTHON = [
         "nome": "Financeiro",
         "cor": "#5b3a78",
         "imagem": "financeiro.webp",
-        "resumo": "O dia do financeiro: saldos, o que pagar e a posição com a fábrica.",
+        "resumo": "O dia do financeiro: saldos, o que pagar, a posição com a fábrica e o resultado (DRE).",
         "telas": [
             "Diário Financeiro: saldo de cada banco e a composição financeira do dia, item a item",
             "Contas a Pagar com auditoria, marcação e envio dos pagamentos; Pagamentos e Dados Manuais",
             "Fluxo Financeiro: crédito, débitos por vencimento e empréstimos entre revendas, com histórico diário",
+            "DRE gerencial: realizado contra orçado ou outro período, análise vertical e horizontal, cascata do "
+            "resultado, margens e evolução mês a mês por revenda",
             "Empréstimos, juros justificados e o extrato dos bancos com a baixa linha a linha",
         ],
     },
@@ -104,6 +106,19 @@ APPS_PYTHON = [
             "Acesso por painel, com conceder e retirar",
             "Visão geral: tendência de acessos e dias sem acesso de cada pessoa",
             "Histórico de acessos por hora",
+        ],
+    },
+    {
+        "pasta": "Juridico",
+        "nome": "Jurídico",
+        "cor": "#6B1E2E",
+        "imagem": "juridico.webp",
+        "resumo": "Processos reais em que cinco bancos são parte nos TJs do Nordeste, pelas fontes públicas do CNJ.",
+        "telas": [
+            "Visão geral: comunicações do DJEN por dia, carteira por banco e tribunal, classes e movimentos",
+            "Processos: a carteira com o cadastro e a linha do tempo (movimentos do DataJud e comunicações)",
+            "Consulta ao vivo de um número CNJ no DataJud e no DJEN, com gravação na carteira",
+            "Coletas: o registro do coletor em R (biblioteca RJud), só com metadados",
         ],
     },
 ]

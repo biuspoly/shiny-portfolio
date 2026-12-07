@@ -1,0 +1,482 @@
+/* DRE gerencial (pages/DRE). Usa as variáveis do tema do app (roxo do Financeiro). */
+
+.dre-modulo {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 18px;
+}
+.dre-modulo > .card,
+.dre-modulo .dre-linha > .card,
+.dre-modulo .dre-linha > div > .card {
+  margin-bottom: 0;
+}
+.dre-linha {
+  margin-bottom: 0 !important;
+  /* Cada card com a sua altura: o dos gráficos não estica até a altura da tabela. */
+  align-items: start;
+}
+.dre-linha > .bslib-grid-item,
+.dre-linha > div {
+  align-self: start;
+}
+.dre-unidade {
+  padding-right: 36px;
+}
+
+/* --- filtros ------------------------------------------------------------------------------ */
+.dre-filtros {
+  align-items: start;
+  font-size: 0.82rem;
+  margin-bottom: 0 !important;
+}
+.dre-filtros .form-label,
+.dre-filtros .control-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cor-sidebar, #5B3A78);
+  margin-bottom: 4px;
+}
+/* Os radios (label.radio-inline > input + span) como um controle segmentado, em pílulas. */
+.dre-filtros .shiny-input-radiogroup .shiny-options-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--cor-roxo-claro, #C8B0DD);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+.dre-filtros .shiny-input-radiogroup label.radio-inline {
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  user-select: none;
+}
+.dre-filtros .shiny-input-radiogroup label.radio-inline input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.dre-filtros .shiny-input-radiogroup label.radio-inline span {
+  display: block;
+  padding: 6px 13px;
+  font-size: 0.8rem;
+  color: var(--cor-sidebar, #5B3A78);
+  border-right: 1px solid var(--cor-roxo-claro, #C8B0DD);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.dre-filtros .shiny-input-radiogroup label.radio-inline:last-child span {
+  border-right: 0;
+}
+.dre-filtros .shiny-input-radiogroup label.radio-inline:hover span {
+  background: var(--cor-roxo-fundo, #F2EBF9);
+}
+.dre-filtros .shiny-input-radiogroup label.radio-inline input:checked + span {
+  background: var(--cor-sidebar, #5B3A78);
+  color: #fff;
+}
+.dre-filtros .shiny-input-radiogroup label.radio-inline input:focus-visible + span {
+  outline: 2px solid var(--cor-destaque, #A883C7);
+  outline-offset: -2px;
+}
+.dre-filtros .shiny-input-container {
+  margin-bottom: 0.6rem;
+}
+.dre-chaves {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 22px;
+}
+.dre-chaves .form-check-label {
+  font-size: 0.8rem;
+}
+.dre-chaves .form-check {
+  margin-bottom: 0;
+}
+.dre-chaves .form-check-input:checked {
+  background-color: var(--cor-sidebar, #5B3A78);
+  border-color: var(--cor-sidebar, #5B3A78);
+}
+.dre-resumo-filtro {
+  font-weight: 400;
+}
+.dre-chip {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--cor-roxo-fundo, #F2EBF9);
+  color: var(--cor-sidebar, #5B3A78);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.dre-chip-forte {
+  background: var(--cor-sidebar, #5B3A78);
+  color: #fff;
+}
+
+/* --- KPIs (value_box com sparkline embaixo) --------------------------------------------------- */
+.dre-kpis {
+  margin-bottom: 0 !important;
+}
+.dre-kpi.bslib-value-box {
+  background-image: linear-gradient(135deg, var(--cor-destaque, #A883C7) 0%, var(--cor-sidebar, #5B3A78) 70%);
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+  margin-bottom: 0;
+  overflow: hidden;
+}
+.dre-kpi.dre-kpi-prejuizo.bslib-value-box {
+  background-image: linear-gradient(135deg, #e06666 0%, #a32626 75%);
+}
+.dre-kpi .value-box-area {
+  padding: 12px 16px 6px !important;
+}
+.fin-modulo .dre-kpi .value-box-showcase {
+  max-width: none;
+  padding: 0 !important;
+}
+.dre-kpi .value-box-area,
+.dre-kpi .value-box-title,
+.dre-kpi .value-box-value {
+  text-align: left !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+}
+.dre-kpi .dre-kpi-titulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.72rem;
+  opacity: 0.92;
+}
+.dre-kpi .dre-kpi-titulo svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  fill: currentColor;
+}
+.fin-modulo .dre-kpi .value-box-value {
+  font-size: 1.6rem !important;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.dre-kpi-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  font-size: 0.74rem;
+  opacity: 0.95;
+}
+.dre-kpi-selo {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  white-space: nowrap;
+}
+.dre-kpi-bom {
+  background: rgba(46, 125, 50, 0.9);
+}
+.dre-kpi-ruim {
+  background: rgba(198, 40, 40, 0.9);
+}
+
+/* --- tabela da DRE ---------------------------------------------------------------------------- */
+.dre-ajuda {
+  color: var(--cor-destaque, #A883C7);
+  cursor: help;
+}
+.dre-ajuda svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+.dre-tabela-caixa {
+  padding: 0 10px 10px;
+  overflow-x: auto;
+}
+.dre-tabela {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+.dre-tabela thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 6px 8px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: linear-gradient(to bottom, var(--cor-destaque, #A883C7), var(--cor-sidebar, #5B3A78));
+}
+.dre-tabela thead th:first-child {
+  border-top-left-radius: 6px;
+}
+.dre-tabela thead th:last-child {
+  border-top-right-radius: 6px;
+}
+.dre-tabela td {
+  padding: 4px 6px;
+  border-bottom: 1px solid #efedf2;
+  white-space: nowrap;
+}
+.dre-tabela thead th {
+  padding-left: 6px;
+  padding-right: 6px;
+}
+.dre-num {
+  text-align: right;
+}
+.dre-rotulo {
+  min-width: 190px;
+}
+.dre-codigo {
+  display: inline-block;
+  min-width: 34px;
+  color: #9a93a3;
+  font-size: 0.7rem;
+}
+.dre-av,
+.dre-comp {
+  color: #6f7782;
+}
+.dre-negativo {
+  color: #c62828 !important;
+}
+.dre-favoravel {
+  color: #2e7d32;
+}
+.dre-desfavoravel {
+  color: #c62828;
+}
+.dre-neutro {
+  color: #aaa;
+}
+
+/* grupo: clicável, abre e fecha as contas */
+.dre-grupo td {
+  font-weight: 700;
+  background: #faf8fc;
+  cursor: pointer;
+}
+.dre-grupo:hover td {
+  background: var(--cor-roxo-fundo, #F2EBF9);
+}
+.dre-seta {
+  display: inline-block;
+  margin-right: 6px;
+  transition: transform 0.15s ease;
+}
+.dre-seta svg {
+  width: 0.7rem;
+  height: 0.7rem;
+  fill: var(--cor-sidebar, #5B3A78);
+}
+.dre-bloco.fechado .dre-seta {
+  transform: rotate(-90deg);
+}
+.dre-bloco.fechado .dre-conta {
+  display: none;
+}
+.dre-conta td {
+  color: #333;
+}
+.dre-conta .dre-rotulo {
+  padding-left: 26px;
+}
+.dre-conta:hover td {
+  background: #fcfbfd;
+}
+.dre-conta-nome[tabindex] {
+  cursor: pointer;
+  border-bottom: 1px dotted #b9a6cc;
+}
+.dre-conta-nome[tabindex]:hover {
+  color: var(--cor-sidebar, #5B3A78);
+}
+
+/* subtotais: faixa roxa clara; o resultado final em destaque */
+.dre-subtotal td {
+  font-weight: 700;
+  background: var(--cor-roxo-fundo, #F2EBF9);
+  color: var(--cor-sidebar, #5B3A78);
+  border-top: 1px solid var(--cor-roxo-mais-claro, #D9C7E9);
+  border-bottom: 1px solid var(--cor-roxo-mais-claro, #D9C7E9);
+}
+.dre-subtotal.dre-final td {
+  background: var(--cor-sidebar, #5B3A78);
+  color: #fff;
+  font-size: 0.84rem;
+}
+.dre-subtotal.dre-final td.dre-negativo {
+  color: #ffb3b3 !important;
+}
+.dre-subtotal.dre-final .dre-av,
+.dre-subtotal.dre-final .dre-comp {
+  color: #e6dcef;
+}
+.dre-subtotal.dre-final .dre-favoravel {
+  color: #a5e3a8;
+}
+.dre-subtotal.dre-final .dre-desfavoravel {
+  color: #ffb3b3;
+}
+
+/* barra de variação centrada */
+.dre-barra-cel {
+  width: 64px;
+  min-width: 64px;
+}
+.dre-barra-trilho {
+  position: relative;
+  height: 8px;
+  background: linear-gradient(to right, transparent calc(50% - 0.5px), #d5d0db calc(50% - 0.5px), #d5d0db calc(50% + 0.5px), transparent calc(50% + 0.5px));
+}
+.dre-barra {
+  position: absolute;
+  top: 0;
+  height: 8px;
+  border-radius: 2px;
+}
+.dre-barra-pos {
+  left: 50%;
+  background: #4caf50;
+}
+.dre-barra-neg {
+  right: 50%;
+  background: #e05555;
+}
+.dre-spark-cel {
+  width: 78px;
+  text-align: center;
+}
+.dre-spark {
+  display: block;
+  margin: 0 auto;
+}
+.dre-subtotal.dre-final .dre-spark polyline {
+  stroke: #fff;
+}
+.dre-subtotal.dre-final .dre-spark circle {
+  fill: #fff;
+}
+.dre-unidade {
+  padding-top: 6px;
+  color: #8a8592;
+  font-size: 0.7rem;
+  text-align: right;
+}
+
+/* popover das contas */
+.dre-pop-secao {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--cor-sidebar, #5B3A78);
+  margin-bottom: 4px;
+}
+.dre-pop-tabela {
+  width: 100%;
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+}
+.dre-pop-tabela th {
+  font-size: 0.66rem;
+  color: #888;
+  font-weight: 600;
+}
+.dre-pop-tabela td,
+.dre-pop-tabela th {
+  padding: 2px 6px;
+}
+
+/* --- abas (navset_card_underline) ------------------------------------------------------------- */
+.dre-modulo .card .nav-underline .nav-link {
+  font-size: 0.8rem;
+  color: #6f7782;
+}
+.dre-modulo .card .nav-underline .nav-link.active {
+  color: var(--cor-sidebar, #5B3A78);
+  border-bottom-color: var(--cor-sidebar, #5B3A78);
+  font-weight: 700;
+}
+.dre-modulo .card-header:has(.nav-underline) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+/* tabela mês a mês: primeira coluna fixa na rolagem horizontal */
+.dre-rolagem {
+  overflow-x: auto;
+}
+.dre-tabela-mensal {
+  font-size: 0.72rem;
+}
+.dre-tabela-mensal td:first-child,
+.dre-tabela-mensal th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: #fff;
+}
+.dre-tabela-mensal thead th:first-child {
+  z-index: 3;
+  background: var(--cor-sidebar, #5B3A78);
+}
+.dre-tabela-mensal .dre-subtotal td:first-child {
+  background: var(--cor-roxo-fundo, #F2EBF9);
+}
+.dre-tabela-mensal .dre-grupo td:first-child {
+  background: #faf8fc;
+}
+.dre-tabela-mensal .dre-subtotal.dre-final td:first-child {
+  background: var(--cor-sidebar, #5B3A78);
+}
+.dre-tabela-mensal .dre-grupo td {
+  cursor: default;
+}
+.dre-total {
+  font-weight: 700;
+  border-left: 2px solid var(--cor-roxo-mais-claro, #D9C7E9);
+}
+
+/* por revenda */
+.dre-part {
+  position: relative;
+  min-width: 120px;
+  height: 18px;
+  background: #f4f1f7;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.dre-part-barra {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(to right, var(--cor-roxo-claro, #C8B0DD), var(--cor-destaque, #A883C7));
+}
+.dre-part span {
+  position: relative;
+  padding-left: 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 18px;
+  color: #3b2650;
+}
+.dre-revenda-escolhida td {
+  background: var(--cor-roxo-fundo, #F2EBF9);
+  font-weight: 700;
+}

@@ -33,6 +33,7 @@ from core.cores import (  # noqa: E402
     TEXTO_INPUTS,
 )
 from core.forca_style import forca_style  # noqa: E402
+from pages.DRE import pag_dre_server, pag_dre_ui  # noqa: E402
 from pages.Emprestimos import pag_emprestimos_server, pag_emprestimos_ui  # noqa: E402
 from pages.Extrato import pag_extrato_server, pag_extrato_ui  # noqa: E402
 from pages.Fluxo_Financeiro import pag_fluxo_cabecalho, pag_fluxo_server, pag_fluxo_ui  # noqa: E402
@@ -48,6 +49,7 @@ GRUPO_TODAS = "TODAS AS REVENDAS"
 # CSS embutido na página (não por <link>): mesmo desenho do app original.
 CSS_ESTILO = (PASTA_APP / "www" / "css" / "style.css").read_text(encoding="utf-8")
 CSS_INICIAL = (PASTA_APP / "www" / "css" / "inicial.css").read_text(encoding="utf-8")
+CSS_DRE = (PASTA_APP / "www" / "css" / "dre.css").read_text(encoding="utf-8")
 
 # (código, rótulo, ícone, grupo). A ordem é a do menu; item com grupo vira accordion junto com os
 # seguintes do mesmo grupo. Ícone terminado em ".svg" é imagem de www/img; o resto, nome do faicons.
@@ -58,6 +60,7 @@ MENU = [
     ("ppf_xtr", "Extratos", "file-invoice-dollar", None),
     # Fluxo Financeiro divide o ícone com o Fluxo da fábrica, como no original.
     ("flx", "Fluxo Financeiro", "img/ppf/fluxo_fabrica.svg", None),
+    ("dre", "DRE", "chart-column", None),
     ("emp", "Empréstimos", "img/ppf/receber.svg", None),
     ("jur", "Juros", "percent", None),
 ]
@@ -75,6 +78,7 @@ MAPA_ATUALIZACAO_ABA = {
     "flx": ("extratos_fabricas_tabela", "emprestimos_revendas"),
     "emp": ("contas_pagar", "titulos_pagos_emprestimos"),
     "jur": ("contas_pagar",),
+    "dre": ("dre_lancamentos",),
 }
 
 PAINEIS = {
@@ -84,6 +88,7 @@ PAINEIS = {
     "flx": lambda: com_carregamento(pag_fluxo_ui(None)),
     "emp": lambda: com_carregamento(pag_emprestimos_ui(None)),
     "jur": lambda: com_carregamento(pag_juros_ui(None)),
+    "dre": lambda: com_carregamento(pag_dre_ui(None)),
     # Sem carregamento: a tela nasce vazia e só consulta quando se gera os dados.
     "ppf_xtr": lambda: pag_extrato_ui(None),
 }
@@ -172,12 +177,16 @@ app_ui = ui.page_sidebar(
         }}
     """),
     ui.tags.style(CSS_ESTILO),
+    ui.tags.style(CSS_DRE),
     ui.busy_indicators.options(spinner_color=DESTAQUE),
     ui.tags.script(src=forca_style("js/sidebar.js")),
     ui.tags.script(src=forca_style("js/custom.js")),
     ui.tags.script(src=forca_style("js/ppf.js")),
     # O Fluxo Financeiro: Ctrl/Shift+clique marca a célula, dois cliques abrem o balão.
     ui.tags.script(src=forca_style("js/fluxo.js")),
+    # Os gráficos da DRE (ECharts + a ponte que troca os "fmt:" pelos formatadores).
+    ui.tags.script(src=forca_style("js/echarts.min.js")),
+    ui.tags.script(src=forca_style("js/graficos.js")),
     title=ui.div(
         ui.tags.img(src="img/logo_ficticia.svg", height="40vh"),
         # O nome da tela ao lado do título, num navset que troca junto com o conteúdo.
@@ -232,6 +241,7 @@ def server(input, output, session):
     sinal_do_fluxo = pag_fluxo_server(revenda_atual)
     pag_emprestimos_server(revenda_atual)
     pag_juros_server(revenda_atual)
+    pag_dre_server(revenda_atual)
     pag_diario_server(revenda_atual)
     pag_pagamentos_server(revenda_atual)
     pag_dados_manuais_server(revenda_atual)

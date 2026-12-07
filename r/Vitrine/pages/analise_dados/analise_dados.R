@@ -128,6 +128,20 @@ analise_dados = function(item){
       modo      = "app"
     ),
 
+    # Acompanhamento Jurídico -----------------------------------------------
+    data.frame(
+      id        = "juridico",
+      titulo    = "Acompanhamento Jurídico",
+      descricao = "Processos reais e públicos de bancos nos TJs do Nordeste, com consulta ao vivo no DataJud e no DJEN.",
+      detalhes  = "Em Shiny R e em Shiny for Python, com dados reais e públicos: processos em que Banco do Brasil, Caixa, Bradesco, Itaú e Santander são parte nos TJs do RN, CE, PI e MA. O coletor em R usa a biblioteca RJud para buscar as comunicações no DJEN e o cadastro e os movimentos no DataJud (API pública do CNJ), e grava em parquet. O painel mostra a carteira por banco e tribunal, os processos parados, a linha do tempo de cada processo e faz a consulta ao vivo de um número, que pode ser gravada na carteira. Só metadados: sem texto de decisão, advogado ou link.",
+      logo      = "r.svg;python.svg",
+      cor       = "primary",
+      print     = "prints/shiny_py_juridico.webp",
+      link      = paste0(posit_r, "?painel=juridico;", posit_py, "juridico/"),
+      rotulo    = "Shiny R;Shiny Python",
+      modo      = "app"
+    ),
+
     # Primeiros painéis em Shiny --------------------------------------------
     data.frame(
       id        = "primeiros_shiny",
@@ -231,6 +245,7 @@ analise_dados = function(item){
       fluidRow(card_projeto(paineis_gestao, "fiscal")),
       fluidRow(card_projeto(paineis_gestao, "monitoramento")),
       fluidRow(card_projeto(paineis_gestao, "acessos")),
+      fluidRow(card_projeto(paineis_gestao, "juridico")),
       fluidRow(card_projeto(paineis_gestao, "primeiros_shiny"))
     )
 

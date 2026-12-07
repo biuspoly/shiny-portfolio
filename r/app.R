@@ -1,5 +1,5 @@
-# Acompanhamentos em R: os três apps originais (Comercial, Logístico e Acessos) num processo só,
-# para o Posit Connect Cloud.
+# Acompanhamentos em R: os três apps originais (Comercial, Logístico e Acessos) e o Jurídico (escrito
+# para o portfólio, com a biblioteca RJud) num processo só, para o Posit Connect Cloud.
 #
 # O painel vem da URL, como no portal do sistema original (que montava a URL com a ?REVENDA=):
 #   /                                   página principal, um cartão por painel
@@ -49,6 +49,14 @@ paineis <- list(
     resumo = "O painel de logs e permissões original.",
     telas = c("Visão geral com a tendência de acessos e os dias sem acesso",
               "Acessos, usuários e permissões por painel")
+  ),
+  # Só aqui (no servidor): a consulta ao vivo usa a biblioteca RJud, que não existe para o webR.
+  juridico = list(
+    pasta = "Juridico", nome = "Jurídico", cor = "#6B1E2E", imagem = "shiny_r_juridico.webp",
+    resumo = "Processos em que bancos são parte nos TJs do Nordeste, pelo DataJud e pelo DJEN, com a RJud.",
+    telas = c("Visão geral com KPIs, comunicações por dia, banco × tribunal e agenda de prazos",
+              "Carteira de processos com cadastro e linha do tempo (movimentos + comunicações)",
+              "Consulta ao vivo de um número CNJ com RJud::acompanhar(), salvando na carteira em parquet")
   )
 )
 

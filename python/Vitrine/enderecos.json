@@ -14,12 +14,14 @@
     "Fiscal": null,
     "Monitoramento": null,
     "Acessos": null,
+    "Juridico": null,
     "Portfolio": "https://01a2190b-b942-a96c-d03c-a67adef5d830.share.connect.posit.cloud/portfolio/"
   },
   "r": {
     "Comercial": null,
     "Logistico": null,
     "Acessos": null,
+    "Juridico": null,
     "Vitrine": "https://01a2190a-f130-f119-72e4-d16f0322add0.share.connect.posit.cloud/?painel=vitrine"
   }
 }

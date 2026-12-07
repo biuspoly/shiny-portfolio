@@ -26,6 +26,7 @@ APPS = {
     "Fiscal": "fiscal",
     "Monitoramento": "monitoramento",
     "Acessos": "acessos",
+    "Juridico": "juridico",
     # O portfólio em Python roda no Posit (python/app.py, rota /portfolio/). Fica na lista só para o
     # portfolio/ do site redirecionar para lá (enderecos.json), como o r/vitrine/.
     "Portfolio": "portfolio",

@@ -22,3 +22,6 @@ r/*/manifest.json
 
 # Gerado pelo r/Vitrine/core/gerar_tema.R (no CI, antes de publicar)
 r/Vitrine/www/tema.css
+
+# Lançador local do Jurídico (chama o .venv/python: só serve nesta máquina)
+Juridico.exe

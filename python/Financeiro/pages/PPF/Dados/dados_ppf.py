@@ -78,6 +78,10 @@ def contas_pagar() -> pl.DataFrame:
     return _carregar("contas_pagar")
 
 
+def dre_lancamentos() -> pl.DataFrame:
+    return _carregar("dre_lancamentos")
+
+
 @medir_tempo(pagina="PPF")
 def contas_receber() -> pl.DataFrame:
     return _carregar("contas_receber")

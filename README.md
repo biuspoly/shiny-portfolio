@@ -5,6 +5,9 @@ Telas de um sistema que desenvolvo e mantenho em produção numa distribuidora d
 de três delas em R Shiny. O código de cada tela é o do sistema real; os dados são **fictícios**, gerados nas
 mesmas colunas e formatos da produção, com alguns dados públicos de verdade (IBGE).
 
+Mais um app, o **Jurídico**, em R e em Python, com dados **reais e públicos**: processos em que bancos são
+parte nos TJs do Nordeste, coletados do DataJud (CNJ) e do DJEN pela biblioteca RJud, com consulta ao vivo.
+
 **Ver funcionando:** https://biuspoly.github.io/shiny-portfolio/
 
 | | |
@@ -16,16 +19,17 @@ mesmas colunas e formatos da produção, com alguns dados públicos de verdade (
 
 ```
 python/                 Shiny for Python
-├── app.py              os sete apps num servidor só (para o Posit Connect Cloud)
+├── app.py              os apps num servidor só (para o Posit Connect Cloud)
 ├── requirements.txt    as dependências dele (a união das de cada app)
-├── Comercial/ Logistico/ Financeiro/ Apuracao/ Fiscal/ Monitoramento/ Acessos/
+├── Comercial/ Logistico/ Financeiro/ Apuracao/ Fiscal/ Monitoramento/ Acessos/ Juridico/
 └── Vitrine/            a página de entrada do site
 r/                      R Shiny, a versão original
-├── app.R               os três apps num servidor só (para o Posit Connect Cloud)
+├── app.R               os apps num servidor só (para o Posit Connect Cloud)
 ├── manifest.json       as dependências dele
-├── Comercial/ Logistico/ Acessos/
+├── Comercial/ Logistico/ Acessos/ Juridico/
 └── Vitrine/            o portfólio em bs4Dash
 gerador/                os dados fictícios das duas linguagens
+coleta/juridico/        o coletor em R (RJud) dos dados públicos do Jurídico
 publicar/               o site (GitHub Pages) e as dependências do Posit
 ```
 
@@ -44,8 +48,8 @@ Cada app é independente e roda sozinho (`shiny run python/Comercial/app.py`,
 
 | | Arquivo principal | Endereços |
 |---|---|---|
-| Python | `python/app.py` | `/` (página principal), `/comercial/`, `/logistico/`, `/financeiro/`, `/apuracao/`, `/fiscal/`, `/monitoramento/`, `/acessos/` |
-| R | `r/app.R` | `/` (página principal), `/?painel=vitrine` (o portfólio em bs4Dash), `/?painel=comercial`, `/?painel=logistico`, `/?painel=acessos` (aceita também `&REVENDA=`) |
+| Python | `python/app.py` | `/` (página principal), `/comercial/`, `/logistico/`, `/financeiro/`, `/apuracao/`, `/fiscal/`, `/monitoramento/`, `/acessos/`, `/juridico/` |
+| R | `r/app.R` | `/` (página principal), `/?painel=vitrine` (o portfólio em bs4Dash), `/?painel=comercial`, `/?painel=logistico`, `/?painel=acessos`, `/?painel=juridico` (aceita também `&REVENDA=`) |
 
 Como funcionam os dois apps unificados:
 
@@ -72,11 +76,19 @@ Para rodar localmente: `shiny run python/app.py` e `shiny::runApp("r")`.
 |---|---|
 | **Comercial** | Diário de Vendas (meta, tendência, cobertura e histórico por categoria e produto), Clientes (carteira: faturamento do mês e de 12 meses, devolução, markup e ativos parados), Markup por produto (real contra o sugerido, com o saldo), Curva ABC de clientes, Mapa Comercial (potencial e cobertura por município sobre a malha e a população do IBGE) |
 | **Logístico** | Frota (Geral, Entrada e Saída: débitos, multas, restrições, combustível e mapa), Comodatos (Solicitação, Comodatos e Vasilhames: travas do cliente, pedido ao ERP, documentos do CEV, recolha e distrato), Planilha de Entregas, Devoluções (Detalhes, Caixas, Devoluções e Gráficos) |
-| **Financeiro** | Diário Financeiro (saldos dos bancos, composição financeira do dia e Contas a Pagar com auditoria, marcação e envio), Pagamentos, Dados Manuais, Fluxo Financeiro (posição com a fábrica e empréstimos entre revendas, com histórico diário), Empréstimos, Juros, Extratos bancários |
+| **Financeiro** | Diário Financeiro (saldos dos bancos, composição financeira do dia e Contas a Pagar com auditoria, marcação e envio), Pagamentos, Dados Manuais, Fluxo Financeiro (posição com a fábrica e empréstimos entre revendas, com histórico diário), DRE gerencial (realizado × orçado, AV/AH, cascata, margens e evolução mensal), Empréstimos, Juros, Extratos bancários |
 | **Apuração Fiscal** | Apuração em quatro visões: Resumo (os cartões do ICMS, com o detalhe num balão), Entradas e Saídas (o livro por CFOP; o clique no CFOP abre as notas do dia) e Gráficos (12 meses de ICMS, bonificações, receita bruta, PIS/COFINS e CMV); livro fiscal item a item, PIS/COFINS, despesas pagas e Demonstrativo de Faturamento em PDF |
 | **Fiscal** | O substituto do Qive (antigo Arquivei), em versão enxuta: Painel (o que chegou e o que está pendente), NF-e recebidas (etapa, manifestação, itens e o XML para ver e baixar), CT-e recebidos (ligados às NF-e que transportam) e Escrituração (livro de entradas por CFOP e o que falta lançar). No sistema real, trocar o Qive por um app próprio foi o pontapé do [RNFe](https://github.com/biuspoly/RNFe), o pacote de R para NF-e. Documentos fictícios, com chave de acesso no formato oficial; o XML é montado na hora a partir dos dados |
 | **Monitoramento** | Visão geral, usuários conectados, erros, desempenho e rotinas, lidos dos logs de telemetria |
 | **Acessos** | Acesso por painel, visão geral de uso e histórico de acessos |
+| **Jurídico** (R e Python, dados reais) | Visão Geral (carteira por banco e tribunal, comunicações por dia, processos parados), Processos (tabela com a linha do tempo de cada processo: movimentos do DataJud e comunicações do DJEN), Consulta ao Vivo (um número CNJ consultado na hora nas duas fontes, com opção de gravar na carteira) e Coletas (o registro de cada coleta) |
+
+O Jurídico é o único com dados de verdade: processos em que Banco do Brasil, Caixa, Bradesco, Itaú e
+Santander são parte nos TJs do RN, CE, PI e MA. O coletor (`coleta/juridico/coletar_juridico.R`, com a
+biblioteca RJud) busca as comunicações no [DJEN](https://comunica.pje.jus.br/) e o cadastro e os movimentos na
+[API pública do DataJud](https://datajud-wiki.cnj.jus.br/), e grava em parquet nos dois apps. Guarda só
+metadados processuais: nada de texto de decisão, advogado ou link. A carteira mostra a última coleta; a
+Consulta ao Vivo vai às fontes na hora.
 
 O que no sistema real grava em banco ou no ERP (uma justificativa, uma transferência de veículo, a baixa de
 um extrato, um acesso) aqui grava na memória da sessão: vale até a página fechar. No Diário Financeiro isso
@@ -87,7 +99,7 @@ nem precisou de adaptação: o código de produção já tem um caminho para qua
 
 Antes do Python, o sistema existiu em R Shiny (bs4Dash, reactable, DuckDB). Em `r/` estão três desses apps
 com o código original: **Comercial** (Diário de Venda e Mapa Comercial; Clientes e Markup foram escritas em R para o portfólio, em versão enxuta), **Logístico** (Frota, Planilha de
-Entregas, Devoluções e Comodato) e **Acessos**. Eles são publicados no Posit Connect Cloud (o `r/app.R`) e, enquanto não estão lá, rodam no navegador pelo
+Entregas, Devoluções e Comodato) e **Acessos**, além do **Jurídico**, feito em R e em Python. Eles são publicados no Posit Connect Cloud (o `r/app.R`) e, enquanto não estão lá, rodam no navegador pelo
 [Shinylive para R](https://posit-dev.github.io/r-shinylive/) (webR), em `site/r/`.
 
 A ideia foi mexer o mínimo: as telas são as originais e mudam só as conexões.
@@ -178,4 +190,5 @@ fpdf2 e do pyecharts).
 ---
 
 As revendas, marcas, clientes e pessoas que aparecem nos painéis são fictícios. Nomes de pessoas foram
-gerados com o [Faker](https://faker.readthedocs.io/).
+gerados com o [Faker](https://faker.readthedocs.io/). A exceção é o Jurídico, com dados públicos do Poder
+Judiciário; os bancos aparecem como partes dos processos, e os ícones são só para identificá-los.

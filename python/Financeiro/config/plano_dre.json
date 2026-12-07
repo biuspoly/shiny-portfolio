@@ -1,0 +1,106 @@
+{
+  "descricao": "Plano gerencial da DRE. Cada grupo soma as suas contas; cada subtotal é a soma de tudo o que vem antes dele (receitas positivas, deduções, custos e despesas negativas).",
+  "base_analise_vertical": "RL",
+  "linhas": [
+    {
+      "codigo": "1",
+      "tipo": "grupo",
+      "rotulo": "Receita Operacional Bruta",
+      "contas": [
+        {"codigo": "1.01", "rotulo": "Venda de produtos da fábrica"},
+        {"codigo": "1.02", "rotulo": "Venda de produtos complementares"},
+        {"codigo": "1.03", "rotulo": "Verbas e bonificações da fábrica"}
+      ]
+    },
+    {
+      "codigo": "2",
+      "tipo": "grupo",
+      "rotulo": "(-) Deduções da Receita",
+      "contas": [
+        {"codigo": "2.01", "rotulo": "ICMS e ICMS-ST"},
+        {"codigo": "2.02", "rotulo": "PIS e COFINS"},
+        {"codigo": "2.03", "rotulo": "Devoluções e trocas"},
+        {"codigo": "2.04", "rotulo": "Descontos comerciais"}
+      ]
+    },
+    {"codigo": "RL", "tipo": "subtotal", "rotulo": "Receita Operacional Líquida"},
+    {
+      "codigo": "3",
+      "tipo": "grupo",
+      "rotulo": "(-) Custo das Mercadorias Vendidas",
+      "contas": [
+        {"codigo": "3.01", "rotulo": "Custo dos produtos da fábrica"},
+        {"codigo": "3.02", "rotulo": "Custo dos produtos complementares"},
+        {"codigo": "3.03", "rotulo": "Frete de compra"},
+        {"codigo": "3.04", "rotulo": "Quebras e avarias"}
+      ]
+    },
+    {"codigo": "LB", "tipo": "subtotal", "rotulo": "Lucro Bruto"},
+    {
+      "codigo": "4",
+      "tipo": "grupo",
+      "rotulo": "(-) Despesas Comerciais",
+      "contas": [
+        {"codigo": "4.01", "rotulo": "Comissões de vendas"},
+        {"codigo": "4.02", "rotulo": "Pessoal comercial"},
+        {"codigo": "4.03", "rotulo": "Trade marketing e merchandising"}
+      ]
+    },
+    {
+      "codigo": "5",
+      "tipo": "grupo",
+      "rotulo": "(-) Despesas Logísticas",
+      "contas": [
+        {"codigo": "5.01", "rotulo": "Combustível"},
+        {"codigo": "5.02", "rotulo": "Manutenção de frota"},
+        {"codigo": "5.03", "rotulo": "Pessoal de entrega"},
+        {"codigo": "5.04", "rotulo": "Fretes terceirizados"}
+      ]
+    },
+    {
+      "codigo": "6",
+      "tipo": "grupo",
+      "rotulo": "(-) Despesas Administrativas",
+      "contas": [
+        {"codigo": "6.01", "rotulo": "Pessoal administrativo"},
+        {"codigo": "6.02", "rotulo": "Aluguel"},
+        {"codigo": "6.03", "rotulo": "Energia e água"},
+        {"codigo": "6.04", "rotulo": "Serviços e sistemas"},
+        {"codigo": "6.05", "rotulo": "Material de escritório"}
+      ]
+    },
+    {"codigo": "EBITDA", "tipo": "subtotal", "rotulo": "EBITDA"},
+    {
+      "codigo": "7",
+      "tipo": "grupo",
+      "rotulo": "(-) Depreciação e Amortização",
+      "contas": [
+        {"codigo": "7.01", "rotulo": "Depreciação da frota"},
+        {"codigo": "7.02", "rotulo": "Depreciação de edificações e equipamentos"}
+      ]
+    },
+    {"codigo": "EBIT", "tipo": "subtotal", "rotulo": "Resultado Operacional (EBIT)"},
+    {
+      "codigo": "8",
+      "tipo": "grupo",
+      "rotulo": "(+/-) Resultado Financeiro",
+      "contas": [
+        {"codigo": "8.01", "rotulo": "Receitas financeiras"},
+        {"codigo": "8.02", "rotulo": "Juros de empréstimos"},
+        {"codigo": "8.03", "rotulo": "Tarifas bancárias"},
+        {"codigo": "8.04", "rotulo": "Juros e multas por atraso"}
+      ]
+    },
+    {"codigo": "LAIR", "tipo": "subtotal", "rotulo": "Resultado antes do IR e CSLL"},
+    {
+      "codigo": "9",
+      "tipo": "grupo",
+      "rotulo": "(-) IRPJ e CSLL",
+      "contas": [
+        {"codigo": "9.01", "rotulo": "IRPJ"},
+        {"codigo": "9.02", "rotulo": "CSLL"}
+      ]
+    },
+    {"codigo": "LL", "tipo": "subtotal", "rotulo": "Lucro Líquido do Período"}
+  ]
+}

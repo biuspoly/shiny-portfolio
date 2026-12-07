@@ -1,0 +1,241 @@
+/* ---- Jurídico: o que é só desta tela (o resto vem das irmãs, no style.css) ---------------- */
+
+/* Value box com texto no lugar do número (classe, órgão...). */
+.jur-modulo .bslib-value-box.kpi-texto .value-box-value {
+  font-size: 1rem;
+  line-height: 1.25;
+}
+.jur-modulo .bslib-value-box p {
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+/* Selo do banco: a sigla num círculo da cor dele (não é o logotipo da marca). */
+.selo-banco {
+  align-items: center;
+  background: var(--cor-banco, #777);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  color: #fff;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 0.56rem;
+  font-weight: 800;
+  height: 1.75rem;
+  justify-content: center;
+  letter-spacing: 0.02em;
+  width: 1.75rem;
+}
+.selo-banco.selo-grande {
+  font-size: 0.85rem;
+  height: 3rem;
+  width: 3rem;
+}
+/* Com o ícone do banco (o do Financeiro original): sem círculo de fundo, o próprio desenho. */
+img.selo-banco-icone {
+  background: none;
+  border-radius: 6px;
+  box-shadow: none;
+  object-fit: contain;
+}
+.selo-banco-com-nome {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.4rem;
+}
+shiny-data-frame .selo-banco {
+  font-size: 0.48rem;
+  height: 1.35rem;
+  width: 1.35rem;
+}
+
+/* Value box de cada banco: a cor do banco no filete do topo; o escolhido fica marcado. */
+.jur-modulo .card.valuebox-banco {
+  border-top-color: var(--cor-banco) !important;
+}
+.jur-modulo .card.valuebox-banco-ativo {
+  background: color-mix(in srgb, var(--cor-banco) 10%, #fff) !important;
+  box-shadow: 0 0 0 2px var(--cor-banco), 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+.valuebox-banco .value-box-title {
+  font-weight: 700;
+}
+.valuebox-banco .value-box-value {
+  color: var(--cor-sidebar);
+  font-weight: 700;
+}
+.valuebox-banco p b {
+  color: #8a6424;
+}
+.valuebox-banco .link-banco {
+  color: #8a6424;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.cards-bancos-jur {
+  margin-top: 1rem;
+}
+
+/* Cabeçalho do processo escolhido */
+.numero-cnj {
+  color: var(--cor-sidebar);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 1rem;
+}
+.cabecalho-processo {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  justify-content: space-between;
+}
+.cabecalho-processo-esq,
+.selos {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.5rem;
+}
+.selo {
+  background: var(--cor-creme);
+  border: 1px solid #eadfd5;
+  border-radius: 999px;
+  color: var(--cor-sidebar);
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.12rem 0.5rem;
+}
+.selo-ok {
+  background: #e8f3ec;
+  border-color: #cfe5d7;
+  color: #2c6a43;
+}
+.selo-aviso {
+  background: #fbf1e2;
+  border-color: #f0dfc2;
+  color: #8a6424;
+}
+.selo-assunto {
+  background: #fff;
+  color: #5a524d;
+  font-weight: 500;
+}
+.btn-link-jur {
+  color: #8a6424 !important;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn-link-jur svg {
+  fill: #8a6424;
+  height: 0.85em;
+}
+.parado-jur {
+  color: #8a6424;
+  font-weight: 700;
+}
+
+/* Consulta ao vivo */
+.fonte-status {
+  border-radius: 6px;
+  font-size: 0.88rem;
+  padding: 0.35rem 0.6rem;
+}
+.fonte-status svg {
+  height: 0.95em;
+  vertical-align: -0.1em;
+}
+.fonte-ok {
+  background: #eef6f1;
+  color: #2c6a43;
+}
+.fonte-ok svg {
+  fill: #2c6a43;
+}
+.fonte-erro {
+  background: #fbf1e2;
+  color: #7a5519;
+}
+.fonte-erro svg {
+  fill: #b07a22;
+}
+.vazio-consulta {
+  color: var(--cor-sidebar);
+  padding: 3rem 1rem;
+  text-align: center;
+}
+.vazio-consulta svg {
+  fill: var(--cor-dourado);
+}
+.vazio-consulta .spinner-border {
+  color: var(--cor-destaque);
+}
+.btn-confirmar-jur {
+  background-color: var(--btn-confirmar) !important;
+  border-color: var(--btn-confirmar) !important;
+  border-radius: 6px;
+  color: #fff !important;
+  height: 34px;
+}
+.btn-confirmar-jur:hover {
+  background-color: var(--btn-confirmar-escuro) !important;
+}
+.btn-dourado-jur {
+  background-color: var(--cor-dourado) !important;
+  border-color: var(--cor-dourado) !important;
+  border-radius: 6px;
+  color: #fff !important;
+}
+.btn-dourado-jur:hover {
+  background-color: #94733f !important;
+}
+
+.grafico-vazio {
+  color: #8f8780;
+  font-size: 0.95rem;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+/* Cabeçalho de card com ação à direita (exportar, dica) ocupa a largura toda */
+.jur-modulo .card > .card-header > .d-flex {
+  width: 100%;
+}
+
+/* Abas do processo no vinho, não no verde do Flatly */
+.jur-modulo .nav-underline .nav-link {
+  color: var(--cor-destaque);
+}
+.jur-modulo .nav-underline .nav-link.active {
+  border-bottom-color: var(--cor-sidebar);
+  color: var(--cor-sidebar);
+}
+
+/* Colunas de texto longo alinhadas à esquerda (as irmãs centralizam tudo com !important) */
+shiny-data-frame table tbody td.texto-esq {
+  text-align: left !important;
+}
+
+/* Linha da tabela com processo parado há 90+ dias (ou coleta com erro) */
+shiny-data-frame tr.linha-parada td {
+  background: #fbf3e6 !important;
+}
+
+/* Filtro de texto e interruptor na mesma altura dos selectize das irmãs */
+.filtros-jur .form-control {
+  border-radius: 6px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  font-size: 0.72rem;
+  height: 34px;
+}
+.filtros-jur .form-switch {
+  margin-bottom: 0.4rem;
+}
+.filtros-jur .form-check-label {
+  font-size: 0.78rem;
+  font-weight: bold;
+}

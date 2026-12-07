@@ -61,6 +61,7 @@ PAINEIS = [
     Painel("Fiscal", "fiscal"),
     Painel("Monitoramento", "monitoramento"),
     Painel("Acessos", "acessos"),
+    Painel("Juridico", "juridico"),
 ]
 
 # O portfólio em Shiny for Python (python/Portfolio): rota própria, fora dos cartões da página principal.
@@ -186,7 +187,7 @@ def _pagina_principal() -> str:
   <div class="conteudo">
     <a class="marca" href="{site}"><img src="img/icone.svg" alt=""><span>Portfólio Marlon Amaral</span></a>
     <h1>Acompanhamentos em Shiny for Python</h1>
-    <p>Os seis painéis de gestão do sistema, num servidor só. Cada um abre no próprio endereço
+    <p>Os painéis de gestão do sistema, num servidor só. Cada um abre no próprio endereço
     (<code>/comercial/</code>, <code>/logistico/</code>...); os dados são fictícios, no formato da produção.</p>
   </div>
 </header>

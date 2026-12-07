@@ -4,7 +4,7 @@ body {
 
 body {
   background-color: transparent !important;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), radial-gradient(circle at 85% 12%, var(--cor-destaque), transparent 45%), radial-gradient(circle at 8% 88%, var(--cor-sidebar), transparent 42%), linear-gradient(#f1eef5, #f1eef5);
+  background-image: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), url("img/plano_fundo_fin.webp");
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;

@@ -173,6 +173,43 @@
         "Built": "R 4.6.1; ; 2026-08-19 11:46:07 UTC; windows"
       }
     },
+    "RJud": {
+      "Source": "github",
+      "Repository": null,
+      "description": {
+        "Package": "RJud",
+        "Title": "Acompanhamento de Processos Judiciais por Fontes Públicas",
+        "Version": "0.4.0",
+        "Authors@R": "person(\"Marlon\", \"Amaral\", email = \"marlonsouzapro@outlook.com\", role = c(\"aut\", \"cre\"))",
+        "Description": "Acompanha a tramitação de processos judiciais brasileiros usando\n    apenas fontes públicas e oficiais, sem certificado e sem autenticação em\n    dois fatores: a API Pública do DataJud (Conselho Nacional de Justiça), que\n    traz classe, órgão e os movimentos de todas as instâncias, e o DJEN\n    (Diário de Justiça Eletrônico Nacional), que traz as comunicações\n    processuais com o texto da decisão e a certidão em PDF. Reúne, para um\n    mesmo número de processo, as duas fontes numa visão única, descobre\n    processos pelo nome da parte ou pela OAB do advogado, e monitora novidades\n    ao longo do tempo. Não baixa autos.",
+        "License": "MIT + file LICENSE",
+        "URL": "https://github.com/biuspoly/RJud",
+        "BugReports": "https://github.com/biuspoly/RJud/issues",
+        "Encoding": "UTF-8",
+        "Language": "pt-BR",
+        "Depends": "R (>= 4.1.0)",
+        "Imports": "httr2, jsonlite, stats, tibble, utils",
+        "Suggests": "testthat (>= 3.0.0)",
+        "Config/testthat/edition": "3",
+        "Roxygen": "list(markdown = TRUE)",
+        "Config/roxygen2/version": "8.1.1",
+        "RemoteType": "github",
+        "RemoteHost": "api.github.com",
+        "RemoteRepo": "RJud",
+        "RemoteUsername": "biuspoly",
+        "RemoteRef": "HEAD",
+        "RemoteSha": "8bb640afaf4814793fd4e98183452e3a0622f4f9",
+        "GithubRepo": "RJud",
+        "GithubUsername": "biuspoly",
+        "GithubRef": "HEAD",
+        "GithubSHA1": "8bb640afaf4814793fd4e98183452e3a0622f4f9",
+        "NeedsCompilation": "no",
+        "Packaged": "2026-12-04 17:06:18 UTC; Usuario",
+        "Author": "Marlon Amaral [aut, cre]",
+        "Maintainer": "Marlon Amaral <marlonsouzapro@outlook.com>",
+        "Built": "R 4.6.1; ; 2026-12-04 17:06:18 UTC; windows"
+      }
+    },
     "Rcpp": {
       "Source": "CRAN",
       "Repository": "https://cloud.r-project.org",
@@ -797,7 +834,7 @@
         "Package": "curl",
         "Type": "Package",
         "Title": "A Modern and Flexible Web Client for R",
-        "Version": "8.1.0",
+        "Version": "8.2.0",
         "Authors@R": "c(\n    person(\"Jeroen\", \"Ooms\", role = c(\"aut\", \"cre\"), email = \"jeroenooms@gmail.com\",\n      comment = c(ORCID = \"0000-0002-4035-0289\")),\n    person(\"Hadley\", \"Wickham\", role = \"ctb\"),\n    person(\"Posit Software, PBC\", role = \"cph\"))",
         "Description": "Bindings to 'libcurl' <https://curl.se/libcurl/> for performing fully\n    configurable HTTP/FTP requests where responses can be processed in memory, on\n    disk, or streaming via the callback or connection interfaces. Some knowledge\n    of 'libcurl' is recommended; for a more-user-friendly web client see the \n    'httr2' package which builds on this package with http specific tools and logic.",
         "License": "MIT + file LICENSE",
@@ -811,12 +848,12 @@
         "Language": "en-US",
         "Config/roxygen2/version": "8.0.0",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-10-14 10:10:35 UTC; jeroen",
+        "Packaged": "2026-11-23 18:28:09 UTC; jeroen",
         "Author": "Jeroen Ooms [aut, cre] (ORCID: <https://orcid.org/0000-0002-4035-0289>),\n  Hadley Wickham [ctb],\n  Posit Software, PBC [cph]",
         "Maintainer": "Jeroen Ooms <jeroenooms@gmail.com>",
         "Repository": "CRAN",
-        "Date/Publication": "2026-10-14 12:12:13 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-26 04:10:47 UTC; windows",
+        "Date/Publication": "2026-11-23 21:50:08 UTC",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-11-26 00:52:03 UTC; windows",
         "Archs": "x64"
       }
     },
@@ -1504,6 +1541,37 @@
         "Repository": "CRAN",
         "Date/Publication": "2026-09-01 13:20:02 UTC",
         "Built": "R 4.6.1; ; 2026-10-26 06:19:46 UTC; windows"
+      }
+    },
+    "httr2": {
+      "Source": "CRAN",
+      "Repository": "https://cloud.r-project.org",
+      "description": {
+        "Package": "httr2",
+        "Title": "Perform HTTP Requests and Process the Responses",
+        "Version": "1.3.0",
+        "Authors@R": "c(\n    person(\"Hadley\", \"Wickham\", , \"hadley@posit.co\", role = c(\"aut\", \"cre\")),\n    person(\"Posit Software, PBC\", role = c(\"cph\", \"fnd\")),\n    person(\"Maximilian\", \"Girlich\", role = \"ctb\")\n  )",
+        "Description": "Tools for creating and modifying HTTP requests, then\n    performing them and processing the results. 'httr2' is a modern\n    re-imagining of 'httr' that uses a pipe-based interface and solves\n    more of the problems that API wrapping packages face.",
+        "License": "MIT + file LICENSE",
+        "URL": "https://httr2.r-lib.org, https://github.com/r-lib/httr2",
+        "BugReports": "https://github.com/r-lib/httr2/issues",
+        "Depends": "R (>= 4.1)",
+        "Imports": "cli (>= 3.0.0), curl (>= 6.4.0), glue, lifecycle, magrittr,\nopenssl, R6, rlang (>= 1.3.0), vctrs (>= 0.6.3), withr",
+        "Suggests": "askpass, bench, clipr, covr, digest, docopt, httpuv, jose,\njsonlite, knitr, later (>= 1.4.0), nanonext, otel (>= 0.2.0),\notelsdk (>= 0.2.0), paws.common (>= 0.8.0), promises, rappdirs,\nrmarkdown, testthat (>= 3.1.8), tibble, webfakes (>= 1.4.0),\nxml2",
+        "VignetteBuilder": "knitr",
+        "Config/Needs/website": "tidyverse/tidytemplate",
+        "Config/roxygen2/version": "8.0.0",
+        "Config/testthat/edition": "3",
+        "Config/testthat/parallel": "true",
+        "Config/testthat/start-first": "resp-stream, req-perform",
+        "Encoding": "UTF-8",
+        "NeedsCompilation": "no",
+        "Packaged": "2026-07-13 19:55:02 UTC; hadleywickham",
+        "Author": "Hadley Wickham [aut, cre],\n  Posit Software, PBC [cph, fnd],\n  Maximilian Girlich [ctb]",
+        "Maintainer": "Hadley Wickham <hadley@posit.co>",
+        "Repository": "CRAN",
+        "Date/Publication": "2026-07-13 21:50:06 UTC",
+        "Built": "R 4.6.1; ; 2026-10-26 06:20:12 UTC; windows"
       }
     },
     "isoband": {
@@ -3649,7 +3717,7 @@
       "checksum": "3b76bb97c1f0581cd2818591c03172b8"
     },
     "app.R": {
-      "checksum": "8d2a7ee86957d785ece7284a0e767769"
+      "checksum": "1430b6851d91b7b51fce29f8b2ef46de"
     },
     "Comercial/app.R": {
       "checksum": "61a413db2079159388eebc41d678b89b"
@@ -3848,6 +3916,69 @@
     },
     "Comercial/www/style_robot.css": {
       "checksum": "bbb2d30821cef6975f267c540e96ab8f"
+    },
+    "Juridico/app.R": {
+      "checksum": "ff404acb3eaddf2e7080e3f0b983a51c"
+    },
+    "Juridico/data/_atualizacoes.json": {
+      "checksum": "ffc381346979763bcb30fb263e8fe8ed"
+    },
+    "Juridico/data/coletas.parquet": {
+      "checksum": "4e0db4a8a0315e4950487094012157ec"
+    },
+    "Juridico/data/comunicacoes.parquet": {
+      "checksum": "9c4f99c29d762a98fd9d948da123a8c5"
+    },
+    "Juridico/data/movimentos.parquet": {
+      "checksum": "eb7cf990c4b48203915a494460d8264a"
+    },
+    "Juridico/data/processos.parquet": {
+      "checksum": "398584014917479321a749ffd3dddcb4"
+    },
+    "Juridico/pages/Coletas/pag_coletas.R": {
+      "checksum": "f28ef70ebf7fd89922d7654602936f5c"
+    },
+    "Juridico/pages/Consulta/pag_consulta.R": {
+      "checksum": "605a007b6643b60426325bdd47c0bffd"
+    },
+    "Juridico/pages/Dados/dados_juridico.R": {
+      "checksum": "2d5d67ee524f4bf94d6a9be56a69f91d"
+    },
+    "Juridico/pages/Dados/funcoes_tela.R": {
+      "checksum": "fc9ce757c3b29cacc96a42ff18c40152"
+    },
+    "Juridico/pages/lazy_loader.R": {
+      "checksum": "b9110f99641624e63e7903c225c2d8f1"
+    },
+    "Juridico/pages/Processos/pag_processos.R": {
+      "checksum": "f635beccf33569dd0a41edd16b565a01"
+    },
+    "Juridico/pages/Visao Geral/pag_visao_geral.R": {
+      "checksum": "f0a9d1d05ce5410fcbdabcff3d7fecfc"
+    },
+    "Juridico/www/img/bancos/bb.svg": {
+      "checksum": "77dc339f4020576363419946df4c3dc6"
+    },
+    "Juridico/www/img/bancos/bradesco.svg": {
+      "checksum": "a5f510d74c8f9830d1593e34d244d486"
+    },
+    "Juridico/www/img/bancos/caixa.svg": {
+      "checksum": "b1b5b45bc8f442425a38123238abdb7e"
+    },
+    "Juridico/www/img/bancos/itau.svg": {
+      "checksum": "5f370ad6bee5f3dfa00223056f20246f"
+    },
+    "Juridico/www/img/bancos/santander.svg": {
+      "checksum": "eb425b4e4946134cd7742ee1b39077c8"
+    },
+    "Juridico/www/img/marca_mini.svg": {
+      "checksum": "1401f288add684fbfa1ab817b9c0ab44"
+    },
+    "Juridico/www/img/plano_fundo_jur.webp": {
+      "checksum": "ab93fa8eea991dc8cf844fe807c207e0"
+    },
+    "Juridico/www/style_geral.css": {
+      "checksum": "7f250a55c35aca0d9ed5d5ff60b723b7"
     },
     "Logistico/Anexos_Comodato/CANHOTO_exemplo.pdf": {
       "checksum": "6be57828b0c2cac370c362bd579751fc"
@@ -4213,7 +4344,7 @@
       "checksum": "e0323ce8933c31a417f526d9af0a4521"
     },
     "Vitrine/pages/analise_dados/analise_dados.R": {
-      "checksum": "90f73579ee2510c8d56fa1ca167e8a19"
+      "checksum": "d03d2964264f17c72593e64e1a5c6edf"
     },
     "Vitrine/pages/apps_mobile/apps_mobile.R": {
       "checksum": "83fc082f2d08c6fd9d0d2eb36939eabe"
@@ -4398,6 +4529,9 @@
     "Vitrine/www/prints/shiny_py_fiscal.webp": {
       "checksum": "bf796439d336c8c8345e4e566919cbd6"
     },
+    "Vitrine/www/prints/shiny_py_juridico.webp": {
+      "checksum": "1adc5717be78717b6c06aaaed5af9993"
+    },
     "Vitrine/www/prints/shiny_py_logistico.webp": {
       "checksum": "a969fd14a949f296d4bc51f53817dc81"
     },
@@ -4409,6 +4543,9 @@
     },
     "Vitrine/www/prints/shiny_r_comercial.webp": {
       "checksum": "0aca30b47f75a5045f131e3ba54c17d2"
+    },
+    "Vitrine/www/prints/shiny_r_juridico.webp": {
+      "checksum": "e777dea3180630cf26a586be37f1f904"
     },
     "Vitrine/www/prints/shiny_r_logistico.webp": {
       "checksum": "207d180f2b7594280b467b0aae01a414"

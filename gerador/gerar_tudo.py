@@ -13,6 +13,7 @@ from gerador import (  # noqa: E402
     acessos,
     comercial,
     comodato,
+    dre,
     financeiro,
     fiscal,
     fiscal_notas,
@@ -26,7 +27,8 @@ GERADORES = {
     "comercial": comercial.gerar,
     "logistico": logistico.gerar,
     "comodato": comodato.gerar,
-    "financeiro": financeiro.gerar,
+    "financeiro": financeiro.gerar,  # já inclui a DRE
+    "dre": dre.gerar,  # só a DRE do Financeiro, sem refazer o resto
     "apuracao": fiscal.gerar,  # o app Apuração Fiscal (livros, apuração, faturamento)
     "fiscal": fiscal_notas.gerar,  # o app Fiscal (notas recebidas: NF-e, CT-e, escrituração)
     "monitoramento": monitoramento.gerar,
@@ -37,6 +39,6 @@ GERADORES = {
 }
 
 if __name__ == "__main__":
-    escolhidos = [a.lower() for a in sys.argv[1:]] or [g for g in GERADORES if g != "tema"]
+    escolhidos = [a.lower() for a in sys.argv[1:]] or [g for g in GERADORES if g not in ("tema", "dre")]
     for nome in escolhidos:
         GERADORES[nome]()

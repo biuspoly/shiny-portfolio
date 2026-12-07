@@ -10,7 +10,7 @@ from datetime import date, datetime, timedelta
 import polars as pl
 
 from gerador import base as b
-from gerador import diario
+from gerador import diario, dre
 
 PASTA = b.PY / "Financeiro" / "data" / "bd_financeiro"
 
@@ -466,6 +466,8 @@ def gerar() -> None:
     (PASTA / "_atualizacoes.json").write_text(
         json.dumps({n: momento for n in tabelas}, ensure_ascii=False, indent=2), encoding="utf-8"
     )
+    # A DRE gerencial (realizado e orçado): grava o próprio parquet e junta a sua data ao arquivo acima.
+    dre.gerar()
     # Retratos do Fluxo: o próprio app monta a tabela de cada dia passado.
     subprocess.run(
         [sys.executable, str(b.PY / "Financeiro" / "scripts" / "retratos_fluxo.py"), str(DIAS_LEITURAS - 15)],

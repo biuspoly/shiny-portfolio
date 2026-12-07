@@ -3921,7 +3921,7 @@
       "checksum": "ff404acb3eaddf2e7080e3f0b983a51c"
     },
     "Juridico/data/_atualizacoes.json": {
-      "checksum": "ffc381346979763bcb30fb263e8fe8ed"
+      "checksum": "7ecdc876fda41695d8fa2989cc5364a4"
     },
     "Juridico/data/coletas.parquet": {
       "checksum": "4e0db4a8a0315e4950487094012157ec"
@@ -3954,22 +3954,22 @@
       "checksum": "f635beccf33569dd0a41edd16b565a01"
     },
     "Juridico/pages/Visao Geral/pag_visao_geral.R": {
-      "checksum": "f0a9d1d05ce5410fcbdabcff3d7fecfc"
+      "checksum": "f10b63278dbf4e68bfe135969909ff34"
     },
     "Juridico/www/img/bancos/bb.svg": {
-      "checksum": "77dc339f4020576363419946df4c3dc6"
+      "checksum": "76ac30702b0baa5b8ac930317e256633"
     },
     "Juridico/www/img/bancos/bradesco.svg": {
-      "checksum": "a5f510d74c8f9830d1593e34d244d486"
+      "checksum": "0448f789854b33d0a02d87838402bfce"
     },
     "Juridico/www/img/bancos/caixa.svg": {
-      "checksum": "b1b5b45bc8f442425a38123238abdb7e"
+      "checksum": "6f2734c967a457c4ed4758a54febac49"
     },
     "Juridico/www/img/bancos/itau.svg": {
-      "checksum": "5f370ad6bee5f3dfa00223056f20246f"
+      "checksum": "ede5c1b9b18a2f491beed412522ea4fd"
     },
     "Juridico/www/img/bancos/santander.svg": {
-      "checksum": "eb425b4e4946134cd7742ee1b39077c8"
+      "checksum": "cddbe28289d6d457b6e44258fd312a9a"
     },
     "Juridico/www/img/marca_mini.svg": {
       "checksum": "1401f288add684fbfa1ab817b9c0ab44"
@@ -4326,7 +4326,7 @@
       "checksum": "186a3a381711257dc02b63a7b502cee7"
     },
     "Vitrine/app.R": {
-      "checksum": "7aeeded6574ec49da940b29e92c80d97"
+      "checksum": "09627b88f86b1385332b5b35cd8e7e6a"
     },
     "Vitrine/core/card_destaque.R": {
       "checksum": "e781ebec78a5a54d44394fc78db65afc"
@@ -4356,16 +4356,16 @@
       "checksum": "5dae77b6fab5fffc8bd4362a3b1cbdff"
     },
     "Vitrine/pages/dev_open_source/dev_open_source.R": {
-      "checksum": "3e7f0995d80ab1b1b2409d26b32767cb"
+      "checksum": "be98691700da7bac9a1d89d5ce2aa7bd"
     },
     "Vitrine/pages/engenharia_dados/engenharia_dados.R": {
       "checksum": "7a2ecbcb421aee26cd39c42baa69a027"
     },
     "Vitrine/pages/sobre_mim/sobre_mim.R": {
-      "checksum": "42ab07cb9959a384f66b8c786b9bf326"
+      "checksum": "5c3b177b8413c70146ed7d2d2db4313a"
     },
     "Vitrine/pages/visao_geral/visao_geral.R": {
-      "checksum": "1ec397144398432d1ff2e1872e74ee54"
+      "checksum": "4ac59d367fb3fb7400712470003138eb"
     },
     "Vitrine/www/appsheet.svg": {
       "checksum": "a4d196d426d62fa9106953d6bdb927b4"
@@ -4398,7 +4398,7 @@
       "checksum": "9320ba23858e1ce6970bb84d4b15183f"
     },
     "Vitrine/www/estilo.css": {
-      "checksum": "dd12c46d999578dcd1657e70b9c8d6f5"
+      "checksum": "2a23b330a1dee5cd760a5ceb34689e44"
     },
     "Vitrine/www/excel.svg": {
       "checksum": "d910ceddb9cf99f5854ccebbb60fa2fa"
@@ -4498,6 +4498,9 @@
     },
     "Vitrine/www/prints/repo_pipeline_dados_r.png": {
       "checksum": "50eeffcab8de8c9c0b67baa9890bc1f1"
+    },
+    "Vitrine/www/prints/repo_rjud.png": {
+      "checksum": "6675aa35ecc6b9ea8c6f54b061206e54"
     },
     "Vitrine/www/prints/repo_rnfe.png": {
       "checksum": "f343e9f474b668e0e426568e04b63fca"

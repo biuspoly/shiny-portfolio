@@ -44,7 +44,7 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           packages: |
-            any::shinylive, any::shiny, any::bslib, any::bs4Dash, any::fresh, any::dplyr, any::tidyr,
+            any::shinylive, any::shiny, any::bslib, any::bs4Dash, any::bslibdash, any::fresh, any::dplyr, any::tidyr,
             any::purrr, any::lubridate, any::stringr, any::stringdist, any::zoo, any::glue, any::htmltools,
             any::htmlwidgets, any::jsonlite, any::knitr, any::scales, any::DBI, any::duckdb, any::nanoparquet,
             any::DT, any::reactable, any::reactable.extras, any::shinyWidgets, any::shinyFeedback,

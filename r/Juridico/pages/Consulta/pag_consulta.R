@@ -4,23 +4,30 @@
 pag_consulta <- function() {
 
   d0 <- isolate(dados())
+  cabecalho <- cabecalho_tela("Consulta ao vivo", "Um processo pelo número CNJ, direto no DataJud e no DJEN, com o botão para levá-lo à carteira.")
 
   # Sem o RJud (Shinylive), a tela só explica onde a consulta funciona.
   if (!tem_rjud) {
-    return(fluidPage(fluidRow(
-      box(
-        width = 12, status = "primary", collapsible = FALSE, title = "Consulta ao vivo",
+    return(tagList(
+      cabecalho,
+      fluidRow(box(
+        width = 12, title = "Disponível só no servidor",
         p("A consulta ao vivo usa a biblioteca RJud e as APIs públicas do CNJ, que só respondem a um servidor:",
           " ela funciona no app em R rodando no servidor (Posit), não no navegador."),
         p(class = "small text-muted mb-0", "As outras telas mostram a carteira coletada pelo mesmo RJud.")
-      )
-    )))
+      ))
+    ))
   }
 
   consulta <- reactiveVal(NULL)
+  bancos_consulta <- c(TODOS_BANCOS, setdiff(bancos_da_base(d0$processos), TODOS_BANCOS))
+
+  # A lista da carteira começa com uma opção vazia: num select simples o navegador marca a primeira opção,
+  # e o primeiro número da carteira já entrava na caixa do CNJ ao abrir a tela.
+  numeros_carteira <- function(processos) c("Escolha um número..." = "", processos$numero)
 
   observeEvent(dados(), {
-    updatePickerInput(session, "cnj_carteira", choices = dados()$processos$numero, selected = character(0))
+    updatePickerInput(session, "cnj_carteira", choices = numeros_carteira(dados()$processos), selected = "")
   }, ignoreInit = TRUE)
 
   observeEvent(input$cnj_carteira, {
@@ -46,6 +53,8 @@ pag_consulta <- function() {
         error = function(e) list(erro_entrada = paste("A consulta falhou:", conditionMessage(e)))
       )
     })
+    # Fora da carteira, o banco vem das comunicações do DJEN: o mais citado já fica escolhido.
+    if (is.na(banco) && length(resultado$bancos)) updatePickerInput(session, "banco_consulta", selected = resultado$bancos[1])
     consulta(resultado)
   })
 
@@ -55,11 +64,19 @@ pag_consulta <- function() {
     montar_tabelas(r, input$banco_consulta %||% BANCOS[1])
   })
 
+  # Os bancos reconhecidos no texto das comunicações do DJEN, cada um com o seu ícone.
+  bancos_achados_ui <- function(r) {
+    if (!is.null(r$erros$djen) || !nrow(r$comunicacoes)) return(NULL)
+    if (!length(r$bancos)) return(p(class = "small text-muted mb-2", "Nenhum banco do catálogo nas comunicações do DJEN."))
+    div(class = "bancos-achados", span(class = "bancos-achados-titulo", "Bancos nas comunicações"),
+        lapply(r$bancos, banco_com_selo))
+  }
+
   output$resultado_consulta <- renderUI({
     r <- consulta()
     if (is.null(r)) {
-      return(box(
-        width = NULL, collapsible = FALSE, headerBorder = FALSE, title = NULL,
+      return(div(class = "sem-cabecalho", box(
+        width = NULL,
         div(
           class = "consulta-vazia",
           div(class = "consulta-vazia-selos", lapply(BANCOS, selo_banco, tamanho = "m")),
@@ -68,11 +85,10 @@ pag_consulta <- function() {
             "O resultado mostra o cadastro e a linha do tempo, e pode ir para a carteira:",
             br(), "os mesmos parquets que a coleta grava, só com metadados.")
         )
-      ))
+      )))
     }
     if (!is.null(r$erro_entrada)) {
-      return(box(width = NULL, collapsible = FALSE, headerBorder = FALSE, title = NULL,
-                 div(class = "alert alert-warning mb-0", icon("triangle-exclamation"), " ", r$erro_entrada)))
+      return(div(class = "sem-cabecalho", box(width = NULL, div(class = "alert alert-warning mb-0", icon("triangle-exclamation"), " ", r$erro_entrada))))
     }
     tab <- tabelas_consulta()
     exibir <- tab$processo
@@ -83,8 +99,7 @@ pag_consulta <- function() {
 
     selo_fonte <- function(nome, chave, texto) {
       erro <- !is.null(r$erros[[chave]])
-      span(class = paste("selo-fonte", if (erro) "erro"), icon(if (erro) "circle-xmark" else "circle-check"),
-           paste0(nome, ": ", if (erro) "falhou" else texto))
+      chip(paste0(nome, ": ", if (erro) "falhou" else texto), if (erro) "erro" else "ok")
     }
     avisos <- c(
       lapply(names(r$erros), function(fonte) {
@@ -100,25 +115,26 @@ pag_consulta <- function() {
     )
 
     box(
-      width = NULL, status = "primary", collapsible = FALSE, maximizable = TRUE,
+      width = NULL, maximizable = TRUE,
       title = span(
         class = "titulo-processo",
         selo_banco(exibir$banco, "m"),
         span(class = "numero-cnj", r$numero),
         selo_fonte("DataJud", "datajud", sprintf("%s movimentos", num(nrow(tab$movimentos)))),
         selo_fonte("DJEN", "djen", sprintf("%s comunicações", num(nrow(tab$comunicacoes)))),
-        span(class = "titulo-resumo", sprintf("%.1f s", r$segundos))
+        span(class = "cartao-sub", sprintf("%.1f s", r$segundos))
       ),
       avisos,
+      bancos_achados_ui(r),
       fluidRow(
-        column(5, h6(class = "titulo-secao", "Cadastro"), cadastro_ui(exibir)),
-        column(7, h6(class = "titulo-secao", "Linha do tempo"), linha_do_tempo_ui(tab$movimentos, tab$comunicacoes, limite = 40))
+        column(5, div(class = "secao", "Cadastro"), cadastro_ui(exibir)),
+        column(7, div(class = "secao", "Linha do tempo"), linha_do_tempo_ui(tab$movimentos, tab$comunicacoes, limite = 40))
       ),
       footer = div(
-        class = "d-flex flex-wrap align-items-center",
+        class = "d-flex flex-wrap align-items-center gap-3",
         actionButton("salvar", if (na_carteira) "Atualizar na carteira" else "Salvar na carteira",
-                     icon = icon("floppy-disk"), status = "primary", disabled = if (!pode_salvar) NA),
-        span(class = "small text-muted ml-3",
+                     icon = icon("floppy-disk"), class = "btn-primary", disabled = if (!pode_salvar) NA),
+        span(class = "small text-muted",
              if (isTRUE(r$salvo)) paste("Salvo às", format(r$salvo_em, "%H:%M:%S"), "em data/*.parquet.")
              else "Grava só metadados nos parquets da carteira (processos, comunicações e movimentos).")
       )
@@ -145,30 +161,24 @@ pag_consulta <- function() {
   })
 
   # UI -------------------------------------------------------------------------
-  # O card do alto é o mesmo card de filtros das outras telas, com o que a consulta pede.
+  # A linha do alto é a mesma linha de filtros das outras telas, com o que a consulta pede.
 
-  fluidPage(
-    fluidRow(
-      box(
-        id = "box_con_filtro", width = 12, status = "primary", collapsible = FALSE,
-        title = fluidRow(
-          column(3, textInput("cnj", "Número CNJ", placeholder = "0000000-00.0000.8.00.0000", width = "100%")),
-          column(3, pickerInput("cnj_carteira", "Ou um da carteira", choices = d0$processos$numero, selected = character(0),
-                                options = pickerOptions(container = "body", size = 10, liveSearch = TRUE, title = "Escolha um número..."))),
-          column(3, pickerInput("banco_consulta", "Banco que é parte", choices = BANCOS,
-                                options = pickerOptions(container = "body"), choicesOpt = opcoes_bancos())),
-          # Rótulo curto (o longo quebrava em duas linhas em telas menores) e o botão no pé da coluna.
-          column(3, class = "coluna-botao",
-                 actionButton("consultar", "Consultar DataJud + DJEN", icon = icon("magnifying-glass"),
-                              status = "primary", width = "100%"))
-        ),
-        # A nota no rodapé do card (solta, ela ficava sobre o plano de fundo, fora de qualquer caixa).
-        footer = p(class = "nota-consulta mb-0",
-                   icon("circle-info"), " Usa o ", tags$code("RJud::acompanhar()"),
-                   ": o DataJud dá o cadastro e os movimentos; o DJEN, as comunicações. ",
-                   "O DataJud às vezes demora (até um minuto) ou limita os pedidos.")
-      ),
-      column(12, uiOutput("resultado_consulta"))
-    )
+  tagList(
+    cabecalho,
+    linha_filtros(
+      textInput("cnj", "Número CNJ", placeholder = "0000000-00.0000.8.00.0000", width = "250px"),
+      pickerInput("cnj_carteira", "Ou um da carteira", choices = numeros_carteira(d0$processos), selected = "", width = "240px",
+                  options = pickerOptions(container = "body", size = 10, liveSearch = TRUE)),
+      # O catálogo inteiro (os da coleta primeiro): a consulta reconhece o banco e já o escolhe aqui.
+      pickerInput("banco_consulta", "Banco que é parte", choices = bancos_consulta, width = "220px",
+                  options = pickerOptions(container = "body", size = 10, liveSearch = TRUE, noneResultsText = "Nenhum banco com {0}"),
+                  choicesOpt = opcoes_bancos(bancos_consulta)),
+      actionButton("consultar", "Consultar", icon = icon("magnifying-glass"), class = "btn-primary btn-consultar")
+    ),
+    p(class = "nota-consulta",
+      icon("circle-info"), " Usa o ", tags$code("RJud::acompanhar()"),
+      ": o DataJud dá o cadastro e os movimentos; o DJEN, as comunicações. ",
+      "O DataJud às vezes demora (até um minuto) ou limita os pedidos."),
+    uiOutput("resultado_consulta")
   )
 }

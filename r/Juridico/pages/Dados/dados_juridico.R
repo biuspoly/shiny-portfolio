@@ -12,13 +12,19 @@ DOURADO <- "#B08D57"
 CREME <- "#F6EFE9"
 DIAS_PARADO <- 90
 
+# Os bancos que a coleta acompanha.
 BANCOS <- c("Banco do Brasil", "Caixa", "Bradesco", "Itaú", "Santander")
 # Fixa e conferida para daltonismo; a mesma do app em Python.
 CORES_BANCOS <- c("Banco do Brasil" = "#A3304B", "Caixa" = "#2F74B5", "Bradesco" = "#C0851C",
                   "Itaú" = "#8D5CC2", "Santander" = "#3A9A5B")
-# O ícone de cada banco (os mesmos do Financeiro original), em www/img/bancos/.
-ICONES_BANCOS <- c("Banco do Brasil" = "bb.svg", "Caixa" = "caixa.svg", "Bradesco" = "bradesco.svg",
-                   "Itaú" = "itau.svg", "Santander" = "santander.svg")
+# O catálogo dos bancos brasileiros (o mesmo CSV do app em Python, python/Juridico/core/bancos.csv):
+# nome curto, sigla, ícone (www/img/bancos/) e as razões sociais com que aparecem no DJEN. Os ícones
+# são os do Financeiro original, os do repositório público Tgentil/Bancos-em-SVG e quatro desenhados aqui.
+CATALOGO_BANCOS <- utils::read.csv(paste0(diretorio, "pages/Dados/bancos.csv"), sep = ";",
+                                   stringsAsFactors = FALSE, fileEncoding = "UTF-8")
+ICONES_BANCOS <- setNames(CATALOGO_BANCOS$icone, CATALOGO_BANCOS$nome)
+# Os da coleta primeiro, depois o resto do catálogo em ordem alfabética (a lista da Consulta ao Vivo).
+TODOS_BANCOS <- c(BANCOS, sort(setdiff(CATALOGO_BANCOS$nome, BANCOS)))
 # Agenda de prazos: estimativa de 15 dias úteis (CPC, art. 219), contados do dia útil seguinte à
 # publicação, que é o dia útil seguinte à disponibilização no DJEN. Sem feriados.
 PRAZO_DIAS_UTEIS <- 15
@@ -121,6 +127,53 @@ sem_magistrado <- function(x) {
   sub(paste0(inicio, "Ju[ií�]za?", nome), "Gab. de Juiz(a)", x, perl = TRUE)
 }
 
+# Bancos --------------------------------------------------------------------------------------------
+
+# A cor de um banco nos gráficos e nos cartões. Os de fora da coleta ficam em tons neutros, fixos para
+# cada banco: a cor da marca brigaria com as cinco validadas (o vermelho do Banco do Nordeste e o vinho do
+# Banco do Brasil, por exemplo). A mesma regra do app em Python.
+CORES_EXTRAS <- c("#5B7B7A", "#8C5E58", "#4A4A4A", "#B08D57", "#2E6F8E", "#7A6A9A")
+cor_banco <- function(bancos) {
+  vapply(bancos, function(b) {
+    if (b %in% names(CORES_BANCOS)) return(CORES_BANCOS[[b]])
+    posicao <- match(b, TODOS_BANCOS)
+    if (is.na(posicao)) "#9A9A9A" else CORES_EXTRAS[(posicao - length(BANCOS) - 1) %% length(CORES_EXTRAS) + 1]
+  }, character(1), USE.NAMES = FALSE)
+}
+
+# Os bancos da coleta e, depois deles, os que entraram na carteira pela Consulta ao Vivo.
+bancos_da_base <- function(p) {
+  presentes <- unique(unlist(strsplit(stats::na.omit(p$bancos), ", ", fixed = TRUE)))
+  c(BANCOS, sort(setdiff(presentes[nzchar(presentes)], BANCOS)))
+}
+
+# Caixa alta, sem acento e só letras e números separados por um espaço ("S/A" vira "S A").
+normalizar_texto_banco <- function(x) {
+  x <- chartr("áàâãäéèêëíìîïóòôõöúùûüçÁÀÂÃÄÉÈÊËÍÌÎÏÓÒÔÕÖÚÙÛÜÇ",
+              "aaaaaeeeeiiiiooooouuuucAAAAAEEEEIIIIOOOOOUUUUC", ifelse(is.na(x), "", x))
+  trimws(gsub("[^A-Z0-9]+", " ", toupper(x)))
+}
+
+BUSCAS_BANCOS <- setNames(
+  paste0("(?<![A-Z0-9])(?:", CATALOGO_BANCOS$padroes, ")(?![A-Z0-9])"),
+  CATALOGO_BANCOS$nome
+)
+
+# Os bancos do catálogo que aparecem nos textos (o texto das comunicações do DJEN), do mais citado ao
+# menos; cada banco conta no máximo 3 vezes por texto. O texto é lido aqui e descartado: só o nome do
+# banco segue adiante. A mesma regra do app em Python (core/bancos.py), que também lê os destinatários.
+identificar_bancos <- function(textos) {
+  textos <- normalizar_texto_banco(textos)
+  textos <- textos[nzchar(textos)]
+  if (!length(textos)) return(character(0))
+  pontos <- vapply(BUSCAS_BANCOS, function(busca) {
+    vezes <- lengths(regmatches(textos, gregexpr(busca, textos, perl = TRUE)))
+    sum(pmin(vezes, 3L))
+  }, numeric(1))
+  pontos <- pontos[pontos > 0]
+  names(pontos)[order(-pontos, match(names(pontos), CATALOGO_BANCOS$nome))]
+}
+
 # Os filtros múltiplos das telas seguem os das irmãs: nada marcado é "todos".
 filtrar_em <- function(valores, escolhidos) if (length(escolhidos)) valores %in% escolhidos else rep(TRUE, length(valores))
 
@@ -189,15 +242,17 @@ consultar_processo <- function(numero) {
   erros <- as.list(p$erros)
   avisos_djen <- avisos[grepl("DJEN", avisos)]
   if (length(avisos_djen) && is.null(erros$djen)) erros$djen <- paste(avisos_djen, collapse = " ")
-  # Só metadados: o texto, os advogados, o link e o hash do DJEN não passam daqui.
   com <- as.data.frame(p$comunicacoes)
+  # O banco (ou os bancos) do processo, reconhecido no texto das comunicações antes de ele ser descartado.
+  bancos <- if (nrow(com) && "texto" %in% names(com)) identificar_bancos(com$texto) else character(0)
+  # Só metadados: o texto, os advogados, o link e o hash do DJEN não passam daqui.
   com <- if (nrow(com)) com[, intersect(CAMPOS_DJEN, names(com)), drop = FALSE] else data.frame()
   if ("orgao" %in% names(com)) com$orgao <- sem_magistrado(com$orgao)
   dados <- as.data.frame(p$dados)
   if ("orgao_julgador" %in% names(dados)) dados$orgao_julgador <- sem_magistrado(dados$orgao_julgador)
   list(
     numero = p$numero, dados = dados, movimentos = as.data.frame(p$movimentos),
-    comunicacoes = com, erros = erros, segundos = as.numeric(Sys.time() - inicio, units = "secs")
+    comunicacoes = com, bancos = bancos, erros = erros, segundos = as.numeric(Sys.time() - inicio, units = "secs")
   )
 }
 

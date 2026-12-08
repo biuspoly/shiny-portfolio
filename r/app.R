@@ -54,8 +54,8 @@ paineis <- list(
   juridico = list(
     pasta = "Juridico", nome = "Jurídico", cor = "#6B1E2E", imagem = "shiny_r_juridico.webp",
     resumo = "Processos em que bancos são parte nos TJs do Nordeste, pelo DataJud e pelo DJEN, com a RJud.",
-    telas = c("Visão geral com KPIs, comunicações por dia, banco × tribunal e agenda de prazos",
-              "Carteira de processos com cadastro e linha do tempo (movimentos + comunicações)",
+    telas = c("Visão geral com indicadores, comunicações por dia e a carteira por banco (bslibdash)",
+              "Carteira com recortes (parados, prazo em 7 dias, sem DataJud) e a ficha com a linha do tempo",
               "Consulta ao vivo de um número CNJ com RJud::acompanhar(), salvando na carteira em parquet")
   )
 )

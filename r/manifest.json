@@ -198,16 +198,16 @@
         "RemoteRepo": "RJud",
         "RemoteUsername": "biuspoly",
         "RemoteRef": "HEAD",
-        "RemoteSha": "8bb640afaf4814793fd4e98183452e3a0622f4f9",
+        "RemoteSha": "44ab4c9c9b02dddcc997cee718965103eeefcf84",
         "GithubRepo": "RJud",
         "GithubUsername": "biuspoly",
         "GithubRef": "HEAD",
-        "GithubSHA1": "8bb640afaf4814793fd4e98183452e3a0622f4f9",
+        "GithubSHA1": "44ab4c9c9b02dddcc997cee718965103eeefcf84",
         "NeedsCompilation": "no",
-        "Packaged": "2026-12-04 17:06:18 UTC; Usuario",
+        "Packaged": "2026-12-08 11:37:39 UTC; Usuario",
         "Author": "Marlon Amaral [aut, cre]",
         "Maintainer": "Marlon Amaral <marlonsouzapro@outlook.com>",
-        "Built": "R 4.6.1; ; 2026-12-04 17:06:18 UTC; windows"
+        "Built": "R 4.6.1; ; 2026-12-08 11:37:40 UTC; windows"
       }
     },
     "Rcpp": {
@@ -496,6 +496,38 @@
         "Repository": "CRAN",
         "Date/Publication": "2026-08-04 00:40:02 UTC",
         "Built": "R 4.6.2; ; 2026-11-21 04:33:20 UTC; windows"
+      }
+    },
+    "bslibdash": {
+      "Source": "CRAN",
+      "Repository": "https://cloud.r-project.org",
+      "description": {
+        "Package": "bslibdash",
+        "Type": "Package",
+        "Title": "'Bootstrap' 5 Dashboard Framework for 'shiny' Apps",
+        "Version": "0.7.5",
+        "Authors@R": "c(\n    person(\"Alexandros\", \"Kouretsis\", email = \"alexandros@appsilon.com\", role = c(\"aut\", \"cre\")),\n    person(\"Ardalan\", \"Mirshani\", email = \"ardalan.mirshani@novartis.com\", role = \"aut\"),\n    person(\"Dominik\", \"Rafacz\", email = \"dominik.rafacz_ext@novartis.com\", role = \"aut\"),\n    person(\"Novartis Open Source Initiative\", role = \"cph\")\n    )",
+        "Description": "Provides a dashboard layer for 'shiny' applications built on 'bslib' and\n    'Bootstrap' 5. Includes a dashboard page shell, sidebar navigation, cards, value boxes,\n    header drop-down menus and feedback components that inherit the active 'bslib' theme and\n    follow 'Bootstrap' design patterns. Function names mirror those of the 'shinydashboard'\n    package wherever the underlying concepts are shared, allowing existing applications to\n    migrate with minimal changes.",
+        "License": "MIT + file LICENSE",
+        "URL": "https://github.com/Novartis/bslibdash,\nhttps://opensource.nibr.com/bslibdash/",
+        "BugReports": "https://github.com/Novartis/bslibdash/issues",
+        "Depends": "R (>= 4.1.0)",
+        "Imports": "utils, shiny (>= 1.0.5), shinyjs, htmltools, bslib (>= 0.6.0),\nbsicons, rlang, glue, sass",
+        "Suggests": "testthat (>= 3.0.0), withr, knitr, lintr, rmarkdown, covr",
+        "VignetteBuilder": "knitr",
+        "Encoding": "UTF-8",
+        "Language": "en-GB",
+        "Collate": "'useful-items.R' 'cards.R' 'sidebar.R' 'body.R' 'layout.R'\n'aliases.R' 'brand_bs_theme.R' 'bslibdash-package.R'\n'dependencies.R' 'feedbacks.R' 'grid.R' 'icons.R' 'inputs.R'\n'sidebar_bslib.R' 'sidebar_user.R' 'utils.R' 'widgets-boxes.R'\n'widgets-menu.R' 'widgets-sidebar.R'",
+        "Config/roxygen2/version": "8.0.0",
+        "RoxygenNote": "7.3.3",
+        "Config/testthat/edition": "3",
+        "NeedsCompilation": "no",
+        "Packaged": "2026-09-15 14:32:17 UTC; KOUREAL2",
+        "Author": "Alexandros Kouretsis [aut, cre],\n  Ardalan Mirshani [aut],\n  Dominik Rafacz [aut],\n  Novartis Open Source Initiative [cph]",
+        "Maintainer": "Alexandros Kouretsis <alexandros@appsilon.com>",
+        "Repository": "CRAN",
+        "Date/Publication": "2026-09-26 16:40:19 UTC",
+        "Built": "R 4.6.2; ; 2026-12-04 21:45:57 UTC; windows"
       }
     },
     "cachem": {
@@ -2071,7 +2103,7 @@
         "Package": "openssl",
         "Type": "Package",
         "Title": "Toolkit for Encryption, Signatures and Certificates Based on\nOpenSSL",
-        "Version": "2.6.0",
+        "Version": "3.0.0",
         "Authors@R": "c(person(\"Jeroen\", \"Ooms\", role = c(\"aut\", \"cre\"), email = \"jeroenooms@gmail.com\",\n    comment = c(ORCID = \"0000-0002-4035-0289\")),\n    person(\"Oliver\", \"Keyes\", role = \"ctb\"))",
         "Description": "Bindings to OpenSSL libssl and libcrypto, plus custom SSH key parsers.\n    Supports RSA, DSA and EC curves P-256, P-384, P-521, and curve25519. Cryptographic\n    signatures can either be created and verified manually or via x509 certificates. \n    AES can be used in cbc, ctr or gcm mode for symmetric encryption; RSA for asymmetric\n    (public key) encryption or EC for Diffie Hellman. High-level envelope functions \n    combine RSA and AES for encrypting arbitrary sized data. Other utilities include key\n    generators, hash functions (md5, sha1, sha256, etc), base64 encoder, a secure random\n    number generator, and 'bignum' math methods for manually performing crypto \n    calculations on large multibyte integers.",
         "License": "MIT + file LICENSE",
@@ -2084,12 +2116,12 @@
         "Encoding": "UTF-8",
         "Config/roxygen2/version": "8.0.0",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-11-16 17:49:35 UTC; jeroen",
+        "Packaged": "2026-12-07 03:02:49 UTC; jeroen",
         "Author": "Jeroen Ooms [aut, cre] (ORCID: <https://orcid.org/0000-0002-4035-0289>),\n  Oliver Keyes [ctb]",
         "Maintainer": "Jeroen Ooms <jeroenooms@gmail.com>",
         "Repository": "CRAN",
-        "Date/Publication": "2026-11-17 07:50:17 UTC",
-        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-11-23 13:02:09 UTC; windows",
+        "Date/Publication": "2026-12-07 05:00:03 UTC",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-07 11:09:25 UTC; windows",
         "Archs": "x64"
       }
     },
@@ -3918,7 +3950,7 @@
       "checksum": "bbb2d30821cef6975f267c540e96ab8f"
     },
     "Juridico/app.R": {
-      "checksum": "ff404acb3eaddf2e7080e3f0b983a51c"
+      "checksum": "489fd45e18d902529595dc0e7aea3d75"
     },
     "Juridico/data/_atualizacoes.json": {
       "checksum": "7ecdc876fda41695d8fa2989cc5364a4"
@@ -3936,40 +3968,157 @@
       "checksum": "0456ec2f67f93e7f972a94b292cd6160"
     },
     "Juridico/pages/Coletas/pag_coletas.R": {
-      "checksum": "f28ef70ebf7fd89922d7654602936f5c"
+      "checksum": "09162aed7cc47e9fb615f2261fb4833c"
     },
     "Juridico/pages/Consulta/pag_consulta.R": {
-      "checksum": "605a007b6643b60426325bdd47c0bffd"
+      "checksum": "29bf3f03ef553d3c1b165869585bdf25"
+    },
+    "Juridico/pages/Dados/bancos.csv": {
+      "checksum": "ef47fd2798967a41dae92ced4b8697d6"
     },
     "Juridico/pages/Dados/dados_juridico.R": {
-      "checksum": "e9135166979bc97eb01f99d371a71d17"
+      "checksum": "490ac547abfb0a43364763abdc6d8c53"
     },
     "Juridico/pages/Dados/funcoes_tela.R": {
-      "checksum": "fc9ce757c3b29cacc96a42ff18c40152"
+      "checksum": "4f89e47869d7a96ee4179469668d3e21"
     },
     "Juridico/pages/lazy_loader.R": {
       "checksum": "b9110f99641624e63e7903c225c2d8f1"
     },
     "Juridico/pages/Processos/pag_processos.R": {
-      "checksum": "f635beccf33569dd0a41edd16b565a01"
+      "checksum": "a46a57a68b94106c68e54f92471106fd"
     },
     "Juridico/pages/Visao Geral/pag_visao_geral.R": {
-      "checksum": "f10b63278dbf4e68bfe135969909ff34"
+      "checksum": "c30bee0807ed9b01676252e1cff68636"
+    },
+    "Juridico/www/img/bancos/abc.svg": {
+      "checksum": "679e46cb66c500d03be6e5d5d73909ac"
+    },
+    "Juridico/www/img/bancos/agibank.svg": {
+      "checksum": "e3a02fea7a8d739748882caf1cf7c1a6"
+    },
+    "Juridico/www/img/bancos/ailos.svg": {
+      "checksum": "4349e20f3da2fa67f99e82e70349e6ec"
+    },
+    "Juridico/www/img/bancos/banese.svg": {
+      "checksum": "6791151254581e5707d29e338c4f7a6e"
+    },
+    "Juridico/www/img/bancos/banestes.svg": {
+      "checksum": "29955fa2a7457d1b1f80d357962270e5"
+    },
+    "Juridico/www/img/bancos/banpara.svg": {
+      "checksum": "f57dcba86c33c5d906968f25d8005ba9"
+    },
+    "Juridico/www/img/bancos/banrisul.svg": {
+      "checksum": "33dc0743a9168d44dd862a76ada6bcdb"
+    },
+    "Juridico/www/img/bancos/basa.svg": {
+      "checksum": "35d9675b7216d89446d3d0cd39944f0c"
     },
     "Juridico/www/img/bancos/bb.svg": {
       "checksum": "76ac30702b0baa5b8ac930317e256633"
     },
+    "Juridico/www/img/bancos/bmg.svg": {
+      "checksum": "923b7897f1abb8b182c4fa08592e9901"
+    },
+    "Juridico/www/img/bancos/bnb.svg": {
+      "checksum": "5ef68204349f6a0a6f7f732b0f234bb8"
+    },
+    "Juridico/www/img/bancos/bnp.svg": {
+      "checksum": "103629d4437e5cd93890a1dfbcb9247a"
+    },
     "Juridico/www/img/bancos/bradesco.svg": {
       "checksum": "0448f789854b33d0a02d87838402bfce"
+    },
+    "Juridico/www/img/bancos/brb.svg": {
+      "checksum": "eb8fce7e7e7551596ed69b18006c0091"
+    },
+    "Juridico/www/img/bancos/bs2.svg": {
+      "checksum": "531f0c2c1ec9846c136f7e4d635d6cbd"
+    },
+    "Juridico/www/img/bancos/btg.svg": {
+      "checksum": "b8af8068638dfeb57c2c9f64e5db1d17"
+    },
+    "Juridico/www/img/bancos/bv.svg": {
+      "checksum": "a6ef8d51eabdba7d587782c150f67eed"
+    },
+    "Juridico/www/img/bancos/c6.svg": {
+      "checksum": "68b75121d7373c3eace3868c4f897d56"
     },
     "Juridico/www/img/bancos/caixa.svg": {
       "checksum": "6f2734c967a457c4ed4758a54febac49"
     },
+    "Juridico/www/img/bancos/carrefour.svg": {
+      "checksum": "14253e81ffcbaad18ccca009a8505f01"
+    },
+    "Juridico/www/img/bancos/crefisa.svg": {
+      "checksum": "42ecf1a9ed831105608efe90b12b932d"
+    },
+    "Juridico/www/img/bancos/cresol.svg": {
+      "checksum": "f90ff383c2be23ea12a920cfd16b2602"
+    },
+    "Juridico/www/img/bancos/daycoval.svg": {
+      "checksum": "91dd03cb4b551bf70fb860b3c97e63ca"
+    },
+    "Juridico/www/img/bancos/inter.svg": {
+      "checksum": "8001bba79b56a8b1861a264b2663c94d"
+    },
     "Juridico/www/img/bancos/itau.svg": {
       "checksum": "ede5c1b9b18a2f491beed412522ea4fd"
     },
+    "Juridico/www/img/bancos/master.svg": {
+      "checksum": "4849ac0d7671368abb333cdbb0514f8b"
+    },
+    "Juridico/www/img/bancos/mercadopago.svg": {
+      "checksum": "db610a1cf3bae4d10e57d47857841bf5"
+    },
+    "Juridico/www/img/bancos/mercantil.svg": {
+      "checksum": "27a47dc59f44c49992892385ff0944a4"
+    },
+    "Juridico/www/img/bancos/neon.svg": {
+      "checksum": "ecc575778cf4f17f223ffc5f20a4738f"
+    },
+    "Juridico/www/img/bancos/nubank.svg": {
+      "checksum": "af291f395e4bbbbb46b462d33ed38f74"
+    },
+    "Juridico/www/img/bancos/original.svg": {
+      "checksum": "b2dc1dbb9bb5894061351c00a30f1b39"
+    },
+    "Juridico/www/img/bancos/pagbank.svg": {
+      "checksum": "63c55c5a6816410852cb67d68301f23a"
+    },
+    "Juridico/www/img/bancos/pan.svg": {
+      "checksum": "0061d6eefcdf49d9ae1eb3bb756f674e"
+    },
+    "Juridico/www/img/bancos/picpay.svg": {
+      "checksum": "d1c194317a0c9fe0f099040f23bbf8d0"
+    },
+    "Juridico/www/img/bancos/pine.svg": {
+      "checksum": "1644dd39662a95b9ba8be2d77f6b4447"
+    },
+    "Juridico/www/img/bancos/safra.svg": {
+      "checksum": "0d27757cc572e44e4c6aa370a86c9041"
+    },
     "Juridico/www/img/bancos/santander.svg": {
       "checksum": "cddbe28289d6d457b6e44258fd312a9a"
+    },
+    "Juridico/www/img/bancos/sicoob.svg": {
+      "checksum": "9e99a27ab3210db9429833f9fbb09ef5"
+    },
+    "Juridico/www/img/bancos/sicredi.svg": {
+      "checksum": "25948d6eed77abb7a8d6c8032bb988d4"
+    },
+    "Juridico/www/img/bancos/sofisa.svg": {
+      "checksum": "c2e98e9b688836e5c6b7859a82790d4c"
+    },
+    "Juridico/www/img/bancos/stone.svg": {
+      "checksum": "459cec1d0bc8a41d74631687c4e10d0a"
+    },
+    "Juridico/www/img/bancos/unicred.svg": {
+      "checksum": "396728aaae5d65e03bdd2a81c534ba3b"
+    },
+    "Juridico/www/img/bancos/xp.svg": {
+      "checksum": "d42f68fda7fdaa4ff3acdf30a6e126b7"
     },
     "Juridico/www/img/marca_mini.svg": {
       "checksum": "1401f288add684fbfa1ab817b9c0ab44"
@@ -3978,7 +4127,7 @@
       "checksum": "ab93fa8eea991dc8cf844fe807c207e0"
     },
     "Juridico/www/style_geral.css": {
-      "checksum": "7f250a55c35aca0d9ed5d5ff60b723b7"
+      "checksum": "44713b171cd5a19279fdfcb5a0ad97b9"
     },
     "Logistico/Anexos_Comodato/CANHOTO_exemplo.pdf": {
       "checksum": "6be57828b0c2cac370c362bd579751fc"

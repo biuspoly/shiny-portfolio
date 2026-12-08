@@ -1,513 +1,243 @@
-/* Jurídico (R): o style_geral.css das irmãs (Comercial, Logístico, Acessos), com o vinho no lugar do
-   verde/azul, mais o que é só do Jurídico (selos dos bancos, linha do tempo, agenda) e o plano de fundo. */
+/* Jurídico (R), no bslibdash. O desenho segue painéis conhecidos (Stripe, Linear, Plausible, shadcn):
+   neutros quentes, cartões de borda fina sem sombra, um só acento (o vinho) e as cores de estado (verde,
+   âmbar, vermelho) só para estado. O tema do bslibdash dá a casca; aqui ela ganha o visual claro. */
 
-/* ── Das irmãs ─────────────────────────────────────────────────────────────── */
-
-#controlbarId {
-  width: 50px;
+:root {
+  --fundo: #F7F5F3; --cartao: #FFFFFF; --borda: #E9E4DF; --borda-forte: #DCD5CF;
+  --texto: #1F1A1B; --texto-2: #5E5557; --texto-3: #8A8183;
+  --acento: #6B1E2E; --acento-suave: #F5EAEC; --dourado: #B08D57;
+  --aviso: #9A6206; --aviso-fundo: #FDF1DC; --erro: #B42318; --erro-fundo: #FDE8E6; --ok: #146C43; --ok-fundo: #E3F4EA;
+  --raio: 12px;
+  --fonte: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
-
-.brand-link {
-  pointer-events: none;
-  cursor: default;
-}
-
-.main-header,
-.brand-link.bg-secondary {
-  border-bottom: none !important;
-}
-
-.sidebar-toggle-left  { display: inline-block; }
-.sidebar-toggle-right { display: none; }
-
-body.sidebar-collapse .sidebar-toggle-left  { display: none; }
-body.sidebar-collapse .sidebar-toggle-right { display: inline-block; }
-
-.navbar-white {
-  background-color: #6B1E2E;
-}
-
-.nav-sidebar .nav-treeview > li > a:hover,
-.nav-sidebar .nav-treeview > li.active > a {
-  color: #FFFFFF !important;
-}
-
-.custom-switch {
-  display: none !important;
-}
-
-.content-wrapper {
-  border-top-left-radius: 15px !important;
-}
-
-.reactable {
-  font-size: 16px; /* fallback para paginas sem tema definido */
-  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-}
-
-.rt-tbody {
-  background-color: transparent !important;
-}
-
-.rt-table {
-  border-top-left-radius: 8px !important;
-}
-
-.card-header.border-0 {
-  display: none;
-}
-
-.checkbtn.btn:focus:not(.active),
-.checkbtn.btn:focus-visible:not(.active) {
-  outline: none !important;
-  box-shadow: none !important;
-}
-
-.selectize-input {
-  max-height: 60px;
-  overflow-y: auto;
-}
-
-.btn.dropdown-toggle.btn-color {
-  border: 1px solid gray !important;
-}
-
-/* Retirar footer dos valuebox */
-.small-box-footer {
-  display: none !important;
-}
-
-.btn-primary:not(:disabled):not(.disabled).active {
-  background-color: #fff;
-  color: #6B1E2E;
-}
-
-.pretty.p-switch.p-fill input:checked~.state label:after {
-  border-color: black;
-}
-
-/* Cards de filtro: os filtros ficam no título do card (como no Comercial); o corpo some. */
-.card[id$="_filtro"] .card-body {
-  display: none;
-}
-.card[id$="_filtro"] .card-title {
-  float: none;
-  width: 100%;
-  font-size: 1rem;
-  font-family: inherit;
-}
-.card[id$="_filtro"] .control-label {
-  justify-content: center;  /* centraliza o texto */
-  display: flex;            /* ocupa a largura da coluna */
-  font-size: 12px !important;
-  color: #3b2a2d;
-}
-.card[id$="_filtro"] .form-group { margin-bottom: 0.25rem; }
-.coluna-switch {
-  display: flex;
-  align-items: center;
-  padding-top: 1.3rem;
-  font-size: 0.8rem;
-}
-.coluna-switch .pretty { white-space: nowrap; margin-right: 0; }
-/* Botão na linha dos filtros: no pé da coluna, na mesma linha das caixas (centralizado, ficava mais
-   alto, porque a coluna inclui o rótulo). */
-.coluna-botao {
-  display: flex;
-  align-items: flex-end;
-  padding-bottom: 0.25rem;
-}
-.coluna-botao .btn {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-/* A caixa de texto no mesmo tamanho de letra dos pickers, e o placeholder sem estourar a caixa. */
-.card[id$="_filtro"] input.form-control {
-  height: 38px;
-  text-overflow: ellipsis;
-}
-/* O banco escolhido no picker: o selo menor, para o botão ter a altura dos outros. */
-.bootstrap-select .filter-option .banco-selo { width: 1.2rem; height: 1.2rem; }
-.bootstrap-select .filter-option .banco-celula { gap: 0.35rem; }
-
-/* Lista dos pickers (fica no body): no máximo ~30rem de largura; o texto longo quebra a linha em vez
-   de esticar a lista por cima da tela (ex.: "Falência de Empresários, Sociedades..."). */
-.bs-container .dropdown-menu {
-  max-width: min(30rem, 92vw);
-}
-.bs-container .dropdown-menu .dropdown-item {
-  white-space: normal;
-}
-
-/* Legenda das cores (a do Comercial) */
-.dv-legenda {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 8px;
-  margin-top: 8px;
-  font-size: 0.72rem;
-  color: #64748B;
-}
-.dv-legenda-alerta {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-  background: #6B1E2E;
-}
+body { font-family: var(--fonte); color: var(--texto); background: var(--fundo); }
 
 
-/* ── Jurídico ──────────────────────────────────────────────────────────────── */
+/* ── Casca (bslibdash) ─────────────────────────────────────────────────────── */
 
-/* Plano de fundo: o escritório, sob um véu branco. */
-.content-wrapper {
-  background-color: #fff !important;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), url("acomp_jur_www/img/plano_fundo_jur.webp") !important;
+/* Cabeçalho branco com a marca em vinho e a data dos dados à direita. */
+.app-header { background: #fff !important; border-bottom: 1px solid var(--borda); box-shadow: none !important; }
+.app-header, .app-header * { color: var(--texto); }
+.marca-jur { display: inline-flex; align-items: center; gap: .5rem; white-space: nowrap; }
+/* A marca é branca (desenhada para o cabeçalho vinho): aqui num quadrado vinho. */
+.marca-jur img { width: 28px; height: 28px; padding: 4px; border-radius: 8px; background: var(--acento); }
+.marca-jur b { font-family: Georgia, Cambria, serif; font-weight: 700; color: var(--acento) !important; font-size: 1.08rem; }
+.marca-jur .marca-sub { color: var(--texto-3) !important; font-weight: 500; font-size: .9rem; }
+.atualizado { display: inline-flex; align-items: center; gap: .4rem; font-size: .78rem; color: var(--texto-3) !important; white-space: nowrap; }
+.atualizado * { color: var(--texto-3) !important; }
+
+/* Menu lateral claro: o item ativo em vinho claro. */
+.app-sidebar { background: #FBFAF9 !important; border-right: 1px solid var(--borda); box-shadow: none !important; }
+.app-sidebar .nav-link, .app-sidebar a { color: var(--texto-2) !important; font-weight: 500; border-radius: 8px; }
+.app-sidebar .nav-link i, .app-sidebar .nav-link svg { color: var(--texto-3) !important; }
+.app-sidebar .nav-link:hover { background: #F2EEEB !important; }
+.app-sidebar .active, .app-sidebar a.active { background: var(--acento-suave) !important; color: var(--acento) !important; font-weight: 600; }
+.app-sidebar .active i, .app-sidebar a.active svg, .app-sidebar a.active i { color: var(--acento) !important; }
+.menu-rotulo { font-size: .7rem; font-weight: 600; color: var(--texto-3); padding: 1rem 1rem .4rem; }
+
+/* Conteúdo: o escritório ao fundo, sob um véu quase opaco (só uma textura). */
+.app-main {
+  background-color: var(--fundo) !important;
+  background-image: linear-gradient(rgba(247, 245, 243, .94), rgba(247, 245, 243, .94)), url("acomp_jur_www/img/plano_fundo_jur.webp") !important;
   background-size: cover !important;
   background-position: center !important;
   background-attachment: fixed !important;
 }
+.content-canvas { background: transparent !important; box-shadow: none !important; padding: 0 !important; }
+.conteudo-jur { padding: 1.2rem 1.5rem 1.5rem; }
 
-/* Topo: o nome da tela à esquerda e a data dos dados à direita (como no Comercial). */
-.titulo-tela {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  height: 100%;
-  padding: 0.45rem 0.5rem 0;
-  color: #fff;
-  font-size: 1.05rem;
-  white-space: nowrap;
-}
-.titulo-tela b { font-family: Georgia, Cambria, "Times New Roman", serif; }
-.titulo-tela .sep { color: #B08D57; }
-.ultima-atualizacao {
-  font-size: 14px;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.55rem 10px 0;
-  white-space: nowrap;
-  color: #fff;
-  opacity: 0.85;
-}
+/* Cartões: borda fina, sem sombra, cabeçalho branco. */
+.card { box-shadow: none !important; border: 1px solid var(--borda) !important; border-radius: var(--raio) !important; background: var(--cartao) !important; }
+.card-body { background: var(--cartao) !important; }
+.card-header { background: var(--cartao) !important; border-bottom: 1px solid #F0EBE7 !important; border-top: 0 !important; border-radius: var(--raio) var(--raio) 0 0 !important; }
+/* A fonte só no cabeçalho (os filhos herdam): no `*` ela apagava os ícones do Font Awesome. */
+.card-header { font-family: var(--fonte); }
+.card-header, .card-header * { color: var(--texto); font-size: .95rem; font-weight: 600; }
+/* Botão de maximizar: discreto, cinza (vinha cheio de vinho, como btn-primary). */
+.card-header .btn-tool.btn-primary { background: transparent !important; border: 0 !important; padding: .2rem .4rem; border-radius: 6px; }
+.card-header .btn-tool.btn-primary, .card-header .btn-tool.btn-primary * { color: var(--texto-3) !important; }
+.card-header .btn-tool.btn-primary:hover { background: #F2EEEB !important; }
+.card-header .btn-tool.btn-primary:hover * { color: var(--texto) !important; }
+/* Cartão sem título (o resultado da Consulta): sem a faixa vazia do cabeçalho. */
+.sem-cabecalho .card-header { display: none; }
+.card-header > .d-flex:first-child { flex: 1; min-width: 0; }
+.card-header > .d-flex:first-child > span { flex: 1; min-width: 0; }
+.card-footer { background: #FBFAF9 !important; border-top: 1px solid #F0EBE7 !important; border-radius: 0 0 var(--raio) var(--raio) !important; }
+.card-header .cartao-sub, .card-header .cartao-sub * { color: var(--texto-3) !important; font-weight: 400 !important; font-size: .78rem !important; }
+.card-header .segmentado span { font-size: .82rem !important; }
+.card-header .segmentado input:checked + span { font-weight: 600 !important; }
+.card-header .chip { font-size: .7rem !important; }
+.card-header .chip, .card-header .chip * { color: inherit; }
+.card-header .chip-ok { color: var(--ok) !important; }
+.card-header .chip-aviso { color: var(--aviso) !important; }
+.card-header .chip-erro { color: var(--erro) !important; }
 
-/* Menu: o item ativo com a faixa dourada. */
-.nav-sidebar .nav-link.active {
-  box-shadow: inset 3px 0 0 #B08D57 !important;
-}
-
-/* Cards */
-.card {
-  background: rgba(255, 255, 255, 0.93);
-  box-shadow: 0 2px 12px rgba(60, 20, 30, 0.10);
-}
-.card:not([id$="_filtro"]) > .card-header .card-title {
-  font-family: Georgia, Cambria, "Times New Roman", serif;
-  font-weight: 600;
-  color: #6B1E2E;
-  font-size: 1.05rem;
-}
-.ajuda {
-  color: #B08D57;
-  cursor: help;
-  font-size: 0.8em;
-  margin-left: 0.35rem;
-}
-.titulo-resumo {
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 0.78rem;
-  font-weight: 400;
-  color: #7a6a6a;
-  margin-left: 0.6rem;
-}
-.titulo-secao {
-  font-family: Georgia, serif;
-  color: #6B1E2E;
-  border-bottom: 1px solid rgba(176, 141, 87, 0.35);
-  padding-bottom: 0.3rem;
-}
-.titulo-processo {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-/* Indicadores (infoBox) */
-.info-box {
-  background: rgba(255, 255, 255, 0.93);
-  box-shadow: 0 2px 12px rgba(60, 20, 30, 0.10);
-}
-.info-box .info-box-text {
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: #5a4a4a;
-  white-space: normal;
-}
-.info-box .info-box-number {
-  font-family: Georgia, serif;
-  font-size: 1.45rem;
-  color: #2b2326;
-}
-.info-box .info-box-content > p {
-  font-size: 0.78rem;
-  line-height: 1.3;
-  color: #7a6a6a;
-  margin: 0;
-}
-/* Os quatro da mesma altura, mesmo quando o texto de um quebra a linha. */
-.row > [class*="col-"] > .info-box { height: calc(100% - 1rem); }
-
-/* Ícone do banco (o SVG do Financeiro original), sem fundo nem sombra. */
-.banco-selo {
-  display: inline-block;
-  flex: 0 0 auto;
-  object-fit: contain;
-  vertical-align: middle;
-}
-.banco-selo-p { width: 1.6rem; height: 1.6rem; }
-.banco-selo-m { width: 2.1rem; height: 2.1rem; }
-.banco-selo-g { width: 3.1rem; height: 3.1rem; }
-/* Banco fora da lista: a inicial num círculo cinza. */
-.banco-selo-sem-icone {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: #9A9A9A;
-  color: #fff;
-  font-weight: 700;
-  font-size: 0.7rem;
-}
-.banco-celula {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  white-space: nowrap;
-}
-
-/* Cartões dos bancos (Visão Geral): clicar filtra o banco. */
-.bancos-cartoes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-  gap: 0.9rem;
-  margin-bottom: 1rem;
-}
-.banco-cartao {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  width: 100%;
-  padding: 0.75rem 0.9rem;
-  text-align: left;
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid rgba(107, 30, 46, 0.12);
-  border-top: 4px solid var(--cor-banco);
-  border-radius: 0.5rem;
-  box-shadow: 0 2px 12px rgba(60, 20, 30, 0.10);
-  cursor: pointer;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
-}
-.banco-cartao:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(60, 20, 30, 0.18);
-}
-.banco-cartao:focus { outline: none; }
-.banco-cartao:focus-visible { outline: 2px solid var(--cor-banco); }
-.banco-cartao.ativo {
-  background: #fff;
-  box-shadow: 0 0 0 2px var(--cor-banco), 0 6px 18px rgba(60, 20, 30, 0.18);
-}
-.banco-cartao.apagado { opacity: 0.5; }
-.banco-cartao-corpo { min-width: 0; }
-.banco-cartao-nome {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: #3b2a2d;
-  white-space: nowrap;
-}
-.banco-cartao-valor {
-  font-family: Georgia, serif;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #6B1E2E;
-  line-height: 1.15;
-}
-.banco-cartao-valor span {
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 0.74rem;
-  font-weight: 400;
-  color: #7a6a6a;
-  margin-left: 0.3rem;
-}
-.banco-cartao-detalhe {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem 0.7rem;
-  font-size: 0.72rem;
-  color: #7a6a6a;
-}
-.banco-cartao-detalhe .fa,
-.banco-cartao-detalhe .fas,
-.banco-cartao-detalhe svg { margin-right: 0.2rem; opacity: 0.7; }
-.banco-cartao-detalhe .alerta { color: #6B1E2E; font-weight: 600; }
-
-/* Tabelas */
-.numero-cnj {
-  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
-  font-size: 0.8rem;
-  letter-spacing: 0.01em;
-}
-.numero-cnj-tabela { font-size: 0.76rem; }
-/* Na tabela, o selo um pouco menor: "sem registro" cabe na coluna DataJud. */
-.rt-td .selo { font-size: 0.68rem; padding: 0.1rem 0.42rem; }
-.erro-coleta { color: #b02a37; cursor: help; white-space: nowrap; }
-.selo {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 0.12rem 0.5rem;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-.selo.ok { background: rgba(107, 30, 46, 0.1); color: #6B1E2E; }
-.selo.sem-registro { background: rgba(176, 141, 87, 0.2); color: #6f5428; }
-.selo.erro { background: rgba(176, 42, 55, 0.12); color: #b02a37; }
-.selo.não-consultado { background: #eee; color: #666; }
-.selo.djen { background: rgba(176, 141, 87, 0.2); color: #6f5428; }
-.selo.ao-vivo { background: rgba(47, 93, 124, 0.12); color: #2F5D7C; }
-.selo-fonte {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-family: system-ui, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 0.15rem 0.55rem;
-  border-radius: 999px;
-  background: rgba(107, 30, 46, 0.08);
-  color: #6B1E2E;
-}
-.selo-fonte.erro { background: rgba(176, 42, 55, 0.12); color: #b02a37; }
-
-/* Cadastro do processo */
-.cadastro {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.35rem 1rem;
-  margin: 0;
-  font-size: 0.88rem;
-}
-.cadastro dt { color: #7a6a6a; font-weight: 500; }
-.cadastro dd { margin: 0; }
-
-/* Linha do tempo: DataJud em vinho, DJEN em dourado */
-.linha-tempo {
-  list-style: none;
-  padding: 0.2rem 0 0 0.45rem;
-  margin: 0;
-  max-height: 460px;
-  overflow-y: auto;
-}
-.linha-tempo li {
-  position: relative;
-  padding: 0 0 0.8rem 1.2rem;
-  border-left: 2px solid rgba(176, 141, 87, 0.4);
-}
-.linha-tempo li:last-child { border-left-color: transparent; }
-.linha-tempo li::before {
-  content: "";
-  position: absolute;
-  left: -7px;
-  top: 0.2rem;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #6B1E2E;
-  border: 2px solid #fff;
-  box-shadow: 0 0 0 1px #6B1E2E;
-}
-.linha-tempo li.djen::before { background: #B08D57; box-shadow: 0 0 0 1px #B08D57; }
-.linha-tempo .quando { font-size: 0.76rem; color: #7a6a6a; margin-right: 0.4rem; }
-.linha-tempo .fonte {
-  font-size: 0.64rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.05rem 0.4rem;
-  border-radius: 999px;
-  background: rgba(107, 30, 46, 0.1);
-  color: #6B1E2E;
-}
-.linha-tempo li.djen .fonte { background: rgba(176, 141, 87, 0.2); color: #6f5428; }
-.linha-tempo .titulo { font-weight: 500; font-size: 0.9rem; }
-.linha-tempo .detalhe { font-size: 0.78rem; color: #7a6a6a; }
-
-/* Agenda de prazos */
-.agenda { list-style: none; margin: 0; padding: 0; }
-.agenda li {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  padding: 0.45rem 0;
-  border-bottom: 1px dashed rgba(176, 141, 87, 0.35);
-}
-.agenda li:last-child { border-bottom: none; }
-.agenda .dia {
-  flex: 0 0 3rem;
-  text-align: center;
-  border-radius: 8px;
-  padding: 0.2rem 0;
-  line-height: 1.05;
-  background: #F6EFE9;
-  color: #6B1E2E;
-  border: 1px solid rgba(107, 30, 46, 0.2);
-}
-.agenda .dia .num { display: block; font-family: Georgia, serif; font-size: 1.2rem; font-weight: 700; }
-.agenda .dia .mes { display: block; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; }
-.agenda .dia.urgente { background: #6B1E2E; color: #F6EFE9; border-color: #6B1E2E; }
-.agenda .corpo { flex: 1; min-width: 0; }
-.agenda .corpo .numero-cnj { font-size: 0.82rem; }
-.agenda .faltam { font-size: 0.75rem; font-weight: 600; white-space: nowrap; color: #6c757d; }
-.agenda .faltam.urgente { color: #6B1E2E; }
-.agenda .faltam.proximo { color: #8a6420; }
-
-/* Consulta ao vivo */
-.nota-consulta { font-size: 0.8rem; color: #5a4a4a; margin: 0 0 0.8rem; }
-.consulta-vazia {
-  text-align: center;
-  padding: 2.2rem 1rem;
-  border: 2px dashed rgba(176, 141, 87, 0.45);
-  border-radius: 0.5rem;
-}
-.consulta-vazia-selos {
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-}
-.consulta-vazia h5 { font-family: Georgia, serif; color: #6B1E2E; }
-
-/* Coletas */
-pre.comando {
-  background: #2b1a1e;
-  color: #F6EFE9;
-  border-left: 3px solid #B08D57;
-  padding: 0.6rem 0.8rem;
-  border-radius: 6px;
-  font-size: 0.8rem;
-  white-space: pre-wrap;
-}
+/* Botões */
+.btn-primary { background: var(--acento) !important; border-color: var(--acento) !important; color: #fff !important; border-radius: 8px; font-weight: 600; font-size: .85rem; }
+.btn-primary:hover { background: #561623 !important; }
+.btn-primary *, .btn-primary i { color: #fff !important; }
+.btn-limpar { height: 36px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--texto-2); font-size: .82rem; padding: 0 .7rem; }
+.btn-limpar:hover { background: #EDE8E4; color: var(--texto); }
+.btn-consultar { height: 36px; padding: 0 1rem; }
 
 /* Rodapé */
-.rodape-juridico {
-  font-size: 0.76rem;
-  color: #5a4a4a;
-  text-align: center;
-  padding: 0.55rem 1rem 0.2rem;
-}
+.rodape-juridico { font-size: .74rem; color: var(--texto-3); text-align: center; padding: 1.5rem 1rem 0; }
+
+
+/* ── Cabeçalho da tela e linha de filtros ─────────────────────────────────── */
+
+.pagina-cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin: .2rem 0 1.1rem; flex-wrap: wrap; }
+.pagina-cab h1 { font-family: var(--fonte); font-size: 1.45rem; font-weight: 650; letter-spacing: -.01em; margin: 0; color: var(--texto); }
+.pagina-cab p { margin: .2rem 0 0; color: var(--texto-3); font-size: .86rem; }
+
+.filtros-linha { display: flex; align-items: flex-end; gap: .75rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+.filtros-linha .form-group, .filtros-linha .shiny-input-container { margin: 0 !important; display: flex !important; flex-direction: column; align-items: flex-start; }
+.filtros-linha label.control-label, .filtros-linha > div > label { display: block; font-size: .72rem; font-weight: 600; color: var(--texto-3); margin: 0 0 .3rem !important; }
+.filtros-linha .espaco { flex: 1; }
+.filtros-linha .bootstrap-select { width: 100% !important; }
+.filtros-linha .bootstrap-select > .btn { background: #fff !important; border: 1px solid var(--borda-forte) !important; border-radius: 8px !important; color: var(--texto) !important; font-size: .85rem; height: 36px; padding: 0 .75rem !important; display: flex; align-items: center; box-shadow: none !important; }
+.filtros-linha .bootstrap-select .filter-option { display: flex; align-items: center; }
+.filtros-linha .bootstrap-select .filter-option-inner-inner { overflow: hidden; text-overflow: ellipsis; }
+.filtros-linha input.form-control { background: #fff; height: 36px; border-radius: 8px; border: 1px solid var(--borda-forte); font-size: .85rem; text-overflow: ellipsis; }
+.filtros-linha input.form-control:focus, .filtros-linha .bootstrap-select > .btn:focus { border-color: var(--acento) !important; box-shadow: 0 0 0 3px rgba(107, 30, 46, .12) !important; outline: none !important; }
+
+/* O banco escolhido no picker: o selo menor, para o botão ter a altura dos outros. */
+.bootstrap-select .filter-option .banco-selo { width: 1.15rem; height: 1.15rem; }
+.bootstrap-select .filter-option .banco-celula { gap: .35rem; }
+/* Lista dos pickers (fica no body): no máximo ~30rem; o texto longo quebra a linha. */
+.bs-container .dropdown-menu { max-width: min(30rem, 92vw); border-radius: 10px; border-color: var(--borda); box-shadow: 0 8px 24px rgba(31, 26, 27, .12); }
+.bs-container .dropdown-menu .dropdown-item { white-space: normal; font-size: .85rem; }
+.bs-container .dropdown-menu .dropdown-item.active, .bs-container .dropdown-menu .dropdown-item:active { background: var(--acento-suave); color: var(--acento); }
+
+/* Controle segmentado (radioButtons do Shiny com outro CSS). */
+.segmentado .shiny-input-radiogroup, .segmentado .form-group { margin: 0 !important; }
+.segmentado .shiny-options-group { display: inline-flex; background: #EDE8E4; border-radius: 9px; padding: 3px; gap: 2px; margin: 0; }
+.segmentado .radio-inline, .segmentado .form-check-inline, .segmentado .shiny-options-group label { margin: 0 !important; padding: 0 !important; font-weight: 500; }
+.segmentado input[type=radio] { position: absolute; opacity: 0; pointer-events: none; }
+.segmentado input[type=radio] + span { display: inline-flex; align-items: center; gap: .4rem; padding: .32rem .8rem; border-radius: 7px; font-size: .82rem; color: var(--texto-2); cursor: pointer; white-space: nowrap; }
+.segmentado input[type=radio]:checked + span { background: #fff; color: var(--texto); font-weight: 600; box-shadow: 0 1px 2px rgba(31, 26, 27, .10), 0 0 0 1px rgba(31, 26, 27, .04); }
+.segmentado input[type=radio]:focus-visible + span { outline: 2px solid var(--acento); outline-offset: 1px; }
+.segmentado .conta { font-size: .72rem; color: var(--texto-3); background: rgba(31, 26, 27, .06); border-radius: 999px; padding: 0 .45rem; font-weight: 600; }
+.segmentado input[type=radio]:checked + span .conta { background: var(--acento-suave); color: var(--acento) !important; }
+
+
+/* ── Indicadores ──────────────────────────────────────────────────────────── */
+
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.kpis-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kpi { background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); padding: 1rem 1.1rem .9rem; display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
+.kpi-topo { display: flex; justify-content: space-between; align-items: center; }
+.kpi-rotulo { font-size: .8rem; color: var(--texto-2); font-weight: 500; }
+.kpi-icone { color: var(--texto-3); font-size: .85rem; }
+.kpi-meio { display: flex; align-items: flex-end; justify-content: space-between; gap: .5rem; min-height: 40px; }
+.kpi-valor { font-family: var(--fonte); font-size: 2rem; font-weight: 650; letter-spacing: -.02em; line-height: 1.1; color: var(--texto); font-variant-numeric: tabular-nums; }
+.kpi-rodape { font-size: .76rem; color: var(--texto-3); display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; min-height: 1.3rem; }
+.kpi .spark { flex: 0 0 auto; }
+.kpi-aviso { border-color: #EED9B2; background: linear-gradient(180deg, #FFFCF6, #fff 60%); }
+.delta { font-weight: 600; color: var(--texto-2); display: inline-flex; gap: .2rem; align-items: center; }
+.vs { color: var(--texto-3); font-weight: 400; margin-left: .2rem; }
+.medidor { flex: 1; max-width: 132px; height: 6px; border-radius: 999px; background: var(--aviso-fundo); overflow: hidden; margin-bottom: .55rem; }
+.medidor > span { display: block; height: 100%; border-radius: 999px; background: #D29A33; }
+
+
+/* ── Peças dos cartões ────────────────────────────────────────────────────── */
+
+.cartao-cab { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.cartao-cab .cartao-sub { margin-left: auto; }
+.cartao-sub { font-size: .78rem; color: var(--texto-3); }
+.ajuda { color: var(--texto-3) !important; cursor: help; font-size: .8em !important; margin-left: .1rem; }
+.ajuda * { color: var(--texto-3) !important; }
+.secao { font-size: .72rem; font-weight: 600; color: var(--texto-3); border-top: 1px solid var(--borda); padding-top: .8rem; margin: 1rem 0 .6rem; }
+.titulo-processo { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+
+/* Lista com barras (no estilo do Plausible): a barra clara atrás da linha. */
+.lista-barras { display: flex; flex-direction: column; gap: 4px; }
+.lb-cab, .lb-linha { display: grid; grid-template-columns: minmax(0, 1fr) repeat(var(--colunas, 3), 56px); align-items: center; gap: .4rem; }
+.lb-cab { font-size: .72rem; font-weight: 600; color: var(--texto-3); padding: 0 .6rem .35rem; }
+.lb-cab span:not(:first-child), .lb-num { text-align: right; }
+.lb-linha { position: relative; padding: .5rem .6rem; border-radius: 8px; font-size: .86rem; }
+button.lb-linha { width: 100%; border: 0; background: transparent; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+button.lb-linha:hover { background: #FAF6F4; }
+button.lb-linha:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+.lb-linha.ativo { box-shadow: inset 0 0 0 1.5px var(--acento); }
+.lb-fundo { position: absolute; left: 0; top: 0; bottom: 0; background: var(--acento-suave); border-radius: 8px; z-index: 0; }
+.lb-linha > *:not(.lb-fundo) { position: relative; z-index: 1; }
+.lb-nome { display: flex; align-items: center; gap: .55rem; min-width: 0; white-space: nowrap; }
+.lb-texto { overflow: hidden; text-overflow: ellipsis; }
+.lb-num { color: var(--texto-2); font-variant-numeric: tabular-nums; }
+.lb-forte { color: var(--texto); font-weight: 600; }
+.lb-aviso { color: var(--aviso) !important; font-weight: 600; }
+
+/* Selos de estado: ok (verde), aviso (âmbar), erro (vermelho), neutro. */
+.chip { display: inline-flex; align-items: center; font-size: .7rem; font-weight: 600; padding: .08rem .5rem; border-radius: 999px; white-space: nowrap; line-height: 1.5; }
+.chip-ok { background: var(--ok-fundo); color: var(--ok); }
+.chip-aviso { background: var(--aviso-fundo); color: var(--aviso); }
+.chip-erro { background: var(--erro-fundo); color: var(--erro); }
+.chip-neutro { background: #F0ECE9; color: var(--texto-2); }
+
+
+/* ── Tabelas ──────────────────────────────────────────────────────────────── */
+
+.reactable { font-family: var(--fonte); font-size: .84rem; background: transparent; }
+.rt-thead .rt-th { font-size: .72rem; font-weight: 600; color: var(--texto-3) !important; background: transparent !important; }
+.rt-tr-selected { background: var(--acento-suave) !important; }
+.rt-search { border-radius: 8px !important; border: 1px solid var(--borda-forte) !important; }
+.rt-search:focus { border-color: var(--acento) !important; box-shadow: 0 0 0 3px rgba(107, 30, 46, .12) !important; outline: none; }
+.rt-pagination { font-size: .78rem; color: var(--texto-3); }
+.cel-sub { font-size: .74rem; color: var(--texto-3); overflow: hidden; text-overflow: ellipsis; }
+.cel-txt { font-size: .82rem; color: var(--texto-2); margin-right: .35rem; }
+.numero-cnj { font-family: "Cascadia Mono", Consolas, "Courier New", monospace; font-size: .8rem; letter-spacing: .01em; color: var(--texto); }
+
+
+/* ── Bancos ───────────────────────────────────────────────────────────────── */
+
+/* Ícone do banco (o SVG do catálogo, pages/Dados/bancos.csv), sem fundo nem sombra. */
+.banco-selo { display: inline-block; flex: 0 0 auto; object-fit: contain; vertical-align: middle; }
+.banco-selo-p { width: 1.35rem; height: 1.35rem; }
+.banco-selo-m { width: 1.9rem; height: 1.9rem; }
+.banco-selo-g { width: 2.4rem; height: 2.4rem; }
+/* Banco fora da lista: a inicial num círculo cinza. */
+.banco-selo-sem-icone { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: #A69C9E; color: #fff; font-weight: 700; font-size: .7rem; }
+.banco-celula { display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap; }
+
+
+/* ── Processo: ficha, cadastro e linha do tempo ───────────────────────────── */
+
+.ficha-topo { display: flex; gap: .8rem; align-items: center; margin-bottom: .9rem; }
+.ficha-cnj { font-size: .95rem; font-weight: 700; }
+.ficha-sub { font-size: .8rem; color: var(--texto-3); display: flex; gap: .3rem; align-items: center; flex-wrap: wrap; margin-top: .15rem; }
+.aviso-prazo { display: flex; gap: .6rem; align-items: flex-start; background: var(--aviso-fundo); color: #6B4504; border-radius: 10px; padding: .6rem .8rem; font-size: .82rem; margin-bottom: 1rem; }
+.aviso-prazo .fa, .aviso-prazo svg { margin-top: .15rem; }
+
+.cadastro { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; margin: 0; font-size: .84rem; }
+.cadastro dt { color: var(--texto-3); font-weight: 500; }
+.cadastro dd { margin: 0; color: var(--texto); }
+
+/* Linha do tempo: DataJud em vinho, DJEN em dourado. */
+.linha-tempo { list-style: none; padding: .2rem 0 0 .45rem; margin: 0; max-height: 460px; overflow-y: auto; }
+.linha-tempo li { position: relative; padding: 0 0 .8rem 1.2rem; border-left: 2px solid var(--borda); }
+.linha-tempo li:last-child { border-left-color: transparent; }
+.linha-tempo li::before { content: ""; position: absolute; left: -6px; top: .25rem; width: 10px; height: 10px; border-radius: 50%; background: var(--acento); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--acento); }
+.linha-tempo li.djen::before { background: var(--dourado); box-shadow: 0 0 0 1px var(--dourado); }
+.linha-tempo .quando { font-size: .74rem; color: var(--texto-3); margin-right: .4rem; }
+.linha-tempo .fonte { font-size: .62rem; font-weight: 700; letter-spacing: .04em; padding: .02rem .4rem; border-radius: 999px; background: var(--acento-suave); color: var(--acento); }
+.linha-tempo li.djen .fonte { background: #F4ECDF; color: #6F5428; }
+.linha-tempo .titulo { font-weight: 500; font-size: .86rem; color: var(--texto); }
+.linha-tempo .detalhe { font-size: .76rem; color: var(--texto-3); }
+
+
+/* ── Consulta ao vivo ─────────────────────────────────────────────────────── */
+
+.nota-consulta { font-size: .78rem; color: var(--texto-3); margin: -.6rem 0 1rem; }
+.nota-consulta code { color: var(--acento); background: var(--acento-suave); padding: 0 .3rem; border-radius: 4px; }
+.consulta-vazia { text-align: center; padding: 2.4rem 1rem; border: 1.5px dashed var(--borda-forte); border-radius: 10px; }
+.consulta-vazia-selos { display: flex; justify-content: center; gap: .5rem; margin-bottom: 1rem; }
+.consulta-vazia h5 { font-family: var(--fonte); font-weight: 650; color: var(--texto); font-size: 1.05rem; }
+.bancos-achados { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; margin-bottom: .75rem; }
+.bancos-achados-titulo { color: var(--texto-3); font-size: .72rem; font-weight: 600; }
+
+
+/* ── Coletas ──────────────────────────────────────────────────────────────── */
+
+pre.comando { background: #241A1C; color: #F6EFE9; padding: .6rem .8rem; border-radius: 8px; font-size: .8rem; white-space: pre-wrap; }

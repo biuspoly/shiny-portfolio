@@ -153,10 +153,18 @@ pag_visao_geral <- function() {
     grade <- expand.grid(tribunal = tribunais, banco = bancos, stringsAsFactors = FALSE)
     mapa <- left_join(grade, count(p, tribunal, banco, name = "n"), by = c("tribunal", "banco")) |>
       mutate(n = coalesce(n, 0L))
+    # O número em branco nas células escuras e em vinho nas claras (branco com contorno vinho nas claras
+    # parecia um dígito vazado); o zero fica sem número.
+    meio <- max(mapa$n) / 2
+    rotulo <- htmlwidgets::JS(sprintf(
+      "function(p){var v=p.value[2]; return v==0 ? '' : (v>%s ? '{escuro|'+v+'}' : '{claro|'+v+'}');}", meio
+    ))
     mapa |>
       e_charts(tribunal) |>
       e_heatmap(banco, n, name = "Processos", itemStyle = list(borderColor = "#fff", borderWidth = 2),
-                label = list(show = TRUE, color = "#fff", fontWeight = "bold", textBorderColor = VINHO, textBorderWidth = 2)) |>
+                label = list(show = TRUE, formatter = rotulo,
+                             rich = list(escuro = list(color = "#fff", fontWeight = "bold"),
+                                         claro = list(color = VINHO, fontWeight = "bold")))) |>
       e_visual_map(n, show = FALSE, inRange = list(color = c(CREME, VINHO))) |>
       e_tooltip(formatter = htmlwidgets::JS("function(p){return p.value[1] + ' · ' + p.value[0] + ': <b>' + p.value[2] + '</b> processos';}")) |>
       e_y_axis(axisLine = list(show = FALSE), axisTick = list(show = FALSE)) |>
@@ -179,7 +187,7 @@ pag_visao_geral <- function() {
                                    start = if (length(datas0)) min(datas0), end = if (length(datas0)) max(datas0),
                                    min = if (length(datas0)) min(datas0), max = if (length(datas0)) max(datas0),
                                    format = "dd/mm/yyyy", language = "pt-BR", separator = " a ")),
-          column(1, style = "display: flex; align-items: center;", botao_limpar("limpar_vg"))
+          column(1, class = "coluna-botao", botao_limpar("limpar_vg"))
         )
       ),
       infoBoxOutput("ibox_vg_processos", width = 4),

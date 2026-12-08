@@ -74,7 +74,8 @@ pag_coletas <- function() {
         processos = colDef("Proc.", width = 60, align = "right"),
         segundos = colDef("Seg.", width = 56, align = "right", format = colFormat(digits = 1, locales = "pt-BR")),
         # O erro inteiro (às vezes o JSON da resposta) fica no title; na célula, o resumo.
-        erro = colDef("Erro", minWidth = 100, na = "–", cell = function(v) {
+        # minWidth 80: com 100 a tabela passava 4px do card (numa tela de 1366px) e rolava de lado.
+        erro = colDef("Erro", minWidth = 80, na = "–", cell = function(v) {
           if (is.na(v)) return("–")
           resumo <- if (grepl("429", v)) "limite de pedidos (429)" else substr(v, 1, 40)
           span(class = "erro-coleta", title = v, resumo)
@@ -114,7 +115,7 @@ pag_coletas <- function() {
                                 options = picker_multiplo(), choicesOpt = opcoes_bancos())),
           column(2, pickerInput("tribunais_col", "Tribunais", choices = TRIBUNAIS, multiple = TRUE, options = picker_multiplo())),
           column(2, class = "coluna-switch", prettySwitch("erros_col", "Só com erro", status = "primary", fill = TRUE)),
-          column(1, offset = 2, style = "display: flex; align-items: center;", botao_limpar("limpar_col"))
+          column(1, offset = 2, class = "coluna-botao", botao_limpar("limpar_col"))
         )
       ),
       infoBoxOutput("ibox_col_consultas", width = 4),
@@ -127,15 +128,16 @@ pag_coletas <- function() {
         width = 8, status = "primary", collapsible = FALSE, maximizable = TRUE,
         withSpinner(reactableOutput("tabela_col"), type = 4, color = cores_iniciais[2])
       ),
+      # width = NULL dentro da column(): com 12, a borda direita ficava recuada em relação aos outros cards.
       column(
         4,
         box(
           title = tagList("Situação no DataJud", ajuda("Da carteira, com os filtros de banco e tribunal: quantos processos têm cadastro no DataJud.")),
-          width = 12, status = "primary", collapsible = FALSE,
+          width = NULL, status = "primary", collapsible = FALSE,
           echarts4rOutput("graf_col_situacao", height = "220px")
         ),
         box(
-          title = "Como atualizar", width = 12, status = "primary", collapsible = FALSE,
+          title = "Como atualizar", width = NULL, status = "primary", collapsible = FALSE,
           p(class = "small", "Da raiz do repositório:"),
           tags$pre(class = "comando", "Rscript coleta/juridico/coletar_juridico.R 30 40"),
           p(class = "small mb-1", tags$code("30"), " dias de comunicações no DJEN; ", tags$code("40"),

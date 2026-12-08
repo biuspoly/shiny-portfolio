@@ -13,14 +13,15 @@ from core.selo_banco import selo_banco_html
 if TYPE_CHECKING:  # o pandas só entra quando a tabela é montada (pesa na abertura do app)
     import pandas as pd
 
-# Colunas da tela (a ficha ao lado mostra o resto); o Excel leva todas.
+# Colunas da tela (a ficha ao lado mostra o resto); o Excel leva todas. Somam ~560px, a largura da
+# tabela numa tela de 1366px (com 685px, "Últ. movimento" e "Dias parado" ficavam fora do card).
 COLUNAS = [
     ColunaLargura("Banco", 52),
-    ColunaLargura("Número", 185),
-    ColunaLargura("TJ", 58),
-    ColunaLargura("Classe", 180),
-    ColunaLargura("Últ. movimento", 110),
-    ColunaLargura("Dias parado", 100),
+    ColunaLargura("Número", 170),
+    ColunaLargura("TJ", 46),
+    ColunaLargura("Classe", 132),
+    ColunaLargura("Últ. movimento", 88),
+    ColunaLargura("Dias parado", 70),
 ]
 
 

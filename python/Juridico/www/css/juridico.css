@@ -627,6 +627,8 @@ shiny-data-frame .selo-banco {
 
 .vazio-consulta {
   align-items: center;
+  /* Fundo claro como o dos cards: sem ele o texto ficava direto sobre a foto do plano de fundo. */
+  background: rgba(255, 255, 255, 0.9);
   border: 2px dashed var(--linha);
   border-radius: 16px;
   color: var(--cor-sidebar);
@@ -689,7 +691,11 @@ shiny-data-frame table thead th {
   text-align: center !important;
   text-overflow: ellipsis;
   text-transform: uppercase;
-  white-space: nowrap;
+  /* O título quebra em duas linhas ("ÚLT. / MOVIMENTO") em vez de virar reticências nas colunas
+     estreitas: assim as colunas cabem no card sem a tabela rolar de lado. */
+  line-height: 1.2;
+  vertical-align: middle;
+  white-space: normal !important;
 }
 shiny-data-frame table tbody td {
   border-color: #f1ebe5 !important;

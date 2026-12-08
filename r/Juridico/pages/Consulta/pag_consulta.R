@@ -154,18 +154,20 @@ pag_consulta <- function() {
         title = fluidRow(
           column(3, textInput("cnj", "Número CNJ", placeholder = "0000000-00.0000.8.00.0000", width = "100%")),
           column(3, pickerInput("cnj_carteira", "Ou um da carteira", choices = d0$processos$numero, selected = character(0),
-                                options = pickerOptions(container = "body", liveSearch = TRUE, title = "Escolha um número..."))),
+                                options = pickerOptions(container = "body", size = 10, liveSearch = TRUE, title = "Escolha um número..."))),
           column(3, pickerInput("banco_consulta", "Banco que é parte", choices = BANCOS,
                                 options = pickerOptions(container = "body"), choicesOpt = opcoes_bancos())),
-          column(3, style = "display: flex; align-items: center;",
-                 actionButton("consultar", "Consultar no DataJud e no DJEN", icon = icon("magnifying-glass"),
+          # Rótulo curto (o longo quebrava em duas linhas em telas menores) e o botão no pé da coluna.
+          column(3, class = "coluna-botao",
+                 actionButton("consultar", "Consultar DataJud + DJEN", icon = icon("magnifying-glass"),
                               status = "primary", width = "100%"))
-        )
-      ),
-      column(12, p(class = "nota-consulta",
+        ),
+        # A nota no rodapé do card (solta, ela ficava sobre o plano de fundo, fora de qualquer caixa).
+        footer = p(class = "nota-consulta mb-0",
                    icon("circle-info"), " Usa o ", tags$code("RJud::acompanhar()"),
                    ": o DataJud dá o cadastro e os movimentos; o DJEN, as comunicações. ",
-                   "O DataJud às vezes demora (até um minuto) ou limita os pedidos.")),
+                   "O DataJud às vezes demora (até um minuto) ou limita os pedidos.")
+      ),
       column(12, uiOutput("resultado_consulta"))
     )
   )

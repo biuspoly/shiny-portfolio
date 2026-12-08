@@ -100,9 +100,10 @@ lingua_reactable <- reactableLang(
   pageSizeOptions = "Mostrar {rows}"
 )
 
-# Opções dos pickers múltiplos, como nas telas do Comercial: nada marcado é "todos".
+# Opções dos pickers múltiplos, como nas telas do Comercial: nada marcado é "todos". size = 10: a lista
+# rola dentro dela (com "auto", a das classes passava do pé da janela).
 picker_multiplo <- function(nenhum = "Todos") {
-  pickerOptions(container = "body", noneSelectedText = nenhum, actionsBox = TRUE, liveSearch = TRUE,
+  pickerOptions(container = "body", size = 10, noneSelectedText = nenhum, actionsBox = TRUE, liveSearch = TRUE,
                 selectAllText = "Todos", deselectAllText = "Nenhum", noneResultsText = "Nada com {0}",
                 selectedTextFormat = "count > 2", countSelectedText = "{0} escolhidos")
 }

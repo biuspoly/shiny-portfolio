@@ -110,6 +110,35 @@ body.sidebar-collapse .sidebar-toggle-right { display: inline-block; }
   font-size: 0.8rem;
 }
 .coluna-switch .pretty { white-space: nowrap; margin-right: 0; }
+/* Botão na linha dos filtros: no pé da coluna, na mesma linha das caixas (centralizado, ficava mais
+   alto, porque a coluna inclui o rótulo). */
+.coluna-botao {
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 0.25rem;
+}
+.coluna-botao .btn {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* A caixa de texto no mesmo tamanho de letra dos pickers, e o placeholder sem estourar a caixa. */
+.card[id$="_filtro"] input.form-control {
+  height: 38px;
+  text-overflow: ellipsis;
+}
+/* O banco escolhido no picker: o selo menor, para o botão ter a altura dos outros. */
+.bootstrap-select .filter-option .banco-selo { width: 1.2rem; height: 1.2rem; }
+.bootstrap-select .filter-option .banco-celula { gap: 0.35rem; }
+
+/* Lista dos pickers (fica no body): no máximo ~30rem de largura; o texto longo quebra a linha em vez
+   de esticar a lista por cima da tela (ex.: "Falência de Empresários, Sociedades..."). */
+.bs-container .dropdown-menu {
+  max-width: min(30rem, 92vw);
+}
+.bs-container .dropdown-menu .dropdown-item {
+  white-space: normal;
+}
 
 /* Legenda das cores (a do Comercial) */
 .dv-legenda {
@@ -334,6 +363,9 @@ body.sidebar-collapse .sidebar-toggle-right { display: inline-block; }
   font-size: 0.8rem;
   letter-spacing: 0.01em;
 }
+.numero-cnj-tabela { font-size: 0.76rem; }
+/* Na tabela, o selo um pouco menor: "sem registro" cabe na coluna DataJud. */
+.rt-td .selo { font-size: 0.68rem; padding: 0.1rem 0.42rem; }
 .erro-coleta { color: #b02a37; cursor: help; white-space: nowrap; }
 .selo {
   display: inline-block;

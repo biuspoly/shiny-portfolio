@@ -20,18 +20,20 @@ from pages.Visao_Geral.Dados.dados_visao_geral import (
 REF = dados.carregar().referencia
 INICIO_PADRAO = REF - timedelta(days=29)
 QTD_PARADOS = 8
+# As larguras cabem no card numa tela de 1366px (385 e 473px): com mais, a última coluna (Parados,
+# Dias) ficava escondida à direita.
 LARGURAS_BANCOS = [
-    ColunaLargura("Banco", 140),
-    ColunaLargura("Processos", 80),
-    ColunaLargura("Comunicações", 105),
-    ColunaLargura("Parados", 75),
+    ColunaLargura("Banco", 130),
+    ColunaLargura("Processos", 76),
+    ColunaLargura("Comunicações", 104),
+    ColunaLargura("Parados", 70),
 ]
 LARGURAS_PARADOS = [
-    ColunaLargura("Banco", 46),
-    ColunaLargura("Número", 180),
-    ColunaLargura("TJ", 52),
-    ColunaLargura("Classe", 170),
-    ColunaLargura("Dias", 60),
+    ColunaLargura("Banco", 52),
+    ColunaLargura("Número", 170),
+    ColunaLargura("TJ", 46),
+    ColunaLargura("Classe", 143),
+    ColunaLargura("Dias", 56),
 ]
 
 

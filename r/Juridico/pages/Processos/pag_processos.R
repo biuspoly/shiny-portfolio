@@ -102,19 +102,21 @@ pag_processos <- function() {
       selection = "single", onClick = "select", defaultSelected = if (nrow(exibir)) 1L else NULL,
       searchable = TRUE, highlight = TRUE, compact = TRUE, wrap = FALSE,
       defaultPageSize = 14, paginationType = "simple",
+      # As larguras somam ~760px, o que cabe no card numa tela de 1366px: o número CNJ inteiro (com 200px
+      # ele saía cortado em "...8.18.00…") e o selo "sem registro" sem cortar.
       columns = list(
         .selection = colDef(show = FALSE),
-        numero = colDef("Processo", minWidth = 200, class = "numero-cnj"),
-        banco = colDef("Banco", minWidth = 132, cell = function(v) banco_com_selo(v)),
-        tribunal = colDef("TJ", width = 52, align = "center"),
-        classe = colDef("Classe", minWidth = 120),
-        ultima_comunicacao = colDef("Últ. com.", width = 92, align = "center", format = colFormat(date = TRUE, locales = "pt-BR")),
+        numero = colDef("Processo", minWidth = 196, class = "numero-cnj numero-cnj-tabela"),
+        banco = colDef("Banco", minWidth = 140, cell = function(v) banco_com_selo(v)),
+        tribunal = colDef("TJ", width = 48, align = "center"),
+        classe = colDef("Classe", minWidth = 92),
+        ultima_comunicacao = colDef("Últ. com.", width = 88, align = "center", format = colFormat(date = TRUE, locales = "pt-BR")),
         ultimo_movimento = colDef(
-          "Últ. mov.", width = 92, align = "center", format = colFormat(date = TRUE, locales = "pt-BR"), na = "–",
+          "Últ. mov.", width = 88, align = "center", format = colFormat(date = TRUE, locales = "pt-BR"), na = "–",
           # Parado há 90+ dias: a data em vinho, como o alerta das tabelas do Comercial.
           style = function(value, index) if (parado[index]) list(color = VINHO, fontWeight = "600") else NULL
         ),
-        situacao = colDef("DataJud", width = 100, align = "center", cell = function(v) selo_situacao(v))
+        situacao = colDef("DataJud", width = 110, align = "center", cell = function(v) selo_situacao(v))
       )
     )
   })
@@ -175,16 +177,18 @@ pag_processos <- function() {
           column(2, pickerInput("situacao_pro", "Situação no DataJud", choices = situacoes, multiple = TRUE, options = picker_multiplo("Todas"))),
           column(2, class = "coluna-switch",
                  prettySwitch("parados_pro", sprintf("Só parados %d+ dias", DIAS_PARADO), status = "primary", fill = TRUE)),
-          column(1, style = "display: flex; align-items: center;", botao_limpar("limpar_pro"))
+          column(1, class = "coluna-botao", botao_limpar("limpar_pro"))
         )
       )
     ),
+    # Os box dentro de column() com width = NULL: com width = 12 cada um ganhava outra coluna (e o recuo
+    # dela), e as bordas não batiam com as do card de filtros.
     fluidRow(
       column(
         8,
         box(
           title = uiOutput("titulo_tabela_pro", inline = TRUE),
-          width = 12, status = "primary", collapsible = FALSE, maximizable = TRUE,
+          width = NULL, status = "primary", collapsible = FALSE, maximizable = TRUE,
           withSpinner(reactableOutput("tabela_pro"), type = 4, color = cores_iniciais[2]),
           div(class = "dv-legenda",
               span(class = "dv-legenda-alerta"), sprintf("último movimento há %d+ dias (até a última coleta)", DIAS_PARADO))
@@ -192,7 +196,7 @@ pag_processos <- function() {
         # A agenda veio da Visão Geral: abaixo da carteira, com os mesmos filtros da tabela.
         box(
           title = uiOutput("titulo_agenda_pro", inline = TRUE),
-          width = 12, status = "primary", collapsible = FALSE, maximizable = TRUE,
+          width = NULL, status = "primary", collapsible = FALSE, maximizable = TRUE,
           uiOutput("agenda_pro")
         )
       ),
@@ -200,11 +204,12 @@ pag_processos <- function() {
         4,
         box(
           title = uiOutput("titulo_processo_pro", inline = TRUE),
-          width = 12, status = "primary", collapsible = FALSE,
+          width = NULL, status = "primary", collapsible = FALSE,
           uiOutput("cadastro_pro")
         ),
+        # Sem maximizable: no tabBox o botão caía numa linha só dele, embaixo das abas.
         tabBox(
-          id = "abas_pro", width = 12, status = "primary", collapsible = FALSE, maximizable = TRUE,
+          id = "abas_pro", width = NULL, status = "primary", collapsible = FALSE,
           side = "left", type = "tabs",
           tabPanel("Linha do tempo", uiOutput("linha_pro")),
           tabPanel("Movimentos por ano", echarts4rOutput("graf_ano_pro", height = "260px"))

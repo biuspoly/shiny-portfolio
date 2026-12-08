@@ -38,8 +38,11 @@ pag_consulta <- function() {
     if (!is.na(banco)) updatePickerInput(session, "banco_consulta", selected = banco)
   })
 
-  observeEvent(input$consultar, {
-    digitos <- gsub("\\D", "", input$cnj %||% "")
+  # O clique em Consultar faz o navegador buscar o DJEN (www/consulta_djen.js); quando ele responde, chega
+  # aqui o input djen_navegador, com o número digitado e as comunicações (ou o erro). O servidor busca o DataJud.
+  observeEvent(input$djen_navegador, {
+    navegador <- input$djen_navegador
+    digitos <- gsub("\\D", "", navegador$numero %||% "")
     if (nchar(digitos) != 20) {
       consulta(list(erro_entrada = "O número CNJ tem 20 dígitos (NNNNNNN-DD.AAAA.J.TR.OOOO). Confira e tente de novo."))
       return()
@@ -47,9 +50,9 @@ pag_consulta <- function() {
     # Número digitado que já está na carteira: o banco vem dela (para "Atualizar" não trocar o banco).
     banco <- dados()$processos$banco[match(formatar_cnj(digitos), dados()$processos$numero)]
     if (!is.na(banco)) updatePickerInput(session, "banco_consulta", selected = banco)
-    resultado <- withProgress(message = "Consultando o DataJud e o DJEN...", detail = "o DataJud às vezes leva até um minuto", value = 0.3, {
+    resultado <- withProgress(message = "Consultando o DataJud...", detail = "às vezes leva até um minuto", value = 0.3, {
       tryCatch(
-        consultar_processo(formatar_cnj(digitos)),
+        consultar_processo(formatar_cnj(digitos), navegador),
         error = function(e) list(erro_entrada = paste("A consulta falhou:", conditionMessage(e)))
       )
     })
@@ -176,8 +179,8 @@ pag_consulta <- function() {
       actionButton("consultar", "Consultar", icon = icon("magnifying-glass"), class = "btn-primary btn-consultar")
     ),
     p(class = "nota-consulta",
-      icon("circle-info"), " Usa o ", tags$code("RJud::acompanhar()"),
-      ": o DataJud dá o cadastro e os movimentos; o DJEN, as comunicações. ",
+      icon("circle-info"), " O DataJud (cadastro e movimentos) é consultado pelo servidor, com o ", tags$code("RJud::acompanhar()"),
+      "; o DJEN (comunicações), pelo seu navegador, porque a API dele só atende endereços no Brasil. ",
       "O DataJud às vezes demora (até um minuto) ou limita os pedidos."),
     uiOutput("resultado_consulta")
   )

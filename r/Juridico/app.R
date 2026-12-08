@@ -90,6 +90,8 @@ juridico_ui <- dashboardPage(
   ),
   body = dashboardBody(
     includeCSS(glue("{diretorio}www/style_geral.css")),
+    # A Consulta ao Vivo busca o DJEN pelo navegador (a API recusa pedidos de fora do Brasil).
+    tags$script(src = "acomp_jur_www/consulta_djen.js"),
     div(
       class = "conteudo-jur",
       tabItems(

@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 
 import polars as pl
+from shiny import ui
 
 from core import dados
 
@@ -56,3 +57,46 @@ def valores_mapa(processos: pl.DataFrame) -> dict[tuple[str, str], int]:
         (r["banco"], r["tribunal"]): r["len"]
         for r in processos.group_by("banco", "tribunal").len().iter_rows(named=True)
     }
+
+
+def mais_parados(processos: pl.DataFrame, quantos: int) -> list[dict]:
+    return (
+        processos.filter(pl.col("dias_sem_movimento").is_not_null())
+        .sort("dias_sem_movimento", descending=True)
+        .head(quantos)
+        .select("numero", "banco", "tribunal", "classe", "dias_sem_movimento")
+        .to_dicts()
+    )
+
+
+def tabela_bancos(recorte: Recorte):
+    """Por banco, para o render.data_frame: o selo do banco e os três números."""
+    import pandas as pd
+
+    from core.selo_banco import selo_banco_html
+
+    linhas = [linha for linha in resumo_por_banco(recorte) if linha["processos"]]
+    return pd.DataFrame(
+        {
+            "Banco": [ui.HTML(selo_banco_html(linha["banco"])) for linha in linhas],
+            "Processos": [linha["processos"] for linha in linhas],
+            "Comunicações": [linha["comunicacoes"] for linha in linhas],
+            "Parados": [linha["parados"] for linha in linhas],
+        }
+    )
+
+
+def tabela_parados(lista: list[dict]):
+    import pandas as pd
+
+    from core.selo_banco import selo_banco_html
+
+    return pd.DataFrame(
+        {
+            "Banco": [ui.HTML(selo_banco_html(p["banco"], com_nome=False)) for p in lista],
+            "Número": [p["numero"] for p in lista],
+            "TJ": [p["tribunal"] for p in lista],
+            "Classe": [p["classe"] for p in lista],
+            "Dias": [p["dias_sem_movimento"] for p in lista],
+        }
+    )

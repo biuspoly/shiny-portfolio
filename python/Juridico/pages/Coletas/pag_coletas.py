@@ -2,8 +2,6 @@ from faicons import icon_svg
 from shiny import module, reactive, render, ui
 
 from core import dados
-from core.cores import DESTAQUE, DOURADO
-from core.filtros import botao_limpar, filtro_bancos, filtro_tribunais, limpar_bancos_tribunais
 from core.largura_tabela import gerar_css_larguras
 from core.tabela_paginada import TabelaPaginada
 from pages.Coletas.Dados.dados_coletas import (
@@ -16,79 +14,81 @@ from pages.Coletas.Dados.dados_coletas import (
     ultima,
 )
 
-TEMA = ui.value_box_theme(bg=DESTAQUE, fg="#fff")
+
+def _numero(titulo: str, valor: str, detalhe: str, alerta: bool = False) -> ui.Tag:
+    return ui.value_box(
+        titulo,
+        valor,
+        ui.p(detalhe),
+        theme=ui.value_box_theme(bg="#fff", fg="#2b2523"),
+        class_="numero-jur" + (" numero-jur-alerta" if alerta else ""),
+    )
+
+
+def _dia_e_hora(quando: str, janela: str) -> tuple[str, str]:
+    # "07/12/2026 13:37" numa linha só não cabe no número grande: a hora desce para o detalhe.
+    dia, _, hora = quando.partition(" ")
+    return dia, f"às {hora} · {janela}" if hora else janela
 
 
 @module.ui
 def pag_coletas_ui() -> ui.Tag:
     return ui.div(
+        ui.output_ui("numeros"),
         ui.card(
-            ui.div(filtro_bancos(5), filtro_tribunais(4), botao_limpar(), class_="filtros-jur"),
-            class_="my-4",
-        ),
-        ui.output_ui("kpis"),
-        ui.layout_columns(
-            ui.card(
-                ui.card_header("Registro das coletas"),
-                ui.div(ui.output_data_frame("tabela"), class_="tabela-resize"),
-                ui.output_ui("controles_tabela"),
-                ui.output_ui("css_largura_tabela"),
+            ui.card_header(
+                ui.span("Registro das coletas"),
+                ui.popover(
+                    ui.span(
+                        icon_svg("circle-info", a11y="deco"), " Como a carteira é atualizada", class_="btn-link-jur"
+                    ),
+                    ui.markdown(COMO_ATUALIZA),
+                    placement="left",
+                    options={"customClass": "popover-largo"},
+                ),
+                class_="cabecalho-cartao",
             ),
-            ui.card(ui.card_header("Como a carteira é atualizada"), ui.markdown(COMO_ATUALIZA)),
-            col_widths=(8, 4),
-            class_="my-4",
+            ui.div(ui.output_data_frame("tabela"), class_="tabela-resize"),
+            ui.output_ui("controles_tabela"),
+            ui.output_ui("css_largura_tabela"),
         ),
         class_="jur-modulo",
     )
 
 
 @module.server
-def pag_coletas_server(input, output, session, base):
+def pag_coletas_server(input, output, session, base, bancos, tribunais):
     @reactive.calc
     def coletas():
-        return recortar(base(), list(input.bancos()), list(input.tribunais()))
+        return recortar(base(), bancos(), tribunais())
 
     paginador = TabelaPaginada("pag_coletas", input, session)
 
     @reactive.effect
-    @reactive.event(input.bt_limpar)
-    def _limpar():
-        limpar_bancos_tribunais()
-
-    @reactive.effect
-    @reactive.event(input.bancos, input.tribunais)
+    @reactive.event(bancos, tribunais)
     def _volta_pagina():
         paginador.reiniciar()
 
     @render.ui
-    def kpis():
+    def numeros():
         r = resumo(ultima(coletas()), base())
         consultas = "1 consulta" if r["consultas"] == 1 else f"{r['consultas']} consultas"
         return ui.layout_columns(
-            ui.value_box(
-                "Última coleta", r["quando"], ui.p(r["janela"]), showcase=icon_svg("calendar-check"), theme=TEMA
-            ),
-            ui.value_box(
+            _numero("Última coleta", *_dia_e_hora(r["quando"], r["janela"])),
+            _numero(
                 "Comunicações lidas",
                 dados.inteiro(r["registros"]),
-                ui.p(f"{dados.inteiro(r['processos'])} processos · {r['no_teto']} no teto de {TETO_DJEN}"),
-                showcase=icon_svg("inbox"),
-                theme=TEMA,
+                f"{dados.inteiro(r['processos'])} processos · {r['no_teto']} no teto de {TETO_DJEN}",
             ),
-            ui.value_box(
-                "Tempo no DJEN",
-                r["minutos"],
-                ui.p(f"{consultas} · média de {r['media']:.0f} s"),
-                showcase=icon_svg("stopwatch"),
-                theme=TEMA,
-            ),
-            ui.value_box(
+            _numero("Tempo no DJEN", r["minutos"], f"{consultas} · média de {r['media']:.0f} s"),
+            _numero(
                 "Consultas com erro",
                 dados.inteiro(r["erros"]),
-                ui.p(f"{r['esperando']} processos esperando nova consulta no DataJud"),
-                showcase=icon_svg("triangle-exclamation"),
-                theme=ui.value_box_theme(bg=DOURADO, fg="#fff"),
+                f"{r['esperando']} processos esperando nova consulta no DataJud",
+                alerta=bool(r["erros"]),
             ),
+            col_widths=(3, 3, 3, 3),
+            class_="faixa-numeros",
         )
 
     @render.data_frame
@@ -96,7 +96,7 @@ def pag_coletas_server(input, output, session, base):
         exibir, estilos = tabela_exibicao(coletas())
         fatia, estilos_fatia = paginador.fatiar_com_estilos(exibir, estilos)
         return render.DataTable(
-            fatia, styles=estilos_fatia, height="50vh", summary=False, filters=False, selection_mode="none"
+            fatia, styles=estilos_fatia, height="58vh", summary=False, filters=False, selection_mode="none"
         )
 
     @render.ui

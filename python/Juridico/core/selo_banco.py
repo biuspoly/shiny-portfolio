@@ -16,6 +16,6 @@ def selo_banco(banco: str, com_nome: bool = False, tamanho: str = "") -> ui.Tag:
     return ui.span(icone, ui.span(banco, class_="selo-banco-nome"), class_="selo-banco-com-nome")
 
 
-def selo_banco_html(banco: str) -> str:
+def selo_banco_html(banco: str, com_nome: bool = True) -> str:
     """O mesmo selo em texto HTML, para célula de tabela."""
-    return str(selo_banco(banco, com_nome=True))
+    return str(selo_banco(banco, com_nome=com_nome))

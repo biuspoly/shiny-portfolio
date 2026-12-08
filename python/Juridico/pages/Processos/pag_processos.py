@@ -3,11 +3,9 @@ from datetime import date
 
 from faicons import icon_svg
 from shiny import module, reactive, render, ui
-from shiny.module import resolve_id
 
 from core import dados, graficos, linha_tempo
-from core.cores import CREME, TEXTO_ESCURO
-from core.filtros import botao_limpar, filtro, filtro_bancos, filtro_tribunais, limpar_bancos_tribunais
+from core.filtros import grupo
 from core.largura_tabela import gerar_css_larguras
 from core.selo_banco import selo_banco
 from core.tabela_paginada import TabelaPaginada
@@ -20,7 +18,6 @@ from pages.Processos.Dados.dados_processos import (
     tabela_exportar,
 )
 
-TEMA_CADASTRO = ui.value_box_theme(bg=CREME, fg=TEXTO_ESCURO)
 SITUACAO_DATAJUD = {
     "ok": ("DataJud ok", "selo-ok"),
     "sem registro": ("Sem registro no DataJud", "selo-aviso"),
@@ -28,78 +25,111 @@ SITUACAO_DATAJUD = {
 }
 
 
+TEMA_FICHA = ui.value_box_theme(bg="#fff", fg="#2b2523")
+
+
+def _campo(rotulo: str, valor, detalhe, icone: str) -> ui.Tag:
+    return ui.value_box(
+        rotulo,
+        valor or "-",
+        ui.p(detalhe),
+        theme=TEMA_FICHA,
+        class_="campo-ficha",
+    )
+
+
+@module.ui
+def pag_processos_lateral() -> ui.Tag:
+    return ui.TagList(
+        grupo(
+            "Buscar",
+            ui.input_text("busca", None, placeholder="Número, classe ou órgão", width="100%"),
+        ),
+        grupo(
+            "Situação",
+            ui.input_switch("so_parados", f"Só parados há {dados.DIAS_PARADO}+ dias"),
+        ),
+    )
+
+
 @module.ui
 def pag_processos_ui() -> ui.Tag:
     return ui.div(
-        ui.card(
-            ui.div(
-                filtro_bancos(3),
-                filtro_tribunais(3),
-                filtro(ui.input_text("busca", "Buscar", placeholder="Número, classe ou órgão"), 3),
-                filtro(ui.input_switch("so_parados", f"Só parados há {dados.DIAS_PARADO}+ dias"), 2),
-                botao_limpar(),
-                class_="filtros-jur",
-            ),
-            class_="my-4",
-        ),
-        ui.card(
-            ui.card_header(
-                ui.div(
+        ui.layout_columns(
+            ui.card(
+                ui.card_header(
                     ui.span("Carteira ", ui.output_text("qtd", inline=True)),
                     ui.download_button(
-                        "exportar", None, icon=icon_svg("download", a11y="deco"), class_="btn-exportar-jur ms-auto"
+                        "exportar",
+                        None,
+                        icon=icon_svg("download", a11y="deco"),
+                        class_="btn-exportar-jur",
+                        title="Exportar a carteira filtrada (Excel)",
                     ),
-                    class_="d-flex justify-content-between align-items-center",
+                    class_="cabecalho-cartao",
+                ),
+                ui.div(ui.output_data_frame("tabela"), class_="tabela-resize"),
+                ui.output_ui("controles_tabela"),
+                ui.output_ui("css_largura_tabela"),
+                ui.p(
+                    f"Clique numa linha para abrir a ficha. Em destaque: parados há {dados.DIAS_PARADO}+ dias.",
+                    class_="text-muted small mb-0 mt-2",
                 ),
             ),
-            ui.div(ui.output_data_frame("tabela"), class_="tabela-resize"),
-            ui.output_ui("controles_tabela"),
-            ui.output_ui("css_largura_tabela"),
-            ui.card_footer(
-                f"Clique numa linha para ver o processo. Em destaque: parados há {dados.DIAS_PARADO}+ dias.",
-                class_="text-muted small",
-            ),
-        ),
-        ui.div(
             ui.card(
-                ui.card_header(ui.output_ui("titulo_processo")),
+                ui.card_header(ui.output_ui("titulo_processo"), class_="cabecalho-ficha"),
                 ui.output_ui("cadastro"),
-                ui.navset_underline(
-                    ui.nav_panel(
-                        "Linha do tempo",
+                ui.accordion(
+                    ui.accordion_panel(
+                        ui.output_text("titulo_linha_do_tempo"),
                         ui.output_data_frame("linha_do_tempo"),
                         ui.output_ui("css_linha_do_tempo"),
+                        value="tempo",
+                        icon=icon_svg("timeline", a11y="deco"),
                     ),
-                    ui.nav_panel("Movimentos por mês", ui.output_ui("graf_mensal")),
-                    id="abas_processo",
+                    ui.accordion_panel(
+                        "Movimentos por mês",
+                        ui.output_ui("graf_mensal"),
+                        value="meses",
+                        icon=icon_svg("chart-column", a11y="deco"),
+                    ),
+                    open="tempo",
+                    class_="acordeao-ficha",
                 ),
-                class_="my-4",
+                class_="ficha-processo",
             ),
-            id=resolve_id("detalhe"),
+            col_widths=(7, 5),
         ),
         class_="jur-modulo",
     )
 
 
 @module.server
-def pag_processos_server(input, output, session, base, ir_consulta):
+def pag_processos_server(input, output, session, base, bancos, tribunais, limpar, pedido_processo, ir_consulta):
     @reactive.calc
     def lista():
-        return recortar(base(), list(input.bancos()), list(input.tribunais()), input.busca(), input.so_parados())
+        return recortar(base(), bancos(), tribunais(), input.busca(), input.so_parados())
 
     paginador = TabelaPaginada("pag_processos", input, session)
+    fixado = reactive.value(None)  # processo aberto de fora (Visão Geral), até clicarem na tabela
 
     @reactive.effect
-    @reactive.event(input.bancos, input.tribunais, input.busca, input.so_parados)
+    @reactive.event(bancos, tribunais, input.busca, input.so_parados)
     def _volta_pagina():
         paginador.reiniciar()
+        fixado.set(None)
 
     @reactive.effect
-    @reactive.event(input.bt_limpar)
+    @reactive.event(limpar, ignore_init=True)
     def _limpar():
-        limpar_bancos_tribunais()
         ui.update_text("busca", value="")
         ui.update_switch("so_parados", value=False)
+
+    @reactive.effect
+    @reactive.event(pedido_processo)
+    def _pedido():
+        numero, _vez = pedido_processo()
+        fixado.set(numero)
 
     @render.text
     def qtd():
@@ -110,8 +140,14 @@ def pag_processos_server(input, output, session, base, ir_consulta):
         exibir, estilos = tabela_exibicao(lista())
         fatia, estilos_fatia = paginador.fatiar_com_estilos(exibir, estilos)
         return render.DataTable(
-            fatia, styles=estilos_fatia, height="50vh", summary=False, filters=False, selection_mode="row"
+            fatia, styles=estilos_fatia, height="62vh", summary=False, filters=False, selection_mode="row"
         )
+
+    @reactive.effect
+    @reactive.event(tabela.cell_selection)
+    def _clicou():
+        if (tabela.cell_selection() or {}).get("rows"):
+            fixado.set(None)
 
     @render.ui
     def controles_tabela():
@@ -129,6 +165,8 @@ def pag_processos_server(input, output, session, base, ir_consulta):
 
     @reactive.calc
     def numero_escolhido() -> str | None:
+        if fixado():
+            return fixado()
         selecionadas = tabela.data_view(selected=True)
         if len(selecionadas):
             return selecionadas["Número"].iloc[0]
@@ -138,12 +176,6 @@ def pag_processos_server(input, output, session, base, ir_consulta):
     def escolhido() -> dict | None:
         return processo(base(), numero_escolhido())
 
-    @reactive.effect
-    @reactive.event(tabela.cell_selection)
-    async def _rolar_ate_o_processo():
-        if (tabela.cell_selection() or {}).get("rows"):
-            await session.send_custom_message("rolarAte", {"id": session.ns("detalhe")})
-
     @render.ui
     def titulo_processo():
         p = escolhido()
@@ -152,16 +184,21 @@ def pag_processos_server(input, output, session, base, ir_consulta):
         situacao, classe = SITUACAO_DATAJUD.get(p["situacao_datajud"], ("DataJud", "selo-aviso"))
         return ui.div(
             ui.div(
-                *[selo_banco(b, com_nome=True) for b in p["bancos"].split(", ")],
+                *[selo_banco(b) for b in p["bancos"].split(", ")],
                 ui.tags.strong(p["numero"], class_="numero-cnj"),
+                class_="ficha-numero",
+            ),
+            ui.div(
+                ui.span(p["bancos"], class_="selo selo-assunto"),
                 ui.span(p["tribunal"], class_="selo"),
                 ui.span(situacao, class_=f"selo {classe}"),
-                class_="cabecalho-processo-esq",
+                ui.input_action_link(
+                    "ir_consulta",
+                    ui.span(icon_svg("rotate", a11y="deco"), " Atualizar ao vivo"),
+                    class_="btn-link-jur ms-auto",
+                ),
+                class_="selos",
             ),
-            ui.input_action_link(
-                "ir_consulta", ui.span(icon_svg("rotate", a11y="deco"), " Atualizar ao vivo"), class_="btn-link-jur"
-            ),
-            class_="cabecalho-processo",
         )
 
     @render.ui
@@ -171,56 +208,47 @@ def pag_processos_server(input, output, session, base, ir_consulta):
             return ui.div()
         dias = p["dias_sem_movimento"]
         parado = dias is not None and dias >= dados.DIAS_PARADO
+        comunicacoes = "comunicação" if p["comunicacoes"] == 1 else "comunicações"
         return ui.layout_columns(
-            ui.value_box(
-                "Classe",
-                p["classe"],
-                ui.p(
-                    f"{p['comunicacoes']} {'comunicação' if p['comunicacoes'] == 1 else 'comunicações'}"
-                    f" · última: {p['ultimo_tipo']}"
-                ),
-                showcase=icon_svg("tag"),
-                theme=TEMA_CADASTRO,
-                class_="kpi-texto",
+            _campo("Classe", p["classe"], f"{p['comunicacoes']} {comunicacoes} · última: {p['ultimo_tipo']}", "tag"),
+            _campo(
+                "Órgão julgador", p["orgao_julgador"] or p["orgao"], f"Grau: {p['grau'] or '-'}", "building-columns"
             ),
-            ui.value_box(
-                "Órgão julgador",
-                p["orgao_julgador"] or p["orgao"],
-                ui.p(f"Grau: {p['grau'] or '-'}"),
-                showcase=icon_svg("building-columns"),
-                theme=TEMA_CADASTRO,
-                class_="kpi-texto",
-            ),
-            ui.value_box(
+            _campo(
                 "Ajuizamento",
                 dados.data_br(p["data_ajuizamento"]),
-                ui.p(f"DJEN de {dados.data_br(p['primeira_comunicacao'])} a {dados.data_br(p['ultima_comunicacao'])}"),
-                showcase=icon_svg("calendar-days"),
-                theme=TEMA_CADASTRO,
-                class_="kpi-texto",
+                f"DJEN de {dados.data_br(p['primeira_comunicacao'])} a {dados.data_br(p['ultima_comunicacao'])}",
+                "calendar-days",
             ),
-            ui.value_box(
+            _campo(
                 "Último movimento",
                 p["ultimo_movimento"] or "Sem movimento",
-                ui.p(
+                ui.span(
                     dados.data_br(p["ultimo_movimento_dia"]),
                     ui.span(f" · há {dias} dias", class_="parado-jur" if parado else None) if dias is not None else "",
                 ),
-                showcase=icon_svg("hourglass-half" if parado else "clock"),
-                theme=TEMA_CADASTRO,
-                class_="kpi-texto",
+                "hourglass-half" if parado else "clock",
             ),
-            col_widths=(3, 3, 3, 3),
+            col_widths=(6, 6, 6, 6),
+            class_="campos-ficha",
         )
+
+    @reactive.calc
+    def eventos() -> list[dict]:
+        numero = numero_escolhido()
+        return dados.linha_do_tempo(base(), numero) if numero else []
+
+    @render.text
+    def titulo_linha_do_tempo():
+        return f"Linha do tempo ({dados.inteiro(len(eventos()))} eventos)"
 
     @render.data_frame
     def linha_do_tempo():
-        numero = numero_escolhido()
-        return linha_tempo.tabela_eventos(dados.linha_do_tempo(base(), numero) if numero else [])
+        return linha_tempo.tabela_eventos(eventos(), altura="40vh", com_detalhe=False)
 
     @render.ui
     def css_linha_do_tempo():
-        return ui.tags.style(linha_tempo.css_larguras(f"#{session.ns('linha_do_tempo')}"))
+        return ui.tags.style(linha_tempo.css_larguras(f"#{session.ns('linha_do_tempo')}", com_detalhe=False))
 
     @render.ui
     def graf_mensal():
@@ -228,7 +256,7 @@ def pag_processos_server(input, output, session, base, ir_consulta):
         meses, valores = movimentos_por_mes(base(), numero) if numero else ([], [])
         if not meses:
             return graficos.vazio("Sem movimentos no DataJud.")
-        return graficos.renderizar(graficos.barras_mensais(meses, valores, "Movimentos"), "260px")
+        return graficos.renderizar(graficos.barras_mensais(meses, valores, "Movimentos"), "220px")
 
     @reactive.effect
     @reactive.event(input.ir_consulta)

@@ -1,21 +1,510 @@
-/* ---- Jurídico: o que é só desta tela (o resto vem das irmãs, no style.css) ---------------- */
+/* ---- Jurídico: abas no topo, filtros na lateral, papel creme no fundo ---------------------- */
 
-/* Value box com texto no lugar do número (classe, órgão...). */
-.jur-modulo .bslib-value-box.kpi-texto .value-box-value {
-  font-size: 1rem;
-  line-height: 1.25;
+:root {
+  --papel: #f7f2ec;
+  --linha: #e8ded4;
+  --texto: #2b2523;
+  --texto-suave: #7a6f68;
+  --ouro-escuro: #8a6424;
+  --shiny-datagrid-grid-body-selected-bgcolor: var(--cor-destaque);
+  --shiny-datagrid-grid-body-selected-color: #fff;
+  --shiny-datagrid-grid-header-selected-bgcolor: var(--cor-destaque);
 }
-.jur-modulo .bslib-value-box p {
+
+body {
+  background-attachment: fixed !important;
+  background-color: var(--papel) !important;
+  background-image: linear-gradient(rgba(247, 242, 236, 0.86), rgba(247, 242, 236, 0.86)),
+    url("img/plano_fundo_jur.webp") !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  color: var(--texto);
+  font-family: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+
+#shiny-disconnected-overlay {
+  display: none !important;
+}
+
+/* ---- Barra do topo: marca, abas e "atualizado em" ------------------------------------------ */
+
+.navbar {
+  border-bottom: 3px solid var(--cor-dourado);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  padding-bottom: 0;
+  padding-top: 0;
+  position: relative;
+  z-index: 1200;
+}
+.navbar .container-fluid {
+  align-items: stretch;
+}
+.navbar-brand {
+  align-items: center;
+  display: flex;
+  margin-right: 2rem;
+  padding: 0.55rem 0;
+}
+.logo-jur {
+  height: 34px;
+}
+.navbar .navbar-nav {
+  align-items: stretch;
+  gap: 0.25rem;
+}
+.navbar .navbar-nav .nav-link {
+  align-items: center;
+  border-bottom: 3px solid transparent;
+  color: rgba(255, 255, 255, 0.72) !important;
+  display: flex;
+  font-size: 0.95rem;
+  font-weight: 600;
+  gap: 0.45rem;
+  height: 100%;
+  margin-bottom: -3px;
+  padding: 0.95rem 1rem !important;
+  transition: color 0.15s, background 0.15s;
+}
+.navbar .navbar-nav .nav-link svg {
+  fill: currentColor;
+  height: 0.95em;
+  opacity: 0.85;
+}
+.navbar .navbar-nav .nav-link:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff !important;
+}
+.navbar .navbar-nav .nav-link.active {
+  background: rgba(255, 255, 255, 0.1);
+  border-bottom-color: #fff;
+  color: #fff !important;
+}
+.navbar .nav-item:has(.valuebox-atualizacao) {
+  align-items: center;
+  display: flex;
+}
+
+.valuebox-atualizacao {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  flex-shrink: 0;
+  margin: 0 !important;
+  overflow: hidden;
+  width: 132px;
+}
+.valuebox-atualizacao.valuebox-desatualizado {
+  background: #c62828 !important;
+}
+.valuebox-atualizacao .card-body {
+  gap: 0 !important;
+  padding: 3px 6px !important;
+}
+.valuebox-atualizacao .value-box-area {
+  padding: 0 !important;
+}
+.valuebox-atualizacao .value-box-area,
+.valuebox-atualizacao .value-box-title,
+.valuebox-atualizacao .value-box-value {
+  flex: none !important;
+  height: auto !important;
+  margin: 0 !important;
+  text-align: center;
+}
+.valuebox-atualizacao .value-box-title p,
+.valuebox-atualizacao .value-box-value p {
+  line-height: 1.15;
+  margin: 0;
+}
+.valuebox-atualizacao .value-box-title {
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+  opacity: 0.8;
+  text-transform: uppercase;
+}
+.valuebox-atualizacao .value-box-value {
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+/* ---- Lateral: o painel de filtros ---------------------------------------------------------- */
+
+.bslib-sidebar-layout {
+  --_main-bg: transparent;
+  --_sidebar-bg: #fff;
+  --_border: none;
+}
+.bslib-sidebar-layout > .sidebar.lateral-jur {
+  background: #fff;
+  border-right: 1px solid var(--linha) !important;
+  color: var(--texto);
+}
+.lateral-jur .sidebar-content {
+  gap: 1.1rem !important;
+  padding: 1.4rem 1.1rem !important;
+}
+.lateral-titulo {
+  color: var(--cor-sidebar);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+.lateral-grupo + .lateral-grupo,
+.shiny-panel-conditional + .shiny-panel-conditional .lateral-grupo:first-child {
+  margin-top: 0;
+}
+.lateral-jur .shiny-panel-conditional.shiny-conditional--shown {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+.lateral-grupo-titulo {
+  color: var(--ouro-escuro);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.45rem;
+  text-transform: uppercase;
+}
+.lateral-jur .shiny-input-container {
+  margin-bottom: 0;
+}
+.lateral-jur .form-control,
+.lateral-jur .selectize-input {
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  box-shadow: none;
+  font-size: 0.85rem;
+  min-height: 36px;
+}
+.lateral-jur .form-control:focus,
+.lateral-jur .selectize-input.focus {
+  border-color: var(--cor-destaque);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cor-destaque) 18%, transparent);
+}
+.lateral-jur .input-daterange {
+  align-items: stretch;
+}
+.lateral-jur .input-daterange .form-control {
+  font-size: 0.8rem;
+  text-align: center;
+}
+.lateral-jur .input-daterange .input-group-addon {
+  align-items: center;
+  background: none;
+  border: none;
+  color: var(--texto-suave);
+  display: flex;
+  padding: 0 0.35rem;
+}
+.lateral-nota {
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Bancos: cada opção é uma linha clicável com o ícone; marcada, ganha fundo e filete. */
+.lateral-jur #bancos .shiny-options-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.lateral-jur #bancos .checkbox,
+.lateral-jur #tribunais .checkbox-inline {
+  margin: 0;
+  padding: 0;
+}
+.lateral-jur #bancos label,
+.lateral-jur #tribunais label {
+  cursor: pointer;
+  user-select: none;
+}
+.lateral-jur #bancos input,
+.lateral-jur #tribunais input {
+  height: 0;
+  opacity: 0;
+  position: absolute;
+  width: 0;
+}
+.lateral-jur #bancos .checkbox label {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  display: flex;
+  font-size: 0.9rem;
+  padding: 0.35rem 0.5rem;
+  transition: background 0.12s, border-color 0.12s;
+  width: 100%;
+}
+.lateral-jur #bancos .checkbox label > span > span {
+  align-items: center;
+  display: flex;
+  gap: 0.6rem;
+}
+.lateral-jur #bancos .checkbox label:hover {
+  background: var(--papel);
+}
+.lateral-jur #bancos .checkbox label:has(input:checked) {
+  background: color-mix(in srgb, var(--cor-destaque) 9%, #fff);
+  border-color: color-mix(in srgb, var(--cor-destaque) 35%, #fff);
+  color: var(--cor-sidebar);
+  font-weight: 700;
+}
+.lateral-jur #bancos .checkbox label:has(input:checked)::after {
+  color: var(--cor-destaque);
+  content: "\2713";
+  font-weight: 700;
+  margin-left: auto;
+}
+.lateral-jur #bancos:not(:has(input:checked)) .checkbox label {
+  color: var(--texto);
+}
+.lateral-jur #bancos .selo-banco {
+  height: 1.5rem;
+  width: 1.5rem;
+}
+
+/* Tribunais: pílulas lado a lado. */
+.lateral-jur #tribunais .shiny-options-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.lateral-jur #tribunais .checkbox-inline label,
+.lateral-jur #tribunais label.checkbox-inline {
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+  transition: background 0.12s, color 0.12s;
+}
+.lateral-jur #tribunais label:hover {
+  border-color: var(--cor-destaque);
+}
+.lateral-jur #tribunais label:has(input:checked) {
+  background: var(--cor-sidebar);
+  border-color: var(--cor-sidebar);
+  color: #fff;
+}
+
+.lateral-jur .form-switch .form-check-label {
+  font-size: 0.85rem;
+}
+.lateral-jur .form-switch .form-check-input:checked {
+  background-color: var(--cor-destaque);
+  border-color: var(--cor-destaque);
+}
+
+.btn-limpar-jur {
+  background: none !important;
+  border: 1px dashed var(--linha) !important;
+  border-radius: 8px;
+  color: var(--texto-suave) !important;
+  font-size: 0.82rem;
+}
+.btn-limpar-jur:hover {
+  border-color: var(--cor-destaque) !important;
+  color: var(--cor-destaque) !important;
+}
+.btn-limpar-jur svg {
+  fill: currentColor;
+  height: 0.85em;
+}
+
+/* ---- Área principal ------------------------------------------------------------------------ */
+
+.bslib-sidebar-layout > .main {
+  background: transparent;
+  min-width: 0;
+  padding: 1.5rem 1.75rem 2rem !important;
+}
+.jur-modulo {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.jur-modulo .bslib-grid {
+  gap: 1.25rem;
+}
+.jur-modulo .bslib-grid > * {
+  min-width: 0;
+}
+.jur-modulo .card {
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(60, 30, 20, 0.05);
+  color: var(--texto);
+  margin-bottom: 0;
+}
+.jur-modulo .card > .card-header {
+  background: none;
+  border-bottom: 1px solid var(--linha);
+  color: var(--texto);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.85rem 1.1rem;
+}
+.cabecalho-cartao {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+.cabecalho-cartao > svg,
+.cabecalho-cartao .bslib-tooltip svg,
+.cabecalho-cartao > span > svg {
+  fill: #b9ada3;
+  height: 0.9em;
+}
+
+/* Faixa de números: brancos, um filete à esquerda; o alerta, em ouro. */
+.faixa-numeros {
+  gap: 1.25rem !important;
+}
+.jur-modulo .bslib-value-box.numero-jur {
+  border: 1px solid var(--linha);
+  border-left: 4px solid var(--cor-destaque);
+  border-radius: 10px;
+  box-shadow: none;
+  margin: 0;
+}
+.jur-modulo .bslib-value-box.numero-jur-alerta {
+  background: #fdf8f0 !important;
+  border-left-color: var(--cor-dourado);
+}
+.numero-jur .value-box-area {
+  padding: 0.85rem 1.1rem !important;
+}
+.numero-jur .value-box-title p,
+.numero-jur .value-box-value p {
+  font-size: inherit;
+  margin: 0;
+}
+.numero-jur .value-box-title {
+  color: var(--texto-suave);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.1rem;
+  text-transform: uppercase;
+}
+.numero-jur .value-box-value {
+  color: var(--cor-sidebar);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 600;
+  line-height: 1.1;
+  margin-bottom: 0.15rem;
+}
+.numero-jur-alerta .value-box-value {
+  color: var(--ouro-escuro);
+}
+.numero-jur .value-box-area > p {
+  color: var(--texto-suave);
   font-size: 0.8rem;
   margin: 0;
 }
 
-/* Selo do banco: a sigla num círculo da cor dele (não é o logotipo da marca). */
+/* ---- Ficha do processo (Processos e Consulta) ---------------------------------------------- */
+
+.ficha-processo {
+  max-width: 100%;
+  max-height: calc(100vh - 7rem);
+  position: sticky;
+  top: 1rem;
+}
+.ficha-processo > .card-body {
+  overflow-y: auto;
+}
+
+/* Campos da ficha: value box branco e baixo, ícone pequeno à esquerda. */
+.campos-ficha {
+  gap: 0.6rem !important;
+}
+.jur-modulo .bslib-value-box.campo-ficha {
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  box-shadow: none;
+  margin: 0;
+}
+.campo-ficha .value-box-area {
+  padding: 0.6rem 0.75rem !important;
+}
+.campo-ficha .value-box-title {
+  color: var(--texto-suave);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.campo-ficha .value-box-value {
+  font-size: 0.92rem !important;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.campo-ficha .value-box-title p,
+.campo-ficha .value-box-value p {
+  margin: 0;
+}
+.campo-ficha .value-box-area > p {
+  color: var(--texto-suave);
+  font-size: 0.76rem;
+  margin: 0.1rem 0 0;
+}
+
+/* Acordeão da ficha (linha do tempo e gráfico) no vinho, não no verde do Flatly. */
+.acordeao-ficha {
+  --bs-accordion-active-bg: color-mix(in srgb, var(--cor-creme) 70%, #fff);
+  --bs-accordion-active-color: var(--cor-sidebar);
+  --bs-accordion-btn-focus-box-shadow: none;
+  --bs-accordion-border-color: var(--linha);
+  margin-top: 0.75rem;
+}
+.acordeao-ficha .accordion-button {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.acordeao-ficha .accordion-button svg {
+  fill: var(--cor-dourado);
+}
+.acordeao-ficha .accordion-body {
+  padding: 0.6rem;
+}
+
+.jur-modulo .card > .card-header.cabecalho-ficha {
+  align-items: stretch;
+  background: color-mix(in srgb, var(--cor-creme) 70%, #fff);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.cabecalho-ficha > div,
+.cabecalho-ficha .shiny-html-output > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.ficha-numero {
+  align-items: center;
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 0.5rem;
+}
+.ficha-numero .numero-cnj {
+  font-size: 1.15rem;
+}
+/* ---- Selos, números CNJ, botões ------------------------------------------------------------ */
+
 .selo-banco {
   align-items: center;
   background: var(--cor-banco, #777);
   border-radius: 50%;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
   color: #fff;
   display: inline-flex;
   flex: 0 0 auto;
@@ -23,19 +512,11 @@
   font-weight: 800;
   height: 1.75rem;
   justify-content: center;
-  letter-spacing: 0.02em;
   width: 1.75rem;
 }
-.selo-banco.selo-grande {
-  font-size: 0.85rem;
-  height: 3rem;
-  width: 3rem;
-}
-/* Com o ícone do banco (o do Financeiro original): sem círculo de fundo, o próprio desenho. */
 img.selo-banco-icone {
   background: none;
   border-radius: 6px;
-  box-shadow: none;
   object-fit: contain;
 }
 .selo-banco-com-nome {
@@ -44,58 +525,21 @@ img.selo-banco-icone {
   gap: 0.4rem;
 }
 shiny-data-frame .selo-banco {
-  font-size: 0.48rem;
-  height: 1.35rem;
-  width: 1.35rem;
+  height: 1.3rem;
+  width: 1.3rem;
 }
-
-/* Value box de cada banco: a cor do banco no filete do topo; o escolhido fica marcado. */
-.jur-modulo .card.valuebox-banco {
-  border-top-color: var(--cor-banco) !important;
-}
-.jur-modulo .card.valuebox-banco-ativo {
-  background: color-mix(in srgb, var(--cor-banco) 10%, #fff) !important;
-  box-shadow: 0 0 0 2px var(--cor-banco), 0 4px 14px rgba(0, 0, 0, 0.18);
-}
-.valuebox-banco .value-box-title {
-  font-weight: 700;
-}
-.valuebox-banco .value-box-value {
-  color: var(--cor-sidebar);
-  font-weight: 700;
-}
-.valuebox-banco p b {
-  color: #8a6424;
-}
-.valuebox-banco .link-banco {
-  color: #8a6424;
-  font-size: 0.78rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-.cards-bancos-jur {
-  margin-top: 1rem;
-}
-
-/* Cabeçalho do processo escolhido */
 .numero-cnj {
   color: var(--cor-sidebar);
   font-family: "SFMono-Regular", Consolas, monospace;
   font-size: 1rem;
+  font-weight: 700;
 }
-.cabecalho-processo {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 0.75rem;
-  justify-content: space-between;
-}
-.cabecalho-processo-esq,
 .selos {
   align-items: center;
-  display: flex;
+  display: flex !important;
+  flex-direction: row !important;
   flex-wrap: wrap;
-  gap: 0.4rem 0.5rem;
+  gap: 0.35rem 0.4rem;
 }
 .selo {
   background: var(--cor-creme);
@@ -103,9 +547,10 @@ shiny-data-frame .selo-banco {
   border-radius: 999px;
   color: var(--cor-sidebar);
   display: inline-block;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  padding: 0.12rem 0.5rem;
+  padding: 0.1rem 0.5rem;
+  white-space: nowrap;
 }
 .selo-ok {
   background: #e8f3ec;
@@ -115,7 +560,7 @@ shiny-data-frame .selo-banco {
 .selo-aviso {
   background: #fbf1e2;
   border-color: #f0dfc2;
-  color: #8a6424;
+  color: var(--ouro-escuro);
 }
 .selo-assunto {
   background: #fff;
@@ -123,75 +568,91 @@ shiny-data-frame .selo-banco {
   font-weight: 500;
 }
 .btn-link-jur {
-  color: #8a6424 !important;
+  color: var(--ouro-escuro) !important;
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
 }
 .btn-link-jur svg {
-  fill: #8a6424;
+  fill: var(--ouro-escuro);
   height: 0.85em;
 }
 .parado-jur {
-  color: #8a6424;
+  color: var(--ouro-escuro);
   font-weight: 700;
-}
-
-/* Consulta ao vivo */
-.fonte-status {
-  border-radius: 6px;
-  font-size: 0.88rem;
-  padding: 0.35rem 0.6rem;
-}
-.fonte-status svg {
-  height: 0.95em;
-  vertical-align: -0.1em;
-}
-.fonte-ok {
-  background: #eef6f1;
-  color: #2c6a43;
-}
-.fonte-ok svg {
-  fill: #2c6a43;
-}
-.fonte-erro {
-  background: #fbf1e2;
-  color: #7a5519;
-}
-.fonte-erro svg {
-  fill: #b07a22;
-}
-.vazio-consulta {
-  color: var(--cor-sidebar);
-  padding: 3rem 1rem;
-  text-align: center;
-}
-.vazio-consulta svg {
-  fill: var(--cor-dourado);
-}
-.vazio-consulta .spinner-border {
-  color: var(--cor-destaque);
 }
 .btn-confirmar-jur {
   background-color: var(--btn-confirmar) !important;
   border-color: var(--btn-confirmar) !important;
-  border-radius: 6px;
+  border-radius: 8px;
   color: #fff !important;
-  height: 34px;
+  font-weight: 600;
+  padding: 0.5rem 0.75rem;
 }
 .btn-confirmar-jur:hover {
   background-color: var(--btn-confirmar-escuro) !important;
 }
+.btn-confirmar-jur svg {
+  fill: #fff;
+}
 .btn-dourado-jur {
   background-color: var(--cor-dourado) !important;
   border-color: var(--cor-dourado) !important;
-  border-radius: 6px;
+  border-radius: 8px;
   color: #fff !important;
 }
 .btn-dourado-jur:hover {
   background-color: #94733f !important;
+}
+.btn-dourado-jur svg {
+  fill: #fff;
+}
+.btn-exportar-jur {
+  color: var(--cor-destaque) !important;
+  background: none !important;
+  border: 1px solid var(--linha) !important;
+  border-radius: 8px;
+  padding: 0.25rem 0.55rem;
+}
+.btn-exportar-jur svg {
+  fill: var(--cor-destaque);
+}
+.btn-exportar-jur:hover {
+  border-color: var(--cor-destaque) !important;
+}
+
+/* ---- Consulta ao vivo ---------------------------------------------------------------------- */
+
+.vazio-consulta {
+  align-items: center;
+  border: 2px dashed var(--linha);
+  border-radius: 16px;
+  color: var(--cor-sidebar);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 55vh;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+.vazio-consulta p {
+  max-width: 34rem;
+}
+.vazio-consulta svg {
+  fill: var(--cor-dourado);
+  margin: 0 !important;
+}
+.vazio-consulta .spinner-border {
+  color: var(--cor-destaque);
+}
+.popover-largo {
+  --bs-popover-max-width: 28rem;
+}
+.popover-largo pre,
+.popover-largo code {
+  font-size: 0.75rem;
 }
 
 .grafico-vazio {
@@ -201,41 +662,202 @@ shiny-data-frame .selo-banco {
   text-align: center;
 }
 
-/* Cabeçalho de card com ação à direita (exportar, dica) ocupa a largura toda */
-.jur-modulo .card > .card-header > .d-flex {
-  width: 100%;
-}
+/* ---- Tabelas (render.DataTable) ------------------------------------------------------------ */
 
-/* Abas do processo no vinho, não no verde do Flatly */
-.jur-modulo .nav-underline .nav-link {
-  color: var(--cor-destaque);
+shiny-data-frame .shiny-data-grid {
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  overflow: auto;
+  width: 100% !important;
 }
-.jur-modulo .nav-underline .nav-link.active {
-  border-bottom-color: var(--cor-sidebar);
-  color: var(--cor-sidebar);
+shiny-data-frame table {
+  font-size: 12.5px !important;
+  min-width: 100%;
+  table-layout: fixed;
 }
-
-/* Colunas de texto longo alinhadas à esquerda (as irmãs centralizam tudo com !important) */
+shiny-data-frame table thead {
+  z-index: 3;
+}
+shiny-data-frame table thead th {
+  background: #fbf8f5 !important;
+  border-bottom: 2px solid var(--linha) !important;
+  color: var(--texto-suave) !important;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  overflow: hidden;
+  text-align: center !important;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+shiny-data-frame table tbody td {
+  border-color: #f1ebe5 !important;
+  overflow: hidden;
+  padding-bottom: 0.45rem !important;
+  padding-top: 0.45rem !important;
+  text-align: center !important;
+  text-overflow: ellipsis;
+  white-space: nowrap !important;
+}
+shiny-data-frame table thead th:first-child,
+shiny-data-frame table tbody td:first-child,
 shiny-data-frame table tbody td.texto-esq {
   text-align: left !important;
 }
-
-/* Linha da tabela com processo parado há 90+ dias (ou coleta com erro) */
+shiny-data-frame tbody tr:hover td {
+  background: #fbf8f5;
+}
 shiny-data-frame tr.linha-parada td {
-  background: #fbf3e6 !important;
+  background: #fcf5ea !important;
+}
+shiny-data-frame tr[aria-selected="true"] td,
+shiny-data-frame tr.row-selected td {
+  background: var(--cor-destaque) !important;
+  color: #fff !important;
+}
+shiny-data-frame tr[aria-selected="true"] .numero-cnj {
+  color: #fff;
 }
 
-/* Filtro de texto e interruptor na mesma altura dos selectize das irmãs */
-.filtros-jur .form-control {
-  border-radius: 6px;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
-  font-size: 0.72rem;
-  height: 34px;
+/* ---- Paginação (core/tabela_paginada.py) --------------------------------------------------- */
+
+.paginacao-tabela {
+  align-items: center;
+  color: var(--texto);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 12px;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 10px 2px 0;
 }
-.filtros-jur .form-switch {
-  margin-bottom: 0.4rem;
+.paginacao-tamanho {
+  align-items: center;
+  display: flex;
+  font-size: 12px;
+  gap: 6px;
 }
-.filtros-jur .form-check-label {
-  font-size: 0.78rem;
+.paginacao-tamanho .form-group {
+  margin-bottom: 0;
+}
+.paginacao-tamanho select {
+  background-color: #fff !important;
+  border: 1px solid var(--linha) !important;
+  border-radius: 6px !important;
+  color: var(--texto) !important;
+  font-size: 12px !important;
+  height: 26px !important;
+  min-height: 0 !important;
+  padding: 2px 6px !important;
+  width: 62px !important;
+}
+.paginacao-botoes {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+}
+.paginacao-botoes .btn-paginacao {
+  align-items: center;
+  background-color: #fff !important;
+  border: 1px solid var(--linha) !important;
+  border-radius: 6px !important;
+  color: var(--texto) !important;
+  display: flex;
+  height: 26px !important;
+  justify-content: center;
+  padding: 0 !important;
+  width: 26px !important;
+}
+.paginacao-botoes .btn-paginacao svg {
+  height: 12px;
+  width: 12px;
+}
+.paginacao-botoes .btn-paginacao:disabled {
+  opacity: 0.45;
+}
+.paginacao-numero {
+  align-items: center;
+  display: flex;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+/* ---- Selectize (lista que abre no body) ---------------------------------------------------- */
+
+.jur-selectize-dropdown {
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  font-size: 0.82rem;
+  z-index: 2000;
+}
+.jur-selectize-dropdown .option {
+  padding: 0.35rem 0.6rem;
+}
+.jur-selectize-dropdown .option.active {
+  background: color-mix(in srgb, var(--cor-destaque) 10%, #fff) !important;
+  color: var(--texto) !important;
+}
+
+/* ---- Carregamento de cada tela (core/carregamento.py + custom.js) -------------------------- */
+
+.pagina-modulo {
+  position: relative;
+}
+.pagina-modulo .recalculating {
+  opacity: 0.35;
+  pointer-events: none;
+  transition: opacity 0.15s ease-in-out 0.5s;
+}
+.pagina-modulo .recalculando-fim {
+  opacity: 0.35;
+  pointer-events: none;
+}
+.pagina-carregando-inicial {
+  background: var(--papel);
+  inset: 0;
+  opacity: 1;
+  pointer-events: auto;
+  position: absolute;
+  transition: opacity 0.35s ease-in-out;
+  z-index: 100;
+}
+.pagina-carregando-inicial.pagina-carregando-escondido {
+  opacity: 0;
+  pointer-events: none;
+}
+.pagina-carregando-conteudo {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  left: 55%;
+  position: fixed;
+  top: 45%;
+  transform: translate(-50%, -50%);
+}
+.pagina-carregando-conteudo .spinner-border {
+  color: var(--cor-destaque);
+  height: 3rem;
+  width: 3rem;
+}
+.pagina-carregando-texto {
+  color: var(--texto);
   font-weight: bold;
+}
+
+/* ---- Telas estreitas ----------------------------------------------------------------------- */
+
+@media (max-width: 991.98px) {
+  .bslib-sidebar-layout > .main {
+    padding: 1rem !important;
+  }
+  .ficha-processo {
+    max-height: none;
+    position: static;
+  }
+    .navbar .navbar-nav .nav-link {
+    padding: 0.6rem 0.5rem !important;
+  }
 }

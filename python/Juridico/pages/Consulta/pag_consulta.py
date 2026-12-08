@@ -3,56 +3,63 @@ from shiny import module, reactive, render, ui
 
 from core import dados, fontes, linha_tempo
 from core.compat import NO_NAVEGADOR
-from core.cores import CREME, TEXTO_ESCURO
-from core.filtros import OPCOES_SELECT, filtro
+from core.filtros import OPCOES_SELECT, grupo
 from core.selo_banco import selo_banco
 from pages.Consulta.Dados.dados_consulta import O_QUE_E_GUARDADO, banco_na_carteira, resumo
 
-TEMA_CADASTRO = ui.value_box_theme(bg=CREME, fg=TEXTO_ESCURO)
+TEMA_FICHA = ui.value_box_theme(bg="#fff", fg="#2b2523")
+
+
+def _campo(rotulo: str, valor, icone: str, detalhe=None) -> ui.Tag:
+    return ui.value_box(
+        rotulo,
+        valor or "-",
+        ui.p(detalhe) if detalhe else None,
+        theme=TEMA_FICHA,
+        class_="campo-ficha",
+    )
+
+
+@module.ui
+def pag_consulta_lateral() -> ui.Tag:
+    return ui.TagList(
+        grupo(
+            "Número CNJ",
+            ui.input_text("numero", None, placeholder="0000000-00.0000.8.20.0000", width="100%"),
+        ),
+        grupo(
+            "Ou um da carteira",
+            ui.input_selectize(
+                "sugestao",
+                None,
+                choices=[],
+                options={**OPCOES_SELECT, "placeholder": "Digite parte do número"},
+                width="100%",
+            ),
+        ),
+        ui.input_task_button(
+            "consultar",
+            "Consultar DataJud + DJEN",
+            icon=icon_svg("magnifying-glass", a11y="deco"),
+            label_busy="Consultando...",
+            class_="btn-confirmar-jur w-100",
+        ),
+        ui.p(
+            "As duas fontes são consultadas ao mesmo tempo; o DataJud às vezes limita as consultas e leva até "
+            "30 segundos. ",
+            ui.popover(
+                ui.span(icon_svg("circle-info", a11y="deco"), " O que é guardado", class_="btn-link-jur"),
+                ui.markdown(O_QUE_E_GUARDADO),
+                placement="right",
+            ),
+            class_="lateral-nota",
+        ),
+    )
 
 
 @module.ui
 def pag_consulta_ui() -> ui.Tag:
-    return ui.div(
-        ui.card(
-            ui.div(
-                filtro(ui.input_text("numero", "Número CNJ", placeholder="0000000-00.0000.8.20.0000"), 4),
-                filtro(
-                    ui.input_selectize(
-                        "sugestao",
-                        "ou um da carteira",
-                        choices=[],
-                        options={**OPCOES_SELECT, "placeholder": "Digite parte do número"},
-                    ),
-                    4,
-                ),
-                filtro(
-                    ui.input_task_button(
-                        "consultar",
-                        "Consultar DataJud + DJEN",
-                        icon=icon_svg("magnifying-glass", a11y="deco"),
-                        label_busy="Consultando...",
-                        class_="btn-confirmar-jur w-100",
-                    ),
-                    4,
-                ),
-                class_="filtros-jur",
-            ),
-            ui.p(
-                "As duas fontes são consultadas ao mesmo tempo; o DataJud às vezes limita as consultas e leva até "
-                "30 segundos. ",
-                ui.popover(
-                    ui.span(icon_svg("circle-info", a11y="deco"), " O que é guardado", class_="btn-link-jur"),
-                    ui.markdown(O_QUE_E_GUARDADO),
-                    placement="bottom",
-                ),
-                class_="text-muted small mt-2 mb-0",
-            ),
-            class_="my-4",
-        ),
-        ui.output_ui("resultado"),
-        class_="jur-modulo",
-    )
+    return ui.div(ui.output_ui("resultado"), class_="jur-modulo")
 
 
 @module.server
@@ -113,21 +120,17 @@ def pag_consulta_server(input, output, session, base, versao, pedido):
         ui.notification_show(mensagem, type="message", duration=6)
 
     def _situacao_fonte(nome: str, erro: str | None, segundos: float, quantidade: int, unidade: str) -> ui.Tag:
-        if erro:
-            return ui.div(
-                icon_svg("triangle-exclamation", a11y="deco"),
-                ui.tags.strong(f" {nome}: "),
-                erro,
-                class_="fonte-status fonte-erro",
-            )
-        return ui.div(
-            icon_svg("circle-check", a11y="deco"),
-            ui.tags.strong(f" {nome}: "),
-            f"{dados.inteiro(quantidade)} {unidade} em {segundos:.1f} s",
-            class_="fonte-status fonte-ok",
+        return ui.value_box(
+            nome,
+            erro or f"{dados.inteiro(quantidade)} {unidade}",
+            None if erro else ui.p(f"em {segundos:.1f} s"),
+            theme=ui.value_box_theme(bg="#fbf1e2", fg="#7a5519")
+            if erro
+            else ui.value_box_theme(bg="#eef6f1", fg="#2c6a43"),
+            class_="campo-ficha",
         )
 
-    def _rodape_salvar(c: fontes.Consulta) -> ui.Tag | None:
+    def _salvar_na_carteira(c: fontes.Consulta) -> ui.Tag | None:
         if c.erro_datajud and c.erro_djen:
             return None
         banco = banco_na_carteira(base(), c.numero)
@@ -137,25 +140,20 @@ def pag_consulta_server(input, output, session, base, versao, pedido):
             else "Grava nos parquets da carteira, como o coletor."
         )
         return ui.card_footer(
-            ui.div(
-                filtro(
-                    ui.input_selectize(
-                        "banco_salvar", "Banco do processo", dados.BANCOS, selected=banco or dados.BANCOS[0]
-                    ),
-                    4,
+            ui.layout_columns(
+                ui.input_selectize(
+                    "banco_salvar", "Banco do processo", dados.BANCOS, selected=banco or dados.BANCOS[0], width="100%"
                 ),
-                filtro(
-                    ui.input_action_button(
-                        "salvar",
-                        "Atualizar na carteira" if banco else "Salvar na carteira",
-                        icon=icon_svg("floppy-disk", a11y="deco"),
-                        class_="btn-dourado-jur w-100",
-                    ),
-                    3,
+                ui.input_action_button(
+                    "salvar",
+                    "Atualizar na carteira" if banco else "Salvar na carteira",
+                    icon=icon_svg("floppy-disk", a11y="deco"),
+                    class_="btn-dourado-jur w-100",
                 ),
-                filtro(ui.p(aviso, class_="text-muted small mb-1"), 5),
-                class_="filtros-jur",
-            )
+                col_widths=(7, 5),
+                class_="salvar-consulta",
+            ),
+            ui.p(aviso, class_="text-muted small mb-0"),
         )
 
     @render.ui
@@ -163,22 +161,20 @@ def pag_consulta_server(input, output, session, base, versao, pedido):
         status = tarefa.status()
         if status in ("initial", "running"):
             rodando = status == "running"
-            return ui.card(
-                ui.div(
-                    ui.div(class_="spinner-border") if rodando else icon_svg("gavel", height="2.4em", a11y="deco"),
-                    ui.h5(
-                        "Consultando DataJud e DJEN..." if rodando else "Consulta ao vivo nas fontes públicas",
-                        class_="mt-3",
-                    ),
-                    None
-                    if rodando
-                    else ui.p(
-                        "Digite um número CNJ (ou escolha um da carteira) e consulte o DataJud e o DJEN agora. "
-                        "O resultado aparece aqui e pode ser gravado na carteira.",
-                        class_="text-muted",
-                    ),
-                    class_="vazio-consulta",
-                )
+            return ui.div(
+                ui.div(class_="spinner-border") if rodando else icon_svg("gavel", height="2.4em", a11y="deco"),
+                ui.h5(
+                    "Consultando DataJud e DJEN..." if rodando else "Consulta ao vivo nas fontes públicas",
+                    class_="mt-3",
+                ),
+                None
+                if rodando
+                else ui.p(
+                    "Digite um número CNJ na lateral (ou escolha um da carteira) e consulte o DataJud e o DJEN agora. "
+                    "O resultado aparece aqui e pode ser gravado na carteira.",
+                    class_="text-muted",
+                ),
+                class_="vazio-consulta",
             )
         if status == "error":
             try:
@@ -192,58 +188,45 @@ def pag_consulta_server(input, output, session, base, versao, pedido):
         r = resumo(c)
         banco = banco_na_carteira(base(), c.numero)
         eventos = dados.linha_do_tempo_consulta(c)
-        return ui.TagList(
+        return ui.layout_columns(
             ui.card(
                 ui.card_header(
                     ui.div(
-                        selo_banco(banco, com_nome=True) if banco else None,
+                        selo_banco(banco) if banco else None,
                         ui.tags.strong(c.numero, class_="numero-cnj"),
+                        class_="ficha-numero",
+                    ),
+                    ui.div(
                         ui.span(c.tribunal, class_="selo"),
                         ui.span("na carteira" if banco else "fora da carteira", class_="selo selo-assunto"),
-                        class_="cabecalho-processo-esq",
-                    )
+                        class_="selos",
+                    ),
+                    class_="cabecalho-ficha",
                 ),
                 ui.layout_columns(
                     _situacao_fonte("DataJud", c.erro_datajud, c.segundos_datajud, len(c.movimentos), "movimentos"),
                     _situacao_fonte("DJEN", c.erro_djen, c.segundos_djen, len(c.comunicacoes), "comunicações"),
-                    col_widths=(6, 6),
+                    _campo("Classe", r["classe"], "tag"),
+                    _campo("Ajuizamento", r["ajuizamento"], "calendar-days", f"Grau: {r['grau']}"),
+                    col_widths=(6, 6, 6, 6),
+                    class_="campos-ficha",
                 ),
-                ui.layout_columns(
-                    ui.value_box(
-                        "Classe", r["classe"], showcase=icon_svg("tag"), theme=TEMA_CADASTRO, class_="kpi-texto"
-                    ),
-                    ui.value_box(
-                        "Órgão julgador",
-                        r["orgao"],
-                        showcase=icon_svg("building-columns"),
-                        theme=TEMA_CADASTRO,
-                        class_="kpi-texto",
-                    ),
-                    ui.value_box(
-                        "Ajuizamento",
-                        r["ajuizamento"],
-                        ui.p(f"Grau: {r['grau']}"),
-                        showcase=icon_svg("calendar-days"),
-                        theme=TEMA_CADASTRO,
-                        class_="kpi-texto",
-                    ),
-                    col_widths=(4, 4, 4),
-                ),
+                _campo("Órgão julgador", r["orgao"], "building-columns"),
                 ui.div(*[ui.span(a, class_="selo selo-assunto") for a in r["assuntos"]], class_="selos")
                 if r["assuntos"]
                 else None,
-                _rodape_salvar(c),
-                class_="my-4",
+                _salvar_na_carteira(c),
             ),
             ui.card(
-                ui.card_header(f"Linha do tempo ({dados.inteiro(len(eventos))} eventos)"),
+                ui.card_header(f"Linha do tempo ({dados.inteiro(len(eventos))} eventos)", class_="cabecalho-cartao"),
                 ui.output_data_frame("linha_do_tempo"),
                 ui.tags.style(linha_tempo.css_larguras(f"#{session.ns('linha_do_tempo')}")),
-                class_="mb-4",
+                class_="ficha-processo",
             ),
+            col_widths=(5, 7),
         )
 
     @render.data_frame
     def linha_do_tempo():
         c = consulta()
-        return linha_tempo.tabela_eventos(dados.linha_do_tempo_consulta(c) if c else [], altura="420px")
+        return linha_tempo.tabela_eventos(dados.linha_do_tempo_consulta(c) if c else [], altura="62vh")

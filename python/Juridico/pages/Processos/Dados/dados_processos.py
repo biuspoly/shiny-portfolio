@@ -13,16 +13,14 @@ from core.selo_banco import selo_banco_html
 if TYPE_CHECKING:  # o pandas só entra quando a tabela é montada (pesa na abertura do app)
     import pandas as pd
 
+# Colunas da tela (a ficha ao lado mostra o resto); o Excel leva todas.
 COLUNAS = [
-    ColunaLargura("Banco", 170),
-    ColunaLargura("Número", 200),
-    ColunaLargura("TJ", 70),
-    ColunaLargura("Classe", 220),
-    ColunaLargura("Órgão", 260),
-    ColunaLargura("Últ. comunicação", 125),
-    ColunaLargura("Últ. movimento", 125),
+    ColunaLargura("Banco", 52),
+    ColunaLargura("Número", 185),
+    ColunaLargura("TJ", 58),
+    ColunaLargura("Classe", 180),
+    ColunaLargura("Últ. movimento", 110),
     ColunaLargura("Dias parado", 100),
-    ColunaLargura("Movimentos", 100),
 ]
 
 
@@ -59,9 +57,14 @@ def tabela_exibicao(lista: pl.DataFrame) -> tuple[pd.DataFrame, list[dict]]:
     """A tabela da tela: o banco com o selo (HTML) e as linhas paradas em destaque."""
     import pandas as pd
 
-    selos = [ui.HTML(selo_banco_html(b)) for b in lista["banco"].to_list()]
-    tabela = pd.DataFrame({"Banco": selos, **_colunas_texto(lista)})
-    estilos = [{"cols": ["Classe", "Órgão"], "class": "texto-esq"}]
+    texto = _colunas_texto(lista)
+    tabela = pd.DataFrame(
+        {
+            "Banco": [ui.HTML(selo_banco_html(b, com_nome=False)) for b in lista["banco"].to_list()],
+            **{c.coluna: texto[c.coluna] for c in COLUNAS[1:]},
+        }
+    )
+    estilos = [{"cols": ["Classe"], "class": "texto-esq"}]
     paradas = [
         i for i, d in enumerate(lista["dias_sem_movimento"].to_list()) if d is not None and d >= dados.DIAS_PARADO
     ]

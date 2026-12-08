@@ -5,73 +5,114 @@ from faicons import icon_svg
 from shiny import module, reactive, render, ui
 
 from core import dados, graficos
-from core.cores import BANCOS, DESTAQUE, DOURADO, TEXTO_ESCURO
-from core.filtros import botao_limpar, filtro, filtro_bancos, filtro_tribunais, limpar_bancos_tribunais
-from core.selo_banco import selo_banco
-from pages.Visao_Geral.Dados.dados_visao_geral import parados, recortar, resumo_por_banco, series_por_dia, valores_mapa
+from core.filtros import grupo
+from core.largura_tabela import ColunaLargura, gerar_css_larguras
+from pages.Visao_Geral.Dados.dados_visao_geral import (
+    mais_parados,
+    parados,
+    recortar,
+    series_por_dia,
+    tabela_bancos,
+    tabela_parados,
+    valores_mapa,
+)
 
 REF = dados.carregar().referencia
 INICIO_PADRAO = REF - timedelta(days=29)
-TEMA = ui.value_box_theme(bg=DESTAQUE, fg="#fff")
+QTD_PARADOS = 8
+LARGURAS_BANCOS = [
+    ColunaLargura("Banco", 140),
+    ColunaLargura("Processos", 80),
+    ColunaLargura("Comunicações", 105),
+    ColunaLargura("Parados", 75),
+]
+LARGURAS_PARADOS = [
+    ColunaLargura("Banco", 46),
+    ColunaLargura("Número", 180),
+    ColunaLargura("TJ", 52),
+    ColunaLargura("Classe", 170),
+    ColunaLargura("Dias", 60),
+]
 
 
-def _cartao_grafico(titulo: str, id_saida: str, dica: str) -> ui.Tag:
+def _cartao(titulo: str, dica: str, *conteudo, **atributos) -> ui.Tag:
     return ui.card(
         ui.card_header(
-            ui.div(
-                ui.span(titulo),
-                ui.tooltip(icon_svg("circle-info", a11y="deco"), dica, placement="left"),
-                class_="d-flex justify-content-between align-items-center w-100",
-            )
+            ui.span(titulo),
+            ui.tooltip(icon_svg("circle-info", a11y="deco"), dica, placement="left"),
+            class_="cabecalho-cartao",
         ),
-        ui.output_ui(id_saida),
+        *conteudo,
+        **atributos,
+    )
+
+
+def _numero(titulo: str, valor: str, detalhe, alerta: bool = False) -> ui.Tag:
+    return ui.value_box(
+        titulo,
+        valor,
+        ui.p(detalhe),
+        theme=ui.value_box_theme(bg="#fff", fg="#2b2523"),
+        class_="numero-jur" + (" numero-jur-alerta" if alerta else ""),
+    )
+
+
+@module.ui
+def pag_visao_geral_lateral() -> ui.Tag:
+    return grupo(
+        "Comunicações entre",
+        ui.input_date_range(
+            "periodo",
+            None,
+            start=INICIO_PADRAO,
+            end=REF,
+            format="dd/mm/yyyy",
+            language="pt-BR",
+            separator="a",
+            width="100%",
+        ),
     )
 
 
 @module.ui
 def pag_visao_geral_ui() -> ui.Tag:
-    # A primeira tela é o resumo: três números, um cartão por banco e dois gráficos. O detalhe de
-    # classe, documento e movimento fica em Processos.
     return ui.div(
-        ui.card(
-            ui.div(
-                filtro_bancos(4),
-                filtro_tribunais(3),
-                filtro(
-                    ui.input_date_range(
-                        "periodo",
-                        "Comunicações entre",
-                        start=INICIO_PADRAO,
-                        end=REF,
-                        format="dd/mm/yyyy",
-                        language="pt-BR",
-                        separator="a",
-                    ),
-                    4,
-                ),
-                botao_limpar(),
-                class_="filtros-jur",
-            ),
-            class_="my-4",
-        ),
-        ui.output_ui("kpis"),
-        ui.output_ui("cards_bancos"),
+        ui.output_ui("numeros"),
         ui.layout_columns(
-            _cartao_grafico(
-                "Comunicações por dia", "graf_por_dia", "Data de disponibilização no DJEN, empilhada por banco."
+            _cartao(
+                "Comunicações por dia",
+                "Data de disponibilização no DJEN, empilhada por banco.",
+                ui.output_ui("graf_por_dia"),
             ),
-            _cartao_grafico(
-                "Carteira por banco e tribunal", "graf_mapa", "Quantos processos de cada banco há em cada TJ."
+            _cartao(
+                "Por banco",
+                "Processos de cada banco na carteira; a barra é proporcional ao maior. Um processo com dois bancos "
+                "conta nos dois.",
+                ui.output_data_frame("por_banco"),
             ),
             col_widths=(7, 5),
-            class_="mb-4",
+        ),
+        ui.layout_columns(
+            _cartao(
+                "Carteira por banco e tribunal",
+                "Quantos processos de cada banco há em cada TJ.",
+                ui.output_ui("graf_mapa"),
+            ),
+            _cartao(
+                "Há mais tempo sem movimento",
+                "Os processos com o último movimento do DataJud mais antigo. Clique numa linha para abrir a ficha "
+                "em Processos.",
+                ui.output_data_frame("lista_parados"),
+                ui.output_ui("css_parados"),
+            ),
+            col_widths=(6, 6),
         ),
         class_="jur-modulo",
     )
 
 
 @module.server
-def pag_visao_geral_server(input, output, session, base):
+def pag_visao_geral_server(input, output, session, base, bancos, tribunais, limpar, abrir_processo):
     @reactive.calc
     def periodo():
         inicio, fim = input.periodo() or (INICIO_PADRAO, REF)
@@ -80,89 +121,48 @@ def pag_visao_geral_server(input, output, session, base):
     @reactive.calc
     def recorte():
         inicio, fim = periodo()
-        return recortar(base(), list(input.bancos()), list(input.tribunais()), inicio, fim)
-
-    @reactive.calc
-    def recorte_sem_banco():
-        # Os cards por banco mostram todos os bancos: eles mesmos são o filtro de banco.
-        inicio, fim = periodo()
-        return recortar(base(), [], list(input.tribunais()), inicio, fim)
+        return recortar(base(), bancos(), tribunais(), inicio, fim)
 
     @reactive.effect
-    @reactive.event(input.bt_limpar)
+    @reactive.event(limpar, ignore_init=True)
     def _limpar():
-        limpar_bancos_tribunais()
         ui.update_date_range("periodo", start=INICIO_PADRAO, end=REF)
 
-    def _ligar_card(banco: str, sigla: str) -> None:
-        @reactive.effect
-        @reactive.event(input[f"so_{sigla}"])
-        def _():
-            escolhido = [] if list(input.bancos()) == [banco] else [banco]
-            ui.update_selectize("bancos", selected=escolhido)
-
-    for banco, (_cor, sigla) in BANCOS.items():
-        _ligar_card(banco, sigla)
-
     @render.ui
-    def kpis():
+    def numeros():
         r = recorte()
         inicio, fim = periodo()
         com_datajud = r.processos.filter(pl.col("situacao_datajud") == "ok").height
         intimacoes = r.comunicacoes.filter(pl.col("tipo").str.contains("(?i)intima")).height
         return ui.layout_columns(
-            ui.value_box(
+            _numero(
                 "Processos na carteira",
                 dados.inteiro(r.processos.height),
-                ui.p(f"{dados.inteiro(com_datajud)} com cadastro no DataJud"),
-                showcase=icon_svg("scale-balanced"),
-                theme=TEMA,
+                f"{dados.inteiro(com_datajud)} com cadastro no DataJud",
             ),
-            ui.value_box(
-                "Comunicações no período",
+            _numero(
+                "Comunicações",
                 dados.inteiro(r.comunicacoes.height),
-                ui.p(f"{dados.data_br(inicio)} a {dados.data_br(fim)} · {dados.inteiro(intimacoes)} intimações"),
-                showcase=icon_svg("envelope-open-text"),
-                theme=TEMA,
+                f"de {dados.data_br(inicio)} a {dados.data_br(fim)}",
             ),
-            ui.value_box(
+            _numero(
+                "Intimações",
+                dados.inteiro(intimacoes),
+                "no mesmo período",
+            ),
+            _numero(
                 f"Parados há {dados.DIAS_PARADO}+ dias",
                 dados.inteiro(parados(r.processos).height),
-                ui.p("sem movimento no DataJud até a última coleta"),
-                showcase=icon_svg("hourglass-half"),
-                theme=ui.value_box_theme(bg=DOURADO, fg="#fff"),
+                "sem movimento no DataJud",
+                alerta=True,
             ),
-            col_widths=(4, 4, 4),
+            col_widths=(3, 3, 3, 3),
+            class_="faixa-numeros",
         )
 
-    @render.ui
-    def cards_bancos():
-        escolhidos = set(input.bancos())
-        cards = []
-        for linha in resumo_por_banco(recorte_sem_banco()):
-            banco = linha["banco"]
-            cor, sigla = BANCOS[banco]
-            cards.append(
-                ui.value_box(
-                    banco,
-                    dados.inteiro(linha["processos"]),
-                    ui.p(
-                        f"{dados.inteiro(linha['comunicacoes'])} comunicações · ",
-                        ui.tags.b(f"{dados.inteiro(linha['parados'])} parados"),
-                    ),
-                    ui.input_action_link(
-                        f"so_{sigla}",
-                        "Mostrar todos" if escolhidos == {banco} else "Ver só este banco",
-                        class_="link-banco",
-                    ),
-                    showcase=selo_banco(banco, tamanho="selo-grande"),
-                    showcase_layout="left center",
-                    theme=ui.value_box_theme(bg="#fff", fg=TEXTO_ESCURO),
-                    class_="valuebox-banco" + (" valuebox-banco-ativo" if banco in escolhidos else ""),
-                    style=f"--cor-banco:{cor}",
-                )
-            )
-        return ui.layout_column_wrap(*cards, width="210px", fill=False, class_="cards-bancos-jur")
+    @render.data_frame
+    def por_banco():
+        return render.DataTable(tabela_bancos(recorte()), height="auto", summary=False, selection_mode="none")
 
     @render.ui
     def graf_por_dia():
@@ -170,13 +170,48 @@ def pag_visao_geral_server(input, output, session, base):
         if not r.comunicacoes.height:
             return graficos.vazio()
         dias, series = series_por_dia(r.comunicacoes, *periodo())
-        return graficos.renderizar(graficos.barras_empilhadas_por_dia(dias, series, dados.CORES_BANCO), "320px")
+        return graficos.renderizar(graficos.barras_empilhadas_por_dia(dias, series, dados.CORES_BANCO), "300px")
 
     @render.ui
     def graf_mapa():
         r = recorte()
         if not r.processos.height:
             return graficos.vazio()
-        bancos = [b for b in dados.BANCOS if not input.bancos() or b in input.bancos()]
-        tribunais = [t for t in dados.TRIBUNAIS if not input.tribunais() or t in input.tribunais()]
-        return graficos.renderizar(graficos.mapa_calor(bancos, tribunais, valores_mapa(r.processos)), "320px")
+        bancos_vistos = [b for b in dados.BANCOS if not bancos() or b in bancos()]
+        tribunais_vistos = [t for t in dados.TRIBUNAIS if not tribunais() or t in tribunais()]
+        return graficos.renderizar(
+            graficos.mapa_calor(bancos_vistos, tribunais_vistos, valores_mapa(r.processos)), "300px"
+        )
+
+    @reactive.calc
+    def parados_mais_antigos() -> list[dict]:
+        return mais_parados(recorte().processos, QTD_PARADOS)
+
+    @render.data_frame
+    def lista_parados():
+        estilos = [
+            {"cols": ["Classe"], "class": "texto-esq"},
+            {"cols": ["Dias"], "style": {"color": "#8a6424", "font-weight": "bold"}},
+        ]
+        return render.DataTable(
+            tabela_parados(parados_mais_antigos()),
+            styles=estilos,
+            height="auto",
+            summary=False,
+            selection_mode="row",
+        )
+
+    @render.ui
+    def css_parados():
+        return ui.tags.style(
+            gerar_css_larguras(f"#{session.ns('lista_parados')}", LARGURAS_PARADOS),
+            gerar_css_larguras(f"#{session.ns('por_banco')}", LARGURAS_BANCOS),
+        )
+
+    @reactive.effect
+    @reactive.event(lista_parados.cell_selection)
+    async def _abrir():
+        linhas = (lista_parados.cell_selection() or {}).get("rows") or []
+        lista = parados_mais_antigos()
+        if linhas and linhas[0] < len(lista):
+            await abrir_processo(lista[linhas[0]]["numero"])

@@ -1,5 +1,3 @@
-import json
-
 import polars as pl
 
 from core import bancos as catalogo
@@ -34,22 +32,6 @@ def escolhas_banco(base: dados.Base, c: fontes.Consulta) -> dict:
         "Achados nas comunicações": {b: b for b in c.bancos},
         "Outros bancos": {b: b for b in todos if b not in c.bancos},
     }
-
-
-def render_opcao_banco() -> str:
-    """O render do selectize: cada banco com o seu ícone (o mesmo do selo)."""
-    icones = json.dumps({nome: b.icone for nome, b in catalogo.CATALOGO.items() if b.icone}, ensure_ascii=False)
-    return (
-        "(function () {"
-        f"  var icones = {icones};"
-        "  var desenhar = function (item, escape) {"
-        "    var src = icones[item.value];"
-        "    var img = src ? '<img src=\"' + src + '\" class=\"selo-banco selo-banco-icone\" alt=\"\">' : '';"
-        "    return '<div class=\"opcao-banco\">' + img + '<span>' + escape(item.label) + '</span></div>';"
-        "  };"
-        "  return {option: desenhar, item: desenhar};"
-        "})()"
-    )
 
 
 def resumo(c: fontes.Consulta) -> dict:

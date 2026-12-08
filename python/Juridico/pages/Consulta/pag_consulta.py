@@ -4,13 +4,12 @@ from shiny import module, reactive, render, ui
 from core import dados, djen_navegador, fontes, linha_tempo
 from core.compat import NO_NAVEGADOR
 from core.filtros import OPCOES_SELECT, grupo
-from core.selo_banco import selo_banco
+from core.selo_banco import render_selectize_bancos, selo_banco
 from pages.Consulta.Dados.dados_consulta import (
     O_QUE_E_GUARDADO,
     banco_na_carteira,
     banco_sugerido,
     escolhas_banco,
-    render_opcao_banco,
     resumo,
 )
 
@@ -178,8 +177,9 @@ def pag_consulta_server(input, output, session, base, versao, pedido):
             if NO_NAVEGADOR
             else "Grava nos parquets da carteira, como o coletor."
         )
-        return ui.card_footer(
-            ui.layout_columns(
+        # Logo abaixo dos bancos achados (não no rodapé): assim a lista abre com espaço, sem passar da janela.
+        return ui.div(
+            ui.div(
                 ui.input_selectize(
                     "banco_salvar",
                     "Banco do processo",
@@ -187,8 +187,8 @@ def pag_consulta_server(input, output, session, base, versao, pedido):
                     selected=banco_sugerido(base(), c) or dados.BANCOS[0],
                     options={
                         "dropdownParent": "body",
-                        "dropdownClass": "jur-selectize-dropdown",
-                        "render": ui.js_eval(render_opcao_banco()),
+                        "dropdownClass": "jur-selectize-dropdown jur-selectize-bancos",
+                        "render": render_selectize_bancos(),
                     },
                     width="100%",
                 ),
@@ -196,12 +196,12 @@ def pag_consulta_server(input, output, session, base, versao, pedido):
                     "salvar",
                     "Atualizar na carteira" if banco else "Salvar na carteira",
                     icon=icon_svg("floppy-disk", a11y="deco"),
-                    class_="btn-dourado-jur w-100",
+                    class_="btn-dourado-jur",
                 ),
-                col_widths=(7, 5),
-                class_="salvar-consulta",
+                class_="salvar-consulta-linha",
             ),
             ui.p(aviso, class_="text-muted small mb-0"),
+            class_="salvar-consulta",
         )
 
     @render.ui
@@ -253,6 +253,7 @@ def pag_consulta_server(input, output, session, base, versao, pedido):
                     class_="cabecalho-ficha",
                 ),
                 _bancos_achados(c),
+                _salvar_na_carteira(c),
                 ui.layout_columns(
                     _situacao_fonte("DataJud", c.erro_datajud, c.segundos_datajud, len(c.movimentos), "movimentos"),
                     _situacao_fonte("DJEN", c.erro_djen, c.segundos_djen, len(c.comunicacoes), "comunicações"),
@@ -265,7 +266,6 @@ def pag_consulta_server(input, output, session, base, versao, pedido):
                 ui.div(*[ui.span(a, class_="selo selo-assunto") for a in r["assuntos"]], class_="selos")
                 if r["assuntos"]
                 else None,
-                _salvar_na_carteira(c),
             ),
             ui.card(
                 ui.card_header(f"Linha do tempo ({dados.inteiro(len(eventos))} eventos)", class_="cabecalho-cartao"),

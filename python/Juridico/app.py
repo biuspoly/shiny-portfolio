@@ -38,6 +38,7 @@ from core.filtros import (  # noqa: E402
     limpar_bancos_tribunais,
 )
 from core.forca_style import forca_style  # noqa: E402
+from core.tema import tema  # noqa: E402
 from pages.Coletas import pag_coletas_server, pag_coletas_ui  # noqa: E402
 from pages.Consulta import pag_consulta_lateral, pag_consulta_server, pag_consulta_ui  # noqa: E402
 from pages.Processos import pag_processos_lateral, pag_processos_server, pag_processos_ui  # noqa: E402
@@ -66,6 +67,8 @@ lateral = ui.sidebar(
     _so_na_aba("consulta")(pag_consulta_lateral("consulta")),
     width=272,
     open={"desktop": "open", "mobile": "closed"},
+    # Sem o puxador de redimensionar do bslib: na borda da lateral ele parecia uma barra de rolagem.
+    resizable=False,
     class_="lateral-jur",
 )
 
@@ -124,8 +127,8 @@ app_ui = ui.page_navbar(
         djen_navegador_ui(),
     ),
     navbar_options=ui.navbar_options(bg=SIDEBAR_BG, theme="dark"),
-    # Flatly já compilado: o Shinylive não tem o libsass que o tema usaria na hora.
-    theme=PASTA_APP / "www" / "css" / "flatly.min.css",
+    # O Flatly do Shiny com o vinho de primário (core/tema.py): os componentes já vêm na cor da casa.
+    theme=tema,
     window_title=NOME_APP,
 )
 

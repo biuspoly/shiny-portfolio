@@ -179,6 +179,10 @@ body {
   font-size: 0.85rem;
   min-height: 36px;
 }
+.lateral-jur .selectize-input > input,
+.lateral-jur .selectize-input > .item {
+  font-size: inherit;
+}
 .lateral-jur .form-control:focus,
 .lateral-jur .selectize-input.focus {
   border-color: var(--cor-destaque);
@@ -206,97 +210,8 @@ body {
   margin: 0;
 }
 
-/* Bancos: cada opção é uma linha clicável com o ícone; marcada, ganha fundo e filete. */
-.lateral-jur #bancos .shiny-options-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-.lateral-jur #bancos .checkbox,
-.lateral-jur #tribunais .checkbox-inline {
-  margin: 0;
-  padding: 0;
-}
-.lateral-jur #bancos label,
-.lateral-jur #tribunais label {
-  cursor: pointer;
-  user-select: none;
-}
-.lateral-jur #bancos input,
-.lateral-jur #tribunais input {
-  height: 0;
-  opacity: 0;
-  position: absolute;
-  width: 0;
-}
-.lateral-jur #bancos .checkbox label {
-  align-items: center;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  display: flex;
-  font-size: 0.9rem;
-  padding: 0.35rem 0.5rem;
-  transition: background 0.12s, border-color 0.12s;
-  width: 100%;
-}
-.lateral-jur #bancos .checkbox label > span > span {
-  align-items: center;
-  display: flex;
-  gap: 0.6rem;
-}
-.lateral-jur #bancos .checkbox label:hover {
-  background: var(--papel);
-}
-.lateral-jur #bancos .checkbox label:has(input:checked) {
-  background: color-mix(in srgb, var(--cor-destaque) 9%, #fff);
-  border-color: color-mix(in srgb, var(--cor-destaque) 35%, #fff);
-  color: var(--cor-sidebar);
-  font-weight: 700;
-}
-.lateral-jur #bancos .checkbox label:has(input:checked)::after {
-  color: var(--cor-destaque);
-  content: "\2713";
-  font-weight: 700;
-  margin-left: auto;
-}
-.lateral-jur #bancos:not(:has(input:checked)) .checkbox label {
-  color: var(--texto);
-}
-.lateral-jur #bancos .selo-banco {
-  height: 1.5rem;
-  width: 1.5rem;
-}
-
-/* Tribunais: pílulas lado a lado. */
-.lateral-jur #tribunais .shiny-options-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-.lateral-jur #tribunais .checkbox-inline label,
-.lateral-jur #tribunais label.checkbox-inline {
-  border: 1px solid var(--linha);
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 0.25rem 0.75rem;
-  transition: background 0.12s, color 0.12s;
-}
-.lateral-jur #tribunais label:hover {
-  border-color: var(--cor-destaque);
-}
-.lateral-jur #tribunais label:has(input:checked) {
-  background: var(--cor-sidebar);
-  border-color: var(--cor-sidebar);
-  color: #fff;
-}
-
 .lateral-jur .form-switch .form-check-label {
   font-size: 0.85rem;
-}
-.lateral-jur .form-switch .form-check-input:checked {
-  background-color: var(--cor-destaque);
-  border-color: var(--cor-destaque);
 }
 
 .btn-limpar-jur {
@@ -551,15 +466,73 @@ shiny-data-frame .selo-banco {
 .opcao-banco {
   align-items: center;
   display: flex;
-  gap: 0.45rem;
+  gap: 0.6rem;
 }
 .opcao-banco .selo-banco {
-  height: 1.3rem;
-  width: 1.3rem;
+  flex: none;
+  height: 1.4rem;
+  width: 1.4rem;
 }
-.selectize-input .opcao-banco {
-  display: inline-flex;
-  vertical-align: middle;
+/* "Banco do processo": seletor e botão na mesma linha, numa faixa logo abaixo dos bancos achados. */
+.salvar-consulta {
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+  padding: 0.75rem 0.85rem;
+}
+.salvar-consulta-linha {
+  align-items: flex-end;
+  display: flex;
+  gap: 0.6rem;
+}
+.salvar-consulta-linha .shiny-input-container {
+  flex: 1;
+  margin-bottom: 0;
+  min-width: 0;
+}
+.salvar-consulta-linha .control-label {
+  color: var(--ouro-escuro);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.35rem;
+  text-transform: uppercase;
+}
+.salvar-consulta-linha .selectize-input {
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  box-shadow: none;
+  font-size: 0.9rem;
+  min-height: 38px;
+  padding: 0.4rem 0.7rem;
+}
+.salvar-consulta-linha .btn {
+  flex: none;
+  min-height: 38px;
+  white-space: nowrap;
+}
+/* A lista de bancos: linhas com respiro, como o pickerInput do R (cabe uns dez bancos sem rolar a página). */
+.jur-selectize-bancos .selectize-dropdown-content {
+  max-height: 22rem;
+}
+.jur-selectize-bancos .option {
+  font-size: 0.9rem;
+  min-height: 2.3rem;
+  padding: 0.4rem 0.75rem;
+}
+/* O banco escolhido no selectize: o ícone antes do nome (vem em --icone, ver core/selo_banco.py). */
+.selectize-input .item-banco.com-icone::before {
+  background: var(--icone) center / contain no-repeat;
+  content: "";
+  display: inline-block;
+  height: 1.2rem;
+  margin-right: 0.45rem;
+  vertical-align: -0.3rem;
+  width: 1.2rem;
 }
 .selectize-input > input {
   vertical-align: middle;
@@ -845,6 +818,11 @@ shiny-data-frame tr[aria-selected="true"] .numero-cnj {
 .jur-selectize-dropdown .option.active {
   background: color-mix(in srgb, var(--cor-destaque) 10%, #fff) !important;
   color: var(--texto) !important;
+}
+.jur-selectize-dropdown .option.selected {
+  background: color-mix(in srgb, var(--cor-destaque) 16%, #fff) !important;
+  color: var(--cor-sidebar) !important;
+  font-weight: 600;
 }
 
 /* ---- Carregamento de cada tela (core/carregamento.py + custom.js) -------------------------- */

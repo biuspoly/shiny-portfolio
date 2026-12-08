@@ -38,18 +38,30 @@ pag_consulta <- function() {
     if (!is.na(banco)) updatePickerInput(session, "banco_consulta", selected = banco)
   })
 
+  # 1º passo: o navegador busca o DJEN (limitação do DJEN: só atende endereços no Brasil, e o servidor
+  # publicado fica fora do país; ver pages/Dados/djen_navegador.R). O botão fica desabilitado até a volta.
   observeEvent(input$consultar, {
     digitos <- gsub("\\D", "", input$cnj %||% "")
     if (nchar(digitos) != 20) {
       consulta(list(erro_entrada = "O número CNJ tem 20 dígitos (NNNNNNN-DD.AAAA.J.TR.OOOO). Confira e tente de novo."))
       return()
     }
+    shinyjs::disable("consultar")
+    shinyjs::js$buscarDjen(numero = digitos)
+  })
+
+  # 2º passo: com as comunicações do navegador (ou sem elas, se ele não conseguiu), o RJud consulta o DataJud.
+  observeEvent(input$djen_navegador, {
+    on.exit(shinyjs::enable("consultar"))
+    navegador <- input$djen_navegador
+    digitos <- gsub("\\D", "", navegador$numero %||% "")
+    req(nchar(digitos) == 20)
     # Número digitado que já está na carteira: o banco vem dela (para "Atualizar" não trocar o banco).
     banco <- dados()$processos$banco[match(formatar_cnj(digitos), dados()$processos$numero)]
     if (!is.na(banco)) updatePickerInput(session, "banco_consulta", selected = banco)
-    resultado <- withProgress(message = "Consultando o DataJud e o DJEN...", detail = "o DataJud às vezes leva até um minuto", value = 0.3, {
+    resultado <- withProgress(message = "Consultando o DataJud...", detail = "às vezes leva até um minuto", value = 0.3, {
       tryCatch(
-        consultar_processo(formatar_cnj(digitos)),
+        consultar_processo(formatar_cnj(digitos), navegador),
         error = function(e) list(erro_entrada = paste("A consulta falhou:", conditionMessage(e)))
       )
     })
@@ -177,8 +189,10 @@ pag_consulta <- function() {
     ),
     p(class = "nota-consulta",
       icon("circle-info"), " Usa o ", tags$code("RJud::acompanhar()"),
-      ": o DataJud dá o cadastro e os movimentos; o DJEN, as comunicações. ",
-      "O DataJud às vezes demora (até um minuto) ou limita os pedidos."),
+      ": o DataJud dá o cadastro e os movimentos; o DJEN, as comunicações. O DataJud às vezes demora (até um minuto).",
+      br(), tags$b("Limitação do DJEN:"), " a API dele só atende endereços no Brasil. O RJud funciona: rodando no Brasil,",
+      " ele busca as duas fontes sozinho. Como o servidor deste app fica fora do país, aqui as comunicações do DJEN",
+      " são buscadas pelo seu navegador."),
     uiOutput("resultado_consulta")
   )
 }

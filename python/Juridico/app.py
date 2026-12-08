@@ -29,6 +29,7 @@ from core.atualizacao import cartao_atualizacao  # noqa: E402
 from core.carregamento import com_carregamento  # noqa: E402
 from core.config import DIAS_TOLERANCIA_COLETA, NOME_APP  # noqa: E402
 from core.cores import BTN_CONFIRMAR, BTN_CONFIRMAR_HOVER, CREME, DESTAQUE, DOURADO, SIDEBAR_BG  # noqa: E402
+from core.djen_navegador import djen_navegador_ui  # noqa: E402
 from core.filtros import (  # noqa: E402
     atualizar_filtro_bancos,
     botao_limpar,
@@ -119,6 +120,8 @@ app_ui = ui.page_navbar(
         # Os gráficos (ECharts + a ponte que troca os "fmt:" pelos formatadores).
         ui.tags.script(src=forca_style("js/echarts.min.js")),
         ui.tags.script(src=forca_style("js/graficos.js")),
+        # A Consulta ao Vivo busca o DJEN pelo navegador (limitação do DJEN, que só atende no Brasil).
+        djen_navegador_ui(),
     ),
     navbar_options=ui.navbar_options(bg=SIDEBAR_BG, theme="dark"),
     # Flatly já compilado: o Shinylive não tem o libsass que o tema usaria na hora.

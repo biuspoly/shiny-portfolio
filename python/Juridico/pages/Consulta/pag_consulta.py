@@ -1,7 +1,7 @@
 from faicons import icon_svg
 from shiny import module, reactive, render, ui
 
-from core import dados, fontes, linha_tempo
+from core import dados, djen_navegador, fontes, linha_tempo
 from core.compat import NO_NAVEGADOR
 from core.filtros import OPCOES_SELECT, grupo
 from core.selo_banco import selo_banco
@@ -52,8 +52,11 @@ def pag_consulta_lateral() -> ui.Tag:
             class_="btn-confirmar-jur w-100",
         ),
         ui.p(
-            "As duas fontes são consultadas ao mesmo tempo; o DataJud às vezes limita as consultas e leva até "
-            "30 segundos. ",
+            "O DataJud às vezes limita as consultas e leva até 30 segundos. ",
+            ui.tags.b("Limitação do DJEN:"),
+            " a API dele só atende endereços no Brasil. O código funciona: rodando no Brasil, o servidor busca as "
+            "duas fontes. Como o servidor deste app fica fora do país, aqui as comunicações do DJEN são buscadas "
+            "pelo seu navegador. ",
             ui.popover(
                 ui.span(icon_svg("circle-info", a11y="deco"), " O que é guardado", class_="btn-link-jur"),
                 ui.markdown(O_QUE_E_GUARDADO),
@@ -84,29 +87,44 @@ def pag_consulta_server(input, output, session, base, versao, pedido):
 
     @ui.bind_task_button(button_id="consultar")
     @reactive.extended_task
-    async def tarefa(numero: str) -> fontes.Consulta:
-        return await fontes.consultar(numero)
+    async def tarefa(numero: str, djen_navegador: dict | None) -> fontes.Consulta:
+        return await fontes.consultar(numero, djen_navegador)
 
-    def _disparar(texto: str) -> None:
+    # 1º passo: o navegador busca o DJEN (limitação do DJEN: só atende endereços no Brasil, e o servidor
+    # publicado fica fora do país; ver core/djen_navegador.py). No Shinylive o Python já roda no navegador.
+    async def _disparar(texto: str) -> None:
         try:
             numero = fontes.validar_numero(texto)
         except ValueError as erro:
             ui.notification_show(str(erro), type="warning", duration=6)
             return
-        tarefa.invoke(numero)
+        if NO_NAVEGADOR:
+            tarefa.invoke(numero, None)
+            return
+        ui.update_task_button("consultar", state="busy")
+        await session.send_custom_message(
+            djen_navegador.MENSAGEM, {"numero": dados.so_digitos(numero), "resposta": session.ns("djen_navegador")}
+        )
+
+    # 2º passo: com as comunicações do navegador (ou sem elas, se ele não conseguiu), o servidor consulta o DataJud.
+    @reactive.effect
+    @reactive.event(input.djen_navegador)
+    def _com_djen_do_navegador():
+        resposta = input.djen_navegador()
+        tarefa.invoke(dados.formatar_cnj(resposta["numero"]), resposta)
 
     @reactive.effect
     @reactive.event(input.consultar)
-    def _consultar():
-        _disparar(input.numero())
+    async def _consultar():
+        await _disparar(input.numero())
 
     @reactive.effect
     @reactive.event(pedido)
-    def _pedido_da_carteira():
+    async def _pedido_da_carteira():
         # "Atualizar ao vivo" na tela Processos: traz o número e já consulta.
         numero, _vez = pedido()
         ui.update_text("numero", value=numero)
-        _disparar(numero)
+        await _disparar(numero)
 
     @reactive.calc
     def consulta() -> fontes.Consulta | None:

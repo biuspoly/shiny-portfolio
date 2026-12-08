@@ -3749,7 +3749,7 @@
       "checksum": "3b76bb97c1f0581cd2818591c03172b8"
     },
     "app.R": {
-      "checksum": "1430b6851d91b7b51fce29f8b2ef46de"
+      "checksum": "4b4474e9ad0e99a6dfe0d7ffe97cd434"
     },
     "Comercial/app.R": {
       "checksum": "61a413db2079159388eebc41d678b89b"
@@ -3950,7 +3950,7 @@
       "checksum": "bbb2d30821cef6975f267c540e96ab8f"
     },
     "Juridico/app.R": {
-      "checksum": "489fd45e18d902529595dc0e7aea3d75"
+      "checksum": "836e0d01ac3967dfa455cde03e344b84"
     },
     "Juridico/data/_atualizacoes.json": {
       "checksum": "7ecdc876fda41695d8fa2989cc5364a4"
@@ -3971,13 +3971,16 @@
       "checksum": "09162aed7cc47e9fb615f2261fb4833c"
     },
     "Juridico/pages/Consulta/pag_consulta.R": {
-      "checksum": "29bf3f03ef553d3c1b165869585bdf25"
+      "checksum": "24c726177d36012f00682d0e9a572b56"
     },
     "Juridico/pages/Dados/bancos.csv": {
       "checksum": "ef47fd2798967a41dae92ced4b8697d6"
     },
     "Juridico/pages/Dados/dados_juridico.R": {
-      "checksum": "490ac547abfb0a43364763abdc6d8c53"
+      "checksum": "df6dcd67af7931627497153bbea87919"
+    },
+    "Juridico/pages/Dados/djen_navegador.R": {
+      "checksum": "c90b15df39e2717c30f7368cc5375e96"
     },
     "Juridico/pages/Dados/funcoes_tela.R": {
       "checksum": "4f89e47869d7a96ee4179469668d3e21"

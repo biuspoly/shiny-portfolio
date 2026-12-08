@@ -79,6 +79,7 @@ class Consulta:
     erro_djen: str | None = None
     segundos_datajud: float = 0.0
     segundos_djen: float = 0.0
+    djen_pelo_navegador: bool = False  # as comunicações vieram pelo navegador (core/djen_navegador.py)
 
 
 def sigla_por_numero(numero: str) -> str | None:
@@ -226,6 +227,11 @@ async def djen(numero: str, paginas: int = 2) -> tuple[list[dict], list[str]]:
         itens.extend(da_pagina)
         if len(da_pagina) < 100:
             break
+    return comunicacoes_de_itens(itens)
+
+
+def comunicacoes_de_itens(itens: list[dict]) -> tuple[list[dict], list[str]]:
+    """Os itens do DJEN (buscados aqui ou pelo navegador, core/djen_navegador.py) como comunicações e bancos."""
     comunicacoes = []
     for item in itens:
         comunicacoes.append(
@@ -253,9 +259,26 @@ def _dia(texto) -> date | None:
         return None
 
 
-async def consultar(numero: str) -> Consulta:
-    """As duas fontes ao mesmo tempo; o erro de uma não derruba a outra."""
+def _djen_do_navegador(resposta: dict | None) -> list[dict] | None:
+    """Os itens que o navegador buscou no DJEN; None quando ele não conseguiu (aí o servidor tenta)."""
+    if not resposta or not resposta.get("ok"):
+        return None
+    try:
+        itens = json.loads(resposta.get("itens") or "[]")
+    except ValueError:
+        return None
+    return itens if isinstance(itens, list) else None
+
+
+async def consultar(numero: str, djen_navegador: dict | None = None) -> Consulta:
+    """As duas fontes ao mesmo tempo; o erro de uma não derruba a outra.
+
+    `djen_navegador`: as comunicações que o navegador de quem consulta buscou no DJEN. Com elas, o servidor
+    só consulta o DataJud. É por uma limitação do DJEN, que só atende endereços no Brasil (o servidor
+    publicado fica fora do país); sem elas, o servidor tenta o DJEN, como sempre.
+    """
     consulta = Consulta(numero=numero, tribunal=sigla_por_numero(numero) or "")
+    itens_navegador = _djen_do_navegador(djen_navegador)
 
     async def _datajud():
         inicio = time.perf_counter()
@@ -266,11 +289,21 @@ async def consultar(numero: str) -> Consulta:
         consulta.segundos_datajud = time.perf_counter() - inicio
 
     async def _djen():
+        if itens_navegador is not None:
+            consulta.comunicacoes, consulta.bancos = comunicacoes_de_itens(itens_navegador)
+            consulta.segundos_djen = float((djen_navegador or {}).get("segundos") or 0)
+            consulta.djen_pelo_navegador = True
+            return
         inicio = time.perf_counter()
         try:
             consulta.comunicacoes, consulta.bancos = await djen(numero)
         except ErroFonte as erro:
-            consulta.erro_djen = str(erro)
+            consulta.erro_djen = (
+                "limitação do DJEN: a API só atende endereços no Brasil e recusou o pedido (HTTP 403). "
+                "O código funciona; faltou um ponto de saída no Brasil."
+                if "HTTP 403" in str(erro)
+                else str(erro)
+            )
         consulta.segundos_djen = time.perf_counter() - inicio
 
     await asyncio.gather(_datajud(), _djen())

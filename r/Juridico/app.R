@@ -44,6 +44,7 @@ tem_rjud <- nzchar(system.file(package = "RJud"))
 
 source(glue("{diretorio}pages/Dados/dados_juridico.R"), local = TRUE, encoding = "UTF-8")
 source(glue("{diretorio}pages/Dados/funcoes_tela.R"), local = TRUE, encoding = "UTF-8")
+source(glue("{diretorio}pages/Dados/djen_navegador.R"), local = TRUE, encoding = "UTF-8")
 
 
 # Tema --------------------------------------------------------------------
@@ -90,6 +91,8 @@ juridico_ui <- dashboardPage(
   ),
   body = dashboardBody(
     includeCSS(glue("{diretorio}www/style_geral.css")),
+    # shinyjs: a Consulta ao Vivo busca o DJEN pelo navegador (limitação do DJEN, que só atende no Brasil).
+    djen_navegador_ui(),
     div(
       class = "conteudo-jur",
       tabItems(

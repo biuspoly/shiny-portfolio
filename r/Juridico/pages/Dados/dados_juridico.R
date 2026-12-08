@@ -227,13 +227,18 @@ ler_dados <- function() {
 
 # Consulta ao vivo (RJud) --------------------------------------------------------------------------------
 
-consultar_processo <- function(numero) {
+# `djen_navegador`: as comunicações que o navegador buscou (pages/Dados/djen_navegador.R). Com elas, o
+# RJud consulta só o DataJud; sem elas, o RJud consulta as duas fontes, como sempre. O RJud funciona: o
+# desvio é por uma limitação do DJEN, que só atende endereços no Brasil (o app publicado roda fora do país).
+consultar_processo <- function(numero, djen_navegador = NULL) {
   inicio <- Sys.time()
   avisos <- character(0)
+  com_navegador <- djen_do_navegador(djen_navegador)
+  fontes <- if (is.null(com_navegador)) c("datajud", "djen") else "datajud"
   # O DJEN avisa (warning) quando não responde 200; o DataJud para com erro. O acompanhar() guarda os
   # erros em $erros; os avisos são recolhidos aqui para virar mensagem na tela.
   p <- withCallingHandlers(
-    RJud::acompanhar(numero),
+    RJud::acompanhar(numero, fontes = fontes),
     warning = function(w) {
       avisos <<- c(avisos, conditionMessage(w))
       invokeRestart("muffleWarning")
@@ -242,7 +247,7 @@ consultar_processo <- function(numero) {
   erros <- as.list(p$erros)
   avisos_djen <- avisos[grepl("DJEN", avisos)]
   if (length(avisos_djen) && is.null(erros$djen)) erros$djen <- paste(avisos_djen, collapse = " ")
-  com <- as.data.frame(p$comunicacoes)
+  com <- if (is.null(com_navegador)) as.data.frame(p$comunicacoes) else com_navegador
   # O banco (ou os bancos) do processo, reconhecido no texto das comunicações antes de ele ser descartado.
   bancos <- if (nrow(com) && "texto" %in% names(com)) identificar_bancos(com$texto) else character(0)
   # Só metadados: o texto, os advogados, o link e o hash do DJEN não passam daqui.
@@ -252,7 +257,8 @@ consultar_processo <- function(numero) {
   if ("orgao_julgador" %in% names(dados)) dados$orgao_julgador <- sem_magistrado(dados$orgao_julgador)
   list(
     numero = p$numero, dados = dados, movimentos = as.data.frame(p$movimentos),
-    comunicacoes = com, bancos = bancos, erros = erros, segundos = as.numeric(Sys.time() - inicio, units = "secs")
+    comunicacoes = com, bancos = bancos, erros = erros, segundos = as.numeric(Sys.time() - inicio, units = "secs"),
+    djen_pelo_navegador = !is.null(com_navegador)
   )
 }
 
@@ -365,6 +371,11 @@ mensagem_amigavel <- function(fonte, erro) {
   nome <- c(datajud = "DataJud", djen = "DJEN")[[fonte]] %||% fonte
   if (grepl("429", erro)) {
     sprintf("O %s limitou as consultas agora (HTTP 429, excesso de pedidos). Espere uns segundos e consulte de novo.", nome)
+  } else if (fonte == "djen" && grepl("403", erro)) {
+    # Só chega aqui quando o navegador também não conseguiu (por exemplo, quem consulta está fora do Brasil).
+    paste("Limitação do DJEN: a API de comunicações só atende endereços no Brasil e recusou o pedido (HTTP 403).",
+          "O RJud funciona; o que faltou foi um ponto de saída no Brasil. O cadastro e os movimentos (DataJud)",
+          "vieram normalmente.")
   } else if (grepl("HTTP 5\\d\\d", erro)) {
     sprintf("O %s está instável (erro do servidor dele). Tente de novo em instantes.", nome)
   } else if (grepl("timeout|timed out|resolve|connect", erro, ignore.case = TRUE)) {

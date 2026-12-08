@@ -159,17 +159,21 @@ BUSCAS_BANCOS <- setNames(
   CATALOGO_BANCOS$nome
 )
 
-# Os bancos do catálogo que aparecem nos textos (o texto das comunicações do DJEN), do mais citado ao
-# menos; cada banco conta no máximo 3 vezes por texto. O texto é lido aqui e descartado: só o nome do
-# banco segue adiante. A mesma regra do app em Python (core/bancos.py), que também lê os destinatários.
-identificar_bancos <- function(textos) {
-  textos <- normalizar_texto_banco(textos)
-  textos <- textos[nzchar(textos)]
-  if (!length(textos)) return(character(0))
-  pontos <- vapply(BUSCAS_BANCOS, function(busca) {
-    vezes <- lengths(regmatches(textos, gregexpr(busca, textos, perl = TRUE)))
-    sum(pmin(vezes, 3L))
-  }, numeric(1))
+# Os bancos de um processo, do mais provável ao menos, pelas comunicações do DJEN. A mesma regra do app
+# em Python (core/bancos.py): as partes (os destinatários) pesam mais que o texto, porque no texto um
+# banco também aparece sem ser parte (o depósito judicial "na Caixa Econômica Federal", por exemplo).
+# Cada parte em que o banco aparece vale 10; cada texto, até 3. Partes e texto são lidos aqui e
+# descartados: só o nome do banco do catálogo segue adiante.
+identificar_bancos <- function(textos, partes = character(0)) {
+  pontos_em <- function(x, peso, teto) {
+    x <- normalizar_texto_banco(x)
+    x <- x[nzchar(x)]
+    vapply(BUSCAS_BANCOS, function(busca) {
+      if (!length(x)) return(0)
+      peso * sum(pmin(lengths(regmatches(x, gregexpr(busca, x, perl = TRUE))), teto))
+    }, numeric(1))
+  }
+  pontos <- pontos_em(partes, 10, 1L) + pontos_em(textos, 1, 3L)
   pontos <- pontos[pontos > 0]
   names(pontos)[order(-pontos, match(names(pontos), CATALOGO_BANCOS$nome))]
 }
@@ -248,8 +252,10 @@ consultar_processo <- function(numero, djen_navegador = NULL) {
   avisos_djen <- avisos[grepl("DJEN", avisos)]
   if (length(avisos_djen) && is.null(erros$djen)) erros$djen <- paste(avisos_djen, collapse = " ")
   com <- if (is.null(com_navegador)) as.data.frame(p$comunicacoes) else com_navegador
-  # O banco (ou os bancos) do processo, reconhecido no texto das comunicações antes de ele ser descartado.
-  bancos <- if (nrow(com) && "texto" %in% names(com)) identificar_bancos(com$texto) else character(0)
+  # O banco (ou os bancos) do processo, reconhecido nas partes e no texto das comunicações antes de serem
+  # descartados. As partes só vêm pelo navegador: a RJud não devolve os destinatários, e aí vale só o texto.
+  partes <- if ("partes" %in% names(com)) unlist(strsplit(com$partes[!is.na(com$partes)], "\n", fixed = TRUE)) else character(0)
+  bancos <- if (nrow(com) && "texto" %in% names(com)) identificar_bancos(com$texto, partes) else character(0)
   # Só metadados: o texto, os advogados, o link e o hash do DJEN não passam daqui.
   com <- if (nrow(com)) com[, intersect(CAMPOS_DJEN, names(com)), drop = FALSE] else data.frame()
   if ("orgao" %in% names(com)) com$orgao <- sem_magistrado(com$orgao)

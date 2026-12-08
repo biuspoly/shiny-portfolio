@@ -32,7 +32,9 @@ shinyjs.buscarDjen = async function(params) {
       documento: primeiro(item, ["tipoDocumento"]),
       classe: primeiro(item, ["nomeClasse"]),
       orgao: primeiro(item, ["nomeOrgao", "nome_orgao"]),
-      texto: primeiro(item, ["texto"])  // só para reconhecer o banco; o servidor o descarta
+      texto: primeiro(item, ["texto"]),  // só para reconhecer o banco; o servidor o descarta
+      // As partes intimadas (um nome por linha), também só para reconhecer o banco e descartadas.
+      partes: (item.destinatarios || []).map(function (d) { return d && d.nome; }).filter(Boolean).join("\n")
     };
   }
 

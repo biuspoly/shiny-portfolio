@@ -25,11 +25,17 @@ def parados(processos: pl.DataFrame) -> pl.DataFrame:
     return processos.filter(pl.col("dias_sem_movimento") >= dados.DIAS_PARADO)
 
 
+def bancos_do_recorte(processos: pl.DataFrame) -> list[str]:
+    """Os bancos da coleta e os outros que o recorte tem (salvos pela Consulta ao Vivo)."""
+    presentes = {b for lista in processos["bancos"].drop_nulls().to_list() for b in lista.split(", ") if b}
+    return dados.BANCOS + sorted(presentes - set(dados.BANCOS), key=str.casefold)
+
+
 def resumo_por_banco(recorte: Recorte) -> list[dict]:
     """Processos, comunicações e parados de cada banco (o processo com dois bancos conta nos dois)."""
     saida = []
-    for banco in dados.BANCOS:
-        do_banco = recorte.processos.filter(pl.col("bancos").str.contains(banco, literal=True))
+    for banco in bancos_do_recorte(recorte.processos):
+        do_banco = recorte.processos.filter(pl.col("bancos").str.split(", ").list.contains(banco))
         saida.append(
             {
                 "banco": banco,
@@ -48,7 +54,8 @@ def series_por_dia(comunicacoes: pl.DataFrame, inicio: date, fim: date) -> tuple
         for linha in comunicacoes.group_by("banco", "data").len().iter_rows(named=True)
     }
     presentes = set(comunicacoes["banco"].to_list())
-    series = {b: [contagem.get((b, d), 0) for d in dias] for b in dados.BANCOS if b in presentes}
+    ordem = dados.BANCOS + sorted(presentes - set(dados.BANCOS), key=str.casefold)
+    series = {b: [contagem.get((b, d), 0) for d in dias] for b in ordem if b in presentes}
     return [d.strftime("%d/%m") for d in dias], series
 
 

@@ -8,6 +8,7 @@ from core import dados, graficos
 from core.filtros import grupo
 from core.largura_tabela import ColunaLargura, gerar_css_larguras
 from pages.Visao_Geral.Dados.dados_visao_geral import (
+    bancos_do_recorte,
     mais_parados,
     parados,
     recortar,
@@ -172,14 +173,15 @@ def pag_visao_geral_server(input, output, session, base, bancos, tribunais, limp
         if not r.comunicacoes.height:
             return graficos.vazio()
         dias, series = series_por_dia(r.comunicacoes, *periodo())
-        return graficos.renderizar(graficos.barras_empilhadas_por_dia(dias, series, dados.CORES_BANCO), "300px")
+        cores = dados.cores_dos_bancos(list(series))
+        return graficos.renderizar(graficos.barras_empilhadas_por_dia(dias, series, cores), "300px")
 
     @render.ui
     def graf_mapa():
         r = recorte()
         if not r.processos.height:
             return graficos.vazio()
-        bancos_vistos = [b for b in dados.BANCOS if not bancos() or b in bancos()]
+        bancos_vistos = [b for b in bancos_do_recorte(r.processos) if not bancos() or b in bancos()]
         tribunais_vistos = [t for t in dados.TRIBUNAIS if not tribunais() or t in tribunais()]
         return graficos.renderizar(
             graficos.mapa_calor(bancos_vistos, tribunais_vistos, valores_mapa(r.processos)), "300px"

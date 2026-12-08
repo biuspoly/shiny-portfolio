@@ -528,6 +528,47 @@ shiny-data-frame .selo-banco {
   height: 1.3rem;
   width: 1.3rem;
 }
+.selo-banco.selo-banco-m {
+  height: 2.2rem;
+  width: 2.2rem;
+}
+/* Consulta ao Vivo: os bancos reconhecidos nas comunicações do DJEN e o "Banco do processo". */
+.bancos-achados {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  margin-bottom: 0.6rem;
+}
+.bancos-achados-titulo {
+  color: var(--cor-destaque);
+  font-size: 0.72rem;
+  font-variant: small-caps;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: lowercase;
+}
+.opcao-banco {
+  align-items: center;
+  display: flex;
+  gap: 0.45rem;
+}
+.opcao-banco .selo-banco {
+  height: 1.3rem;
+  width: 1.3rem;
+}
+.selectize-input .opcao-banco {
+  display: inline-flex;
+  vertical-align: middle;
+}
+.selectize-input > input {
+  vertical-align: middle;
+}
+.jur-selectize-dropdown .optgroup-header {
+  color: var(--cor-destaque);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
 .numero-cnj {
   color: var(--cor-sidebar);
   font-family: "SFMono-Regular", Consolas, monospace;

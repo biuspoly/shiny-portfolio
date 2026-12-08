@@ -1,6 +1,6 @@
 """Gráficos em ECharts: as opções saem daqui em JSON e o www/js/graficos.js desenha.
 
-Marcas finas, grade discreta e um eixo só; a cor de cada banco é fixa (dados.CORES_BANCO).
+Marcas finas, grade discreta e um eixo só; a cor de cada banco é fixa (dados.cores_dos_bancos).
 """
 
 from __future__ import annotations

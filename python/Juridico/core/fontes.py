@@ -20,6 +20,7 @@ import urllib.request
 from dataclasses import dataclass, field
 from datetime import date
 
+from core.bancos import identificar
 from core.compat import NO_NAVEGADOR
 from core.dados import formatar_cnj, normalizar_classe, sem_magistrado, so_digitos
 
@@ -73,6 +74,7 @@ class Consulta:
     dados: dict = field(default_factory=dict)
     movimentos: list[dict] = field(default_factory=list)
     comunicacoes: list[dict] = field(default_factory=list)
+    bancos: list[str] = field(default_factory=list)  # do catálogo, achados nas partes e no texto do DJEN
     erro_datajud: str | None = None
     erro_djen: str | None = None
     segundos_datajud: float = 0.0
@@ -210,8 +212,12 @@ async def datajud(numero: str) -> tuple[dict, list[dict]]:
     return dados, movimentos
 
 
-async def djen(numero: str, paginas: int = 2) -> list[dict]:
-    """Comunicações do processo no DJEN, só com os campos de metadado."""
+async def djen(numero: str, paginas: int = 2) -> tuple[list[dict], list[str]]:
+    """Comunicações do processo no DJEN, só com os campos de metadado, e os bancos que são parte nele.
+
+    Os bancos saem dos destinatários e do texto das comunicações (core.bancos.identificar): os dois
+    são lidos aqui e descartados, só o nome do banco do catálogo segue adiante.
+    """
     itens = []
     for pagina in range(1, paginas + 1):
         parametros = {"pagina": pagina, "itensPorPagina": 100, "numeroProcesso": so_digitos(numero)}
@@ -233,7 +239,11 @@ async def djen(numero: str, paginas: int = 2) -> list[dict]:
                 "orgao": sem_magistrado(item.get("nomeOrgao") or item.get("nome_orgao") or ""),
             }
         )
-    return sorted([c for c in comunicacoes if c["data"]], key=lambda c: c["data"], reverse=True)
+    partes = [
+        str(d.get("nome") or "") for item in itens for d in (item.get("destinatarios") or []) if isinstance(d, dict)
+    ]
+    bancos = identificar(partes, [str(item.get("texto") or "") for item in itens])
+    return sorted([c for c in comunicacoes if c["data"]], key=lambda c: c["data"], reverse=True), bancos
 
 
 def _dia(texto) -> date | None:
@@ -258,7 +268,7 @@ async def consultar(numero: str) -> Consulta:
     async def _djen():
         inicio = time.perf_counter()
         try:
-            consulta.comunicacoes = await djen(numero)
+            consulta.comunicacoes, consulta.bancos = await djen(numero)
         except ErroFonte as erro:
             consulta.erro_djen = str(erro)
         consulta.segundos_djen = time.perf_counter() - inicio

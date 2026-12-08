@@ -5,7 +5,14 @@ from core import dados, fontes, linha_tempo
 from core.compat import NO_NAVEGADOR
 from core.filtros import OPCOES_SELECT, grupo
 from core.selo_banco import selo_banco
-from pages.Consulta.Dados.dados_consulta import O_QUE_E_GUARDADO, banco_na_carteira, resumo
+from pages.Consulta.Dados.dados_consulta import (
+    O_QUE_E_GUARDADO,
+    banco_na_carteira,
+    banco_sugerido,
+    escolhas_banco,
+    render_opcao_banco,
+    resumo,
+)
 
 TEMA_FICHA = ui.value_box_theme(bg="#fff", fg="#2b2523")
 
@@ -130,6 +137,20 @@ def pag_consulta_server(input, output, session, base, versao, pedido):
             class_="campo-ficha",
         )
 
+    def _bancos_achados(c: fontes.Consulta) -> ui.Tag | None:
+        """Os bancos reconhecidos nas comunicações do DJEN, cada um com o seu ícone."""
+        if c.erro_djen:
+            return None
+        if not c.bancos:
+            if not c.comunicacoes:
+                return None
+            return ui.p("Nenhum banco do catálogo nas comunicações do DJEN.", class_="text-muted small mb-0")
+        return ui.div(
+            ui.span("Bancos nas comunicações", class_="bancos-achados-titulo"),
+            *[selo_banco(b, com_nome=True) for b in c.bancos],
+            class_="bancos-achados",
+        )
+
     def _salvar_na_carteira(c: fontes.Consulta) -> ui.Tag | None:
         if c.erro_datajud and c.erro_djen:
             return None
@@ -142,7 +163,16 @@ def pag_consulta_server(input, output, session, base, versao, pedido):
         return ui.card_footer(
             ui.layout_columns(
                 ui.input_selectize(
-                    "banco_salvar", "Banco do processo", dados.BANCOS, selected=banco or dados.BANCOS[0], width="100%"
+                    "banco_salvar",
+                    "Banco do processo",
+                    escolhas_banco(base(), c),
+                    selected=banco_sugerido(base(), c) or dados.BANCOS[0],
+                    options={
+                        "dropdownParent": "body",
+                        "dropdownClass": "jur-selectize-dropdown",
+                        "render": ui.js_eval(render_opcao_banco()),
+                    },
+                    width="100%",
                 ),
                 ui.input_action_button(
                     "salvar",
@@ -187,12 +217,13 @@ def pag_consulta_server(input, output, session, base, versao, pedido):
         c = consulta()
         r = resumo(c)
         banco = banco_na_carteira(base(), c.numero)
+        sugerido = banco_sugerido(base(), c)
         eventos = dados.linha_do_tempo_consulta(c)
         return ui.layout_columns(
             ui.card(
                 ui.card_header(
                     ui.div(
-                        selo_banco(banco) if banco else None,
+                        selo_banco(sugerido, tamanho="selo-banco-m") if sugerido else None,
                         ui.tags.strong(c.numero, class_="numero-cnj"),
                         class_="ficha-numero",
                     ),
@@ -203,6 +234,7 @@ def pag_consulta_server(input, output, session, base, versao, pedido):
                     ),
                     class_="cabecalho-ficha",
                 ),
+                _bancos_achados(c),
                 ui.layout_columns(
                     _situacao_fonte("DataJud", c.erro_datajud, c.segundos_datajud, len(c.movimentos), "movimentos"),
                     _situacao_fonte("DJEN", c.erro_djen, c.segundos_djen, len(c.comunicacoes), "comunicações"),

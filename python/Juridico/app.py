@@ -29,7 +29,13 @@ from core.atualizacao import cartao_atualizacao  # noqa: E402
 from core.carregamento import com_carregamento  # noqa: E402
 from core.config import DIAS_TOLERANCIA_COLETA, NOME_APP  # noqa: E402
 from core.cores import BTN_CONFIRMAR, BTN_CONFIRMAR_HOVER, CREME, DESTAQUE, DOURADO, SIDEBAR_BG  # noqa: E402
-from core.filtros import botao_limpar, filtro_bancos, filtro_tribunais, limpar_bancos_tribunais  # noqa: E402
+from core.filtros import (  # noqa: E402
+    atualizar_filtro_bancos,
+    botao_limpar,
+    filtro_bancos,
+    filtro_tribunais,
+    limpar_bancos_tribunais,
+)
 from core.forca_style import forca_style  # noqa: E402
 from pages.Coletas import pag_coletas_server, pag_coletas_ui  # noqa: E402
 from pages.Consulta import pag_consulta_lateral, pag_consulta_server, pag_consulta_ui  # noqa: E402
@@ -135,6 +141,17 @@ def server(input, output, session):
     @reactive.calc
     def bancos() -> list[str]:
         return list(input.bancos() or [])
+
+    # O filtro de bancos ganha os bancos de fora da coleta que a Consulta ao Vivo salvou na carteira.
+    lista_bancos = reactive.value(list(dados.BANCOS))
+
+    @reactive.effect
+    def _bancos_da_carteira():
+        nomes = dados.bancos_da_base(base())
+        if nomes != lista_bancos():
+            lista_bancos.set(nomes)
+            with reactive.isolate():
+                atualizar_filtro_bancos(nomes, bancos())
 
     @reactive.calc
     def tribunais() -> list[str]:

@@ -19,10 +19,18 @@ def grupo(titulo: str, *conteudo) -> ui.Tag:
     return ui.div(ui.div(titulo, class_="lateral-grupo-titulo"), *conteudo, class_="lateral-grupo")
 
 
+def escolhas_bancos(nomes: list[str]) -> dict:
+    return {banco: ui.span(selo_banco(banco), ui.span(banco)) for banco in nomes}
+
+
 def filtro_bancos() -> ui.Tag:
-    # Nenhum marcado = todos, como o "Todos" dos selectize das irmãs.
-    escolhas = {banco: ui.span(selo_banco(banco), ui.span(banco)) for banco in dados.BANCOS}
-    return grupo("Bancos", ui.input_checkbox_group("bancos", None, escolhas, width="100%"))
+    # Nenhum marcado = todos, como o "Todos" dos selectize das irmãs. Começa com os bancos da coleta;
+    # o servidor junta os que entraram pela Consulta ao Vivo (atualizar_filtro_bancos).
+    return grupo("Bancos", ui.input_checkbox_group("bancos", None, escolhas_bancos(dados.BANCOS), width="100%"))
+
+
+def atualizar_filtro_bancos(nomes: list[str], marcados: list[str]) -> None:
+    ui.update_checkbox_group("bancos", choices=escolhas_bancos(nomes), selected=[b for b in marcados if b in nomes])
 
 
 def filtro_tribunais() -> ui.Tag:

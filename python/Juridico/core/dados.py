@@ -18,6 +18,7 @@ from pathlib import Path
 
 import polars as pl
 
+from core import bancos as catalogo
 from core import config, cores
 from core.compat import gravar_parquet, ler_parquet
 
@@ -25,7 +26,7 @@ from core.compat import gravar_parquet, ler_parquet
 PASTA = Path(os.environ.get("JURIDICO_DADOS") or Path(__file__).resolve().parent.parent / "data")
 FUSO = timezone(timedelta(hours=-3))  # Nordeste: sem horário de verão
 
-BANCOS = list(cores.BANCOS)
+BANCOS = list(cores.BANCOS)  # os que a coleta acompanha
 CORES_BANCO = {banco: cor for banco, (cor, _sigla) in cores.BANCOS.items()}
 TRIBUNAIS = list(config.TRIBUNAIS)
 UF_TRIBUNAL = config.TRIBUNAIS
@@ -249,6 +250,19 @@ def data_hora_br(texto: str | None) -> str:
         return datetime.fromisoformat(texto[:19]).strftime("%d/%m/%Y %H:%M")
     except ValueError:
         return texto
+
+
+# Bancos -----------------------------------------------------------------------------------------
+
+
+def bancos_da_base(base: Base) -> list[str]:
+    """Os bancos da coleta e, depois deles, os que entraram na carteira pela Consulta ao Vivo."""
+    presentes = {b for lista in base.processos["bancos"].drop_nulls().to_list() for b in lista.split(", ") if b}
+    return BANCOS + sorted(presentes - set(BANCOS), key=str.casefold)
+
+
+def cores_dos_bancos(nomes: list[str]) -> dict[str, str]:
+    return {banco: catalogo.cor(banco) for banco in nomes}
 
 
 # Filtros ----------------------------------------------------------------------------------------

@@ -11,8 +11,11 @@ quando não aceita, a tela avisa e segue com o que já está na carteira.
 from __future__ import annotations
 
 import asyncio
+import base64
+import binascii
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -26,10 +29,16 @@ from core.dados import formatar_cnj, normalizar_classe, sem_magistrado, so_digit
 
 DATAJUD_URL = os.environ.get("DATAJUD_BASE_URL", "https://api-publica.datajud.cnj.jus.br")
 DJEN_URL = os.environ.get("DJEN_BASE_URL", "https://comunicaapi.pje.jus.br/api/v1/comunicacao")
-# Chave pública da API do DataJud, divulgada pelo CNJ na wiki (a mesma para todos).
-DATAJUD_CHAVE = os.environ.get("DATAJUD_APIKEY", "cDZHYzlZa0JadVREZDJCendQbXY6SkJlTzNjLV9TRENyQk1RdnFKZGRQdw==")
+# Chave pública da API do DataJud, divulgada pelo CNJ na wiki (a mesma para todos). O CNJ a troca de tempos
+# em tempos: quando o DataJud recusa (HTTP 401), a vigente é lida na wiki, como faz o RJud.
+DATAJUD_CHAVE = os.environ.get("DATAJUD_APIKEY", "TXpyMllLSUJIOW84aDU4bldtY2M6ZnQxaTN0WkxRcENaanQzWU9aRGw2dw==")
+DATAJUD_WIKI_URL = os.environ.get("DATAJUD_WIKI_URL", "https://datajud-wiki.cnj.jus.br/api-publica/acesso")
+WIKI_RELIDA_DEPOIS_DE = 600  # segundos: com muita consulta recusada, a wiki é lida no máximo 1 vez por intervalo
 TENTATIVAS = 3
 TEMPO_LIMITE = 40
+
+# A chave em uso vale para o processo inteiro (todas as sessões) até o app reiniciar.
+_CHAVE = {"em_uso": DATAJUD_CHAVE, "da_wiki": None, "wiki_lida_em": None, "erro_da_wiki": None}
 
 # Código do tribunal no número CNJ (segmento 8 = Justiça Estadual) -> sigla.
 ESTADUAIS = {
@@ -64,7 +73,9 @@ ESTADUAIS = {
 
 
 class ErroFonte(Exception):
-    pass
+    def __init__(self, mensagem: str, codigo_http: int | None = None):
+        super().__init__(mensagem)
+        self.codigo_http = codigo_http
 
 
 @dataclass
@@ -126,7 +137,7 @@ def _requisitar_servidor(url: str, corpo: dict | None, cabecalhos: dict) -> dict
             if erro.code in (429, 500, 502, 503, 504) and tentativa < TENTATIVAS:
                 time.sleep(min(2**tentativa, 10))
                 continue
-            raise ErroFonte(_mensagem_http(erro.code)) from None
+            raise ErroFonte(_mensagem_http(erro.code), erro.code) from None
         except (urllib.error.URLError, TimeoutError) as erro:
             if tentativa < TENTATIVAS:
                 time.sleep(2)
@@ -155,7 +166,7 @@ async def _requisitar_navegador(url: str, corpo: dict | None, cabecalhos: dict) 
         if resposta.status in (429, 500, 502, 503, 504) and tentativa < TENTATIVAS:
             await asyncio.sleep(min(2**tentativa, 10))
             continue
-        raise ErroFonte(_mensagem_http(resposta.status))
+        raise ErroFonte(_mensagem_http(resposta.status), resposta.status)
     raise ErroFonte("sem resposta")
 
 
@@ -164,6 +175,81 @@ async def _requisitar(url: str, corpo: dict | None = None, cabecalhos: dict | No
     if NO_NAVEGADOR:
         return await _requisitar_navegador(url, corpo, cabecalhos)
     return await asyncio.to_thread(_requisitar_servidor, url, corpo, cabecalhos)
+
+
+def _baixar_pagina_servidor(url: str) -> str:
+    pedido = urllib.request.Request(url, headers={"User-Agent": "portfolio-juridico (leitura da chave pública)"})
+    try:
+        with urllib.request.urlopen(pedido, timeout=TEMPO_LIMITE) as resposta:
+            return resposta.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as erro:
+        raise ErroFonte(f"a wiki do CNJ respondeu HTTP {erro.code}", erro.code) from None
+    except (urllib.error.URLError, TimeoutError) as erro:
+        raise ErroFonte(f"a wiki do CNJ não respondeu ({getattr(erro, 'reason', erro)})") from None
+
+
+async def _baixar_pagina_navegador(url: str) -> str:
+    from pyodide.http import pyfetch
+
+    try:
+        resposta = await pyfetch(url)
+    except Exception:
+        raise ErroFonte("o navegador bloqueou a leitura da wiki do CNJ (CORS)") from None
+    if resposta.status != 200:
+        raise ErroFonte(f"a wiki do CNJ respondeu HTTP {resposta.status}", resposta.status)
+    return await resposta.string()
+
+
+async def _baixar_pagina(url: str) -> str:
+    if NO_NAVEGADOR:
+        return await _baixar_pagina_navegador(url)
+    return await asyncio.to_thread(_baixar_pagina_servidor, url)
+
+
+# A chave é base64 de "usuario:segredo"; o que não tiver esse formato não é chave.
+def chave_tem_formato(chave: str) -> bool:
+    if not re.fullmatch(r"[A-Za-z0-9+/]{20,}={0,2}", chave or ""):
+        return False
+    try:
+        decodificada = base64.b64decode(chave, validate=True).decode("utf-8", errors="replace")
+    except (binascii.Error, ValueError):
+        return False
+    return ":" in decodificada
+
+
+def chave_da_pagina(html: str) -> str:
+    """A chave da página da wiki: vem depois de "APIKey atual", como "Authorization: APIKey <chave>".
+
+    O exemplo "APIKey [Chave Pública]" que aparece antes não passa no formato.
+    """
+    texto = re.sub(r"<[^>]*>", " ", html).replace("&quot;", '"')
+    posicao_atual = texto.lower().find("apikey atual")
+    if posicao_atual >= 0:
+        texto = texto[posicao_atual:]
+    for achado in re.finditer(r"APIKey\s+([A-Za-z0-9+/]{20,}={0,2})", texto):
+        if chave_tem_formato(achado.group(1)):
+            return achado.group(1)
+    raise ErroFonte(f"não achei a chave na página da wiki do CNJ ({DATAJUD_WIKI_URL})")
+
+
+async def _chave_nova_da_wiki(chave_recusada: str) -> str | None:
+    """Chamada quando o DataJud recusa a chave: a da wiki, ou None se não deu ou se é a mesma recusada.
+
+    A wiki é lida no máximo uma vez a cada WIKI_RELIDA_DEPOIS_DE segundos.
+    """
+    lida_em = _CHAVE["wiki_lida_em"]
+    if lida_em is None or time.monotonic() - lida_em > WIKI_RELIDA_DEPOIS_DE:
+        _CHAVE["wiki_lida_em"] = time.monotonic()
+        _CHAVE["da_wiki"] = None
+        _CHAVE["erro_da_wiki"] = None
+        try:
+            _CHAVE["da_wiki"] = chave_da_pagina(await _baixar_pagina(DATAJUD_WIKI_URL))
+        except ErroFonte as erro:
+            _CHAVE["erro_da_wiki"] = str(erro)
+    chave_da_wiki = _CHAVE["da_wiki"]
+    if chave_da_wiki is None or chave_da_wiki == chave_recusada:
+        return None
+    return chave_da_wiki
 
 
 def _mensagem_http(codigo: int) -> str:
@@ -182,7 +268,19 @@ async def datajud(numero: str) -> tuple[dict, list[dict]]:
     sigla = sigla_por_numero(numero)
     url = f"{DATAJUD_URL}/api_publica_{sigla.lower()}/_search"
     corpo = {"size": 100, "query": {"match": {"numeroProcesso": so_digitos(numero)}}}
-    json_ = await _requisitar(url, corpo, {"Authorization": f"APIKey {DATAJUD_CHAVE}"})
+    chave_em_uso = _CHAVE["em_uso"]
+    try:
+        json_ = await _requisitar(url, corpo, {"Authorization": f"APIKey {chave_em_uso}"})
+    except ErroFonte as erro:
+        if erro.codigo_http != 401:
+            raise
+        # O CNJ trocou a chave: tenta de novo com a vigente na wiki.
+        chave_nova = await _chave_nova_da_wiki(chave_em_uso)
+        if chave_nova is None:
+            motivo = _CHAVE["erro_da_wiki"] or "a da wiki também foi recusada"
+            raise ErroFonte(f"a chave do DataJud foi recusada (HTTP 401); {motivo}", 401) from None
+        json_ = await _requisitar(url, corpo, {"Authorization": f"APIKey {chave_nova}"})
+        _CHAVE["em_uso"] = chave_nova
     ocorrencias = (json_.get("hits") or {}).get("hits") or []
     if not ocorrencias:
         return {}, []

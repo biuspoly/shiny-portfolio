@@ -4508,7 +4508,7 @@
       "checksum": "5dae77b6fab5fffc8bd4362a3b1cbdff"
     },
     "Vitrine/pages/dev_open_source/dev_open_source.R": {
-      "checksum": "be98691700da7bac9a1d89d5ce2aa7bd"
+      "checksum": "f114bb0770be4b9ff041b265373b6f45"
     },
     "Vitrine/pages/engenharia_dados/engenharia_dados.R": {
       "checksum": "7a2ecbcb421aee26cd39c42baa69a027"
@@ -4641,6 +4641,9 @@
     },
     "Vitrine/www/prints/repo_comodato_cev.png": {
       "checksum": "7086ae617e57c156e8b4685b44a050ac"
+    },
+    "Vitrine/www/prints/repo_empresasbr.png": {
+      "checksum": "9b17ee4dcdd8b0adec4ff5d46304e156"
     },
     "Vitrine/www/prints/repo_pekka_kana_2_switch.png": {
       "checksum": "f7b57647113a7a181c0ef4d6d855b7b4"

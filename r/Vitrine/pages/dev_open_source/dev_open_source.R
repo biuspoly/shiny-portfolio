@@ -55,6 +55,20 @@ dev_open_source = function(item){
       link      = paste0(github, "RJud"),
       rotulo    = "",
       modo      = "repo"
+    ),
+
+    # empresasbr ------------------------------------------------------------
+    data.frame(
+      id        = "empresasbr",
+      titulo    = "empresasbr",
+      descricao = "Tudo o que se acha de graça pelo CNPJ, em R e Python: cadastro, sócios, inscrições estaduais, vendas ao governo e sanções.",
+      detalhes  = "Valida e formata o CNPJ (inclusive o novo, com letras) e junta numa consulta só o que é público e sem login: o cadastro da Receita (situação, endereço, código IBGE, sócios, atividades, Simples e MEI), as inscrições estaduais, as vendas ao governo (Compras.gov.br) e as sanções (TCU, CEIS, CNEP, improbidade e a lista suja do trabalho escravo). No R, também a dívida ativa da União (PGFN). O mesmo pacote existe em R e em Python. Feito com ajuda do Claude.",
+      logo      = "r.svg;python.svg",
+      cor       = "info",
+      print     = "prints/repo_empresasbr.png",
+      link      = paste0(github, "empresasbr/tree/main/r;", github, "empresasbr/tree/main/python"),
+      rotulo    = "Pacote R;Pacote Python",
+      modo      = "repo"
     )
   )
 
@@ -113,7 +127,8 @@ dev_open_source = function(item){
       faixa_etapas(etapas, "Etapas de um projeto aberto"),
       fluidRow(card_projeto(pacotes, "rnfe")),
       fluidRow(card_projeto(pacotes, "veiculosbr")),
-      fluidRow(card_projeto(pacotes, "rjud"))
+      fluidRow(card_projeto(pacotes, "rjud")),
+      fluidRow(card_projeto(pacotes, "empresasbr"))
     )
 
   } else if (item == "jogos") {

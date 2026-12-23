@@ -179,9 +179,9 @@
       "description": {
         "Package": "RJud",
         "Title": "Acompanhamento de Processos Judiciais por Fontes Públicas",
-        "Version": "0.6.0",
+        "Version": "0.8.0",
         "Authors@R": "person(\"Marlon\", \"Amaral\", email = \"marlonsouzapro@outlook.com\", role = c(\"aut\", \"cre\"))",
-        "Description": "Acompanha a tramitação de processos judiciais brasileiros usando\n    apenas fontes públicas e oficiais, sem certificado e sem autenticação em\n    dois fatores: a API Pública do DataJud (Conselho Nacional de Justiça), que\n    traz classe, órgão e os movimentos de todas as instâncias, e o DJEN\n    (Diário de Justiça Eletrônico Nacional), que traz as comunicações\n    processuais com o texto da decisão e a certidão em PDF. Reúne, para um\n    mesmo número de processo, as duas fontes numa visão única, descobre\n    processos pelo nome da parte ou pela OAB do advogado, e monitora novidades\n    ao longo do tempo. Não baixa autos.",
+        "Description": "Acompanha a tramitação de processos judiciais brasileiros usando\n    apenas fontes públicas e oficiais, sem certificado e sem autenticação em\n    dois fatores: a API Pública do DataJud (Conselho Nacional de Justiça), que\n    traz classe, órgão e os movimentos de todas as instâncias (inclusive o\n    recurso no tribunal superior: STJ, TST ou TSE), e o DJEN\n    (Diário de Justiça Eletrônico Nacional), que traz as comunicações\n    processuais com o texto da decisão e a certidão em PDF. Quando o processo\n    é de um tribunal que publica mais dados de forma aberta (TRE-PA, TJDFT,\n    TRT2, TRT23), consulta também essa fonte. Reúne, para um\n    mesmo número de processo, as fontes numa visão única, descobre\n    processos pelo nome da parte ou pela OAB do advogado, e monitora novidades\n    ao longo do tempo. Não baixa autos.",
         "License": "MIT + file LICENSE",
         "URL": "https://github.com/biuspoly/RJud",
         "BugReports": "https://github.com/biuspoly/RJud/issues",
@@ -198,16 +198,16 @@
         "RemoteRepo": "RJud",
         "RemoteUsername": "biuspoly",
         "RemoteRef": "HEAD",
-        "RemoteSha": "0ddf52fec9d30ec039295beff202cf1892482160",
+        "RemoteSha": "b240707e36843d4734c2ef51a730974486bc4ce6",
         "GithubRepo": "RJud",
         "GithubUsername": "biuspoly",
         "GithubRef": "HEAD",
-        "GithubSHA1": "0ddf52fec9d30ec039295beff202cf1892482160",
+        "GithubSHA1": "b240707e36843d4734c2ef51a730974486bc4ce6",
         "NeedsCompilation": "no",
-        "Packaged": "2026-12-18 14:25:40 UTC; Usuario",
+        "Packaged": "2026-12-23 19:08:35 UTC; Usuario",
         "Author": "Marlon Amaral [aut, cre]",
         "Maintainer": "Marlon Amaral <marlonsouzapro@outlook.com>",
-        "Built": "R 4.6.1; ; 2026-12-18 14:25:42 UTC; windows"
+        "Built": "R 4.6.1; ; 2026-12-23 19:08:37 UTC; windows"
       }
     },
     "Rcpp": {

@@ -58,16 +58,16 @@ def dev_open_source(input, output, session, item):
             "rotulo": [""],
             "modo": ["repo"],
         },
-        # empresasbr ------------------------------------------------------------
+        # cnpjr -----------------------------------------------------------------
         {
-            "id": "empresasbr",
-            "titulo": "empresasbr",
+            "id": "cnpjr",
+            "titulo": "cnpjr",
             "descricao": "Tudo o que se acha de graça pelo CNPJ, em R e Python: cadastro, sócios, inscrições estaduais, vendas ao governo e sanções.",
             "detalhes": "Valida e formata o CNPJ (inclusive o novo, com letras) e junta numa consulta só o que é público e sem login: o cadastro da Receita (situação, endereço, código IBGE, sócios, atividades, Simples e MEI), as inscrições estaduais, as vendas ao governo (Compras.gov.br) e as sanções (TCU, CEIS, CNEP, improbidade e a lista suja do trabalho escravo). No R, também a dívida ativa da União (PGFN). O mesmo pacote existe em R e em Python. Feito com ajuda do Claude.",
             "logo": ["r.svg", "python.svg"],
             "cor": "info",
-            "print": "prints/repo_empresasbr.png",
-            "link": [github + "empresasbr/tree/main/r", github + "empresasbr/tree/main/python"],
+            "print": "prints/repo_cnpjr.png",
+            "link": [github + "cnpjr/tree/main/r", github + "cnpjr/tree/main/python"],
             "rotulo": ["Pacote R", "Pacote Python"],
             "modo": ["repo", "repo"],
         },
@@ -128,7 +128,7 @@ def dev_open_source(input, output, session, item):
                 card_projeto(input, session, pacotes, "rnfe"),
                 card_projeto(input, session, pacotes, "veiculosbr"),
                 card_projeto(input, session, pacotes, "rjud"),
-                card_projeto(input, session, pacotes, "empresasbr"),
+                card_projeto(input, session, pacotes, "cnpjr"),
             ),
         )
 

@@ -113,6 +113,16 @@ para_data_hora <- function(texto) {
   saida
 }
 
+# A hora dos movimentos que o RJud (0.9.0 em diante) devolve em `data_hora`, como o tribunal escreveu, no
+# rótulo UTC da carteira (a hora fica a mesma; a coleta grava assim). Sem a hora, vale o dia.
+hora_do_movimento <- function(mov) {
+  if (!"data_hora" %in% names(mov)) return(para_data_hora(mov$data))
+  saida <- as.POSIXct(format(mov$data_hora, "%Y-%m-%d %H:%M:%S"), format = "%Y-%m-%d %H:%M:%S", tz = "UTC")
+  sem_hora <- is.na(saida)
+  saida[sem_hora] <- para_data_hora(mov$data[sem_hora])
+  saida
+}
+
 # O órgão às vezes traz o nome do magistrado ("Gab. Des. Fulano na Câmara Cível", "GADES - FULANO",
 # "GABINETE DA DESEMBARGADORA FULANA", "... - Juíza Convocada Dra. Fulana"): fica só o cargo.
 # � é o acento que já chega quebrado do DataJud de alguns tribunais ("Des�."). A mesma regra
@@ -293,7 +303,7 @@ montar_tabelas <- function(r, banco) {
   movimentos <- if (nrow(mov)) {
     marcado <- grepl("^\\[[^]]+\\] ", mov$descricao)
     data.frame(
-      numero = numero, data_hora = para_data_hora(mov$data), codigo = NA_character_,
+      numero = numero, data_hora = hora_do_movimento(mov), codigo = NA_character_,
       descricao = sub("^\\[[^]]+\\] ", "", mov$descricao),
       grau = ifelse(marcado, sub("^\\[([^]]+)\\] .*$", "\\1", mov$descricao), campo("grau"))
     )

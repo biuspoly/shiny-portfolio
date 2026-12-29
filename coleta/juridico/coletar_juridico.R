@@ -69,6 +69,16 @@ para_data_hora <- function(texto) {
   saida
 }
 
+# A hora dos movimentos que o RJud (0.9.0 em diante) devolve em `data_hora`, como o tribunal escreveu, no
+# rótulo UTC dos parquets (a hora fica a mesma). Sem a hora, vale o dia. A mesma regra do app em R.
+hora_do_movimento <- function(mov) {
+  if (!"data_hora" %in% names(mov)) return(para_data_hora(mov$data))
+  saida <- as.POSIXct(format(mov$data_hora, "%Y-%m-%d %H:%M:%S"), format = "%Y-%m-%d %H:%M:%S", tz = "UTC")
+  sem_hora <- is.na(saida)
+  saida[sem_hora] <- para_data_hora(mov$data[sem_hora])
+  saida
+}
+
 # O órgão às vezes traz o nome do magistrado ("Gab. Des. Fulano na Câmara Cível", "GADES - FULANO",
 # "GABINETE DA DESEMBARGADORA FULANA", "... - Juíza Convocada Dra. Fulana"): fica só o cargo.
 # A mesma regra dos dois apps (r/Juridico/pages/Dados/dados_juridico.R e python/Juridico/core/dados.py).
@@ -203,7 +213,7 @@ for (indice in which(precisa)) {
   if (!is.null(d) && nrow(d$movimentos)) {
     movimentos_novos[[numero]] <- data.frame(
       numero = numero,
-      data_hora = para_data_hora(d$movimentos$data),
+      data_hora = hora_do_movimento(d$movimentos),
       codigo = as.character(d$movimentos$codigo),
       descricao = as.character(d$movimentos$descricao),
       grau = as.character(d$movimentos$grau),
